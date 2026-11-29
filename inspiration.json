@@ -1,5 +1,39 @@
 [
   {
+    "id": "night-watch-ultra-high-resolution",
+    "date": "2026-11-29",
+    "title": "A painting in 717 billion pixels",
+    "summary": "In January 2022, the Rijksmuseum published an extraordinary digital photograph of Rembrandt’s The Night Watch, allowing anyone to examine the painting at a level of detail previously impossible.\n\nResearchers combined 8,439 individual photographs using artificial intelligence to create a 717-gigapixel image, containing 717 billion pixels and occupying 5.6 terabytes. Each pixel represents just five micrometres — smaller than the diameter of a human red blood cell.\n\nThe photograph was created as part of Operation Night Watch, an extensive scientific investigation into the painting's composition and condition. The image allows researchers to examine individual pigment particles, investigate Rembrandt's painting techniques and monitor deterioration over time.\n\nIt also provides a remarkable opportunity for the public. Visitors can zoom in from the entire four-metre-wide painting to tiny details of individual brushstrokes, revealing textures, colours and imperfections that would be almost impossible to appreciate even when standing in front of the original artwork.",
+    "thoughts": "I find it equally uplifting and disconcerting! Uplifting, because I like that we are applying the latest science to preserving things from the past which have cultural value, and disconcerting, because I bet that Rembrandt never intended his work to be scrutinised in quite this much detail!",
+    "tags": [
+      "science",
+      "art",
+      "data",
+      "technology",
+      "observation"
+    ],
+    "source": "https://www.rijksmuseum.nl/en/stories/operation-night-watch/story/ultra-high-resolution-photo",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Nightwatch_by_Rembrandt_-_Rijksmuseum.jpg?width=1280",
+    "image_credit": "Rembrandt van Rijn · The Night Watch (1642) · Rijksmuseum, Amsterdam / Wikimedia Commons · Public Domain Mark 1.0 (reproduction of the painting, not the full 717-gigapixel image)",
+    "image_credit_url": "https://commons.wikimedia.org/wiki/File:The_Nightwatch_by_Rembrandt_-_Rijksmuseum.jpg",
+    "image_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "image_status": "licensed",
+    "discovery": "The ultra-high-resolution image of The Night Watch raises an interesting question for any field increasingly dominated by high-resolution data: when does seeing more actually help us understand more?\n\nGreater resolution can reveal previously invisible structures, but it also creates new demands on interpretation — deciding which details matter, which are noise, and what new questions become possible.\n\nThere is also an interesting tension between the scales at which we observe and understand something. Examining individual pigment particles can tell us about Rembrandt's materials and techniques, but understanding the composition of the painting requires us to zoom out again.\n\nThe same tension runs through fields from medical imaging to climate modelling: better observation is powerful, but only when paired with better ways of knowing what to look for.",
+    "sources": [
+      {
+        "label": "Original source",
+        "url": "https://www.rijksmuseum.nl/en/stories/operation-night-watch/story/ultra-high-resolution-photo"
+      }
+    ],
+    "reflections": [
+      {
+        "name": "Erin",
+        "text": "One thing I love about the art world is how people find meaning and beauty\nin artworks that go well beyond the ideas or intentions of the artist when\nthey created the object in the first place.",
+        "approved": true
+      }
+    ]
+  },
+  {
     "id": "data-cuisine",
     "date": "2026-11-28",
     "title": "What does data taste like?",
