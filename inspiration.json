@@ -1,5 +1,33 @@
 [
   {
+    "id": "library-of-things",
+    "date": "2026-12-01",
+    "title": "The library where you borrow things instead of books",
+    "summary": "In 2016, three friends established the Library of Things in West Norwood, London, after experimenting with a community borrowing scheme. Instead of books, members can borrow occasionally needed household equipment, including drills, carpet cleaners, sewing machines, projectors and gardening tools. Items can be reserved online and collected from self-service lockers in community spaces. The initiative has expanded into a network of borrowing locations, working with local authorities and community organisations. It also collects data on borrowing behaviour, financial savings and avoided consumption to assess the environmental and social impacts of sharing household equipment.",
+    "thoughts": "This seems such an obvious thing to do, but I love that someone had the passion to formalise it. It's also great that they are documenting the positive environmental impact and I wonder how that can be showcased better.",
+    "tags": [
+      "community",
+      "resilience",
+      "collaboration",
+      "behaviour",
+      "sustainability"
+    ],
+    "source": "https://www.libraryofthings.co.uk/",
+    "image": "",
+    "image_credit": "",
+    "image_credit_url": "",
+    "image_license_url": "",
+    "image_status": "placeholder",
+    "discovery": "The Library of Things challenges an assumption that is deeply embedded in how we organise society: that having access to something requires owning it.\n\nA household might use a drill for only a few hours a year, yet thousands of households independently purchase and store one. Collectively, we have enormous amounts of capacity sitting idle, not because it is unnecessary, but because we lack the infrastructure to share it effectively.\n\nThere is an interesting tension here for resilience. Sharing resources can make communities better equipped without increasing the total amount of equipment they own. However, this works particularly well when people need things at different times. What happens when everyone needs the same equipment simultaneously?\n\nUnderstanding the timing and correlation of demand is therefore just as important as understanding the availability of resources.\n\nThe Library of Things demonstrates that innovation need not involve inventing something new. Sometimes it is about reorganising access to what already exists.",
+    "sources": [
+      {
+        "label": "Original source",
+        "url": "https://www.libraryofthings.co.uk/"
+      }
+    ],
+    "reflections": []
+  },
+  {
     "id": "night-watch-ultra-high-resolution",
     "date": "2026-11-29",
     "title": "A painting in 717 billion pixels",
