@@ -1,5 +1,44 @@
 [
   {
+    "id": "harry-beck-tube-map",
+    "date": "2026-12-07",
+    "title": "The map that became more useful by becoming less accurate",
+    "summary": "In 1931, engineering draughtsman Harry Beck developed a radical redesign of the London Underground map in his spare time. Rather than faithfully representing geographical distances and directions, Beck prioritised the information passengers needed to navigate the network: station sequences, connections and interchanges. Drawing on the visual language of electrical circuit diagrams, he enlarged central London and simplified routes into horizontal, vertical and diagonal lines. Initially rejected by London Underground, the design was trialled in 1932 and officially adopted in 1933 following positive public feedback. It subsequently influenced the design of public transport maps worldwide.",
+    "thoughts": "Obviously a story I knew already, but a timely reminder of the power of design. Although there are some drawbacks - the map doesn't tell us the distance between stations, and sometimes it is faster to walk (and better for you) than to take the tube.",
+    "tags": [
+      "design",
+      "communication",
+      "data",
+      "behaviour",
+      "decision-making"
+    ],
+    "source": "https://www.londonmuseum.org.uk/collections/london-stories/harry-beck-revolutionised-tube-map/",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/TubeMap_Zone1.svg",
+    "image_credit": "Dominic Sayers / Wikimedia Commons, CC BY-SA 2.0 UK",
+    "image_credit_url": "https://commons.wikimedia.org/wiki/File:TubeMap_Zone1.svg",
+    "image_license_url": "https://creativecommons.org/licenses/by-sa/2.0/uk/",
+    "image_status": "licensed",
+    "discovery": "Harry Beck's Underground map presents an interesting paradox: removing accurate information can make a representation more useful.\n\nBeck recognised that passengers were not primarily interested in geography. They wanted to know how to get somewhere. By sacrificing geographical accuracy, he made the information relevant to that decision much easier to understand.\n\nScientists often invest considerable effort in improving the accuracy and detail of their information, but perhaps we should distinguish between the accuracy of a representation and its effectiveness in supporting a decision. These are not necessarily the same thing.\n\nHowever, Beck's map is considerably less useful if you are trying to decide whether to walk between two stations. The very simplifications that make it excellent for one purpose make it misleading for another.\n\nPerhaps the starting point for designing any information product should not be what we know, but what someone needs to do.",
+    "sources": [
+      {
+        "label": "Original source",
+        "url": "https://www.londonmuseum.org.uk/collections/london-stories/harry-beck-revolutionised-tube-map/"
+      }
+    ],
+    "reflections": [
+      {
+        "name": "Janot",
+        "text": "What was in 1931 a radical redesign turns out to be the application of engineering logic to the Tube map, however it didn’t obviate traditional cartographers’ methods, rather as an analytical pattern transfer it enlarged the scope of geography.\nBut it didn’t happen in a vacuum. Although engineers may consider architects to be artsy engineering wannabees (who couldn’t hack the superior rigor of engineering!), the arts-infused thinking of an American architect has hugely influenced our approach to design. I wonder if Harry Beck was familiar with Louis Sullivan’s also transformatively influential departure from precedent in his 1896 “form follows function” essay, entitled The Tall Office Building g Artistically Considered.” Pablo, another engineer turned artist, embraced my passion for pattern-recognition =  Beauty in Motion. Science with Spirit!\n:) janot",
+        "approved": true
+      },
+      {
+        "name": "Erin",
+        "text": "It's amazing to consider the first person who came up with a simple yet\nbrilliant idea. These maps are so normalized that we take them for granted.\nI think this is a great example of user-centered design, and I wonder what\nother science communication could be improved in a similar way.",
+        "approved": true
+      }
+    ]
+  },
+  {
     "id": "library-of-things",
     "date": "2026-12-01",
     "title": "The library where you borrow things instead of books",
