@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /reflectionSubmissions/{submissionId} {
+      allow create: if request.auth != null
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && request.auth.token.email_verified == true
+        && request.resource.data.keys().hasAll(['uid','email','name','storyId','reflection','submittedAt','consent'])
+        && request.resource.data.keys().hasOnly(['uid','email','name','storyId','reflection','submittedAt','consent'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 100
+        && request.resource.data.storyId is string
+        && request.resource.data.storyId.size() > 0
+        && request.resource.data.storyId.size() <= 80
+        && request.resource.data.reflection is string
+        && request.resource.data.reflection.size() > 0
+        && request.resource.data.reflection.size() <= 12000
+        && request.resource.data.consent == true
+        && request.resource.data.submittedAt == request.time;
+      // Submissions are private. Only an authorised server/admin may read
+      // or moderate them; ordinary web clients cannot list or edit them.
+      allow read, update, delete: if false;
+    }
+  }
+}
