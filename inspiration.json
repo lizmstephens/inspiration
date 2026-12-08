@@ -1,5 +1,44 @@
 [
   {
+    "id": "exploratorium-science-of-sharing",
+    "date": "2026-12-08",
+    "title": "The drinking fountain that teaches game theory",
+    "summary": "At San Francisco's Exploratorium science museum, an interactive exhibition called *The Science of Sharing* turns experiments in human behaviour into playful experiences. At one exhibit, *Sip or Squirt*, two visitors face each other across drinking fountains and independently decide whether to give their partner a drink or squirt them with water. Another exhibit, *Team Snake*, requires four players to coordinate their movements, with each controlling a different direction of a single digital snake. Developed with support from the National Science Foundation, the exhibition enables visitors to experiment with trust, cooperation, competition and collective decision-making. Its formal evaluation documented visitors reflecting on their own behaviour and relating their experiences to situations beyond the museum.",
+    "thoughts": "These look fun! I'm wondering how these can be coverted into games related to my work.",
+    "tags": [
+      "behaviour",
+      "collaboration",
+      "learning",
+      "design",
+      "decision-making"
+    ],
+    "source": "https://www.exploratorium.edu/sites/default/files/pdfs/SoS_Summative_Report_Fin_12Nov2015.pdf",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Drinking_fountain.jpg",
+    "image_credit": "Illustrative drinking fountain photograph: Darwin Bell / Wikimedia Commons, CC BY 2.0",
+    "image_credit_url": "https://commons.wikimedia.org/wiki/File:Drinking_fountain.jpg",
+    "image_license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "image_status": "licensed",
+    "discovery": "The Exploratorium's games offer an interesting alternative to conventional science communication. Rather than explaining how people behave, they create situations in which people can discover something about their own behaviour.\n\nThere is an important distinction between understanding the benefits of cooperation intellectually and experiencing the frustration of trying to coordinate with others. In *Team Snake*, no individual has sufficient control to succeed independently, regardless of how competent they are.\n\nWe often approach collective decision-making as a problem of improving individual knowledge and skills. But perhaps we should pay more attention to how we design the systems within which people interact.\n\nWhat is particularly interesting about these exhibits is that the visitors themselves become part of the experiment. The learning comes not simply from playing the game, but from reflecting on the behaviour that emerges.",
+    "sources": [
+      {
+        "label": "Original source",
+        "url": "https://www.exploratorium.edu/sites/default/files/pdfs/SoS_Summative_Report_Fin_12Nov2015.pdf"
+      }
+    ],
+    "reflections": [
+      {
+        "name": "Janot",
+        "text": "\"trust, cooperation, competition and collective decision-making”\nThese are the elements that make games so intrinsic to the revolutionarily evolutionary dynamic (continuing) development of the human being! Games attract us, both to play and to invent ever new variations of gameplay, because they enCourage embracing risk, weighing options under pressure, and making tradeoffs. Collective decision making encompasses a wide tradeoff spectrum, from the resigned submission of majority rule to making physical/temporal sacrifices for greater or later common good. Competition is the engine of excitement that heightens our neurobiological engagement. Cooperation enables us to inhabit a system dynamic where we jump a quantum level from experiencin the consequences of personal decisions to pressure-tested learning - how different people, as variables with different preferences & appetites for risk,  influence the dynamics of a complex social equation. And trust…well, as Pablo liked to say, “change happens at the speed of trust.”\n: ) Janot",
+        "approved": true
+      },
+      {
+        "name": "Erin",
+        "text": "Wow!! I'm in San Francisco, and we didn't manage to go to this museum. It\nwould have been so fun!",
+        "approved": true
+      }
+    ]
+  },
+  {
     "id": "harry-beck-tube-map",
     "date": "2026-12-07",
     "title": "The map that became more useful by becoming less accurate",
