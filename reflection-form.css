@@ -1,0 +1,18 @@
+.dh-reflect-button{font:600 14px/1.3 'DM Sans',sans-serif!important;border:0!important;background:none!important;color:#314c64!important;text-decoration:underline;text-underline-offset:3px;padding:4px 0!important;cursor:pointer;display:block;margin-top:5px}
+.dh-reflection-dialog{width:min(92vw,520px);max-height:88dvh;overflow:auto;padding:25px;border:1px solid #b9ac8d;border-radius:9px;color:#172942;background-color:#fff8e9;background-image:radial-gradient(#c0b59b 0.65px,transparent 0.65px);background-size:17px 17px;box-shadow:0 12px 45px #0005;font:15px/1.5 'DM Sans',sans-serif}
+.dh-reflection-dialog::backdrop{background:#10243d99}
+.dh-reflection-dialog [hidden]{display:none!important}
+.dh-reflection-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dh-reflection-header h2{font:700 30px/1.15 Caveat,cursive;margin:0;color:#172942;background:linear-gradient(transparent 57%,#ffe0a0 57%)}
+.dh-reflection-dialog .dh-close{font-size:25px;border:0;background:transparent;color:#172942;padding:0 6px}
+.dh-reflection-dialog .dh-story{font-weight:700}
+.dh-reflection-dialog form{display:grid;gap:12px;margin-top:14px}
+.dh-reflection-dialog label{display:grid;gap:5px;font-weight:600}
+.dh-reflection-dialog input:not([type=checkbox]),.dh-reflection-dialog textarea{font:inherit;background:#fffdf4;color:#172942;border:1px solid #aeaa98;border-radius:5px;padding:8px;width:100%;min-width:0}
+.dh-reflection-dialog textarea{resize:vertical}
+.dh-reflection-dialog .dh-consent{display:flex;align-items:flex-start;gap:8px;font-size:13px;font-weight:400}
+.dh-reflection-dialog .dh-consent input{margin-top:4px}
+.dh-reflection-dialog button:not(.dh-close){font:600 14px/1.4 'DM Sans',sans-serif;border:1px solid #314c64;background:#fff8e9;color:#172942;border-radius:5px;padding:9px 13px;cursor:pointer}
+.dh-reflection-dialog button[type=submit]{background:#172942;color:#fff8e9}
+.dh-reflection-dialog button:disabled{opacity:.5;cursor:wait}
+.dh-reflection-dialog .dh-status{font-size:13px;margin-bottom:0}
