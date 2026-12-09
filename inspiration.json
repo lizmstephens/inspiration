@@ -1,5 +1,37 @@
 [
   {
+    "id": "superflux-mitigation-of-shock",
+    "date": "2026-12-09",
+    "title": "The museum of objects designed for a different future",
+    "summary": "In its 2017 installation *Mitigation of Shock*, the design studio Superflux created a full-scale London apartment set in 2050, imagining everyday life in a world substantially affected by climate change. Visitors encountered improvised indoor food-growing systems, adapted household appliances, fictional newspapers and other domestic objects. Rather than presenting future climate conditions through projections or statistics, the installation represented their potential consequences through the material details of everyday life. A subsequent version explored a possible future for Singapore.",
+    "thoughts": "I like the provocation of the immersive environment; we might not believe that this is an accurate prediction of the future (although it explicitly states it isn't meant to be), but maybe science fiction should be more focussed on things that are more reality-adjacent. It's a valuable collaboration between artists and scientists.",
+    "tags": [
+      "climate",
+      "design",
+      "resilience",
+      "communication",
+      "culture"
+    ],
+    "source": "https://vimeo.com/321703760",
+    "image": "https://live.staticflickr.com/4088/5054175664_772c4a5d2e_o.jpg",
+    "image_credit": "Illustrative indoor hydroponic garden photograph: Ted Major / Wikimedia Commons, CC BY-SA 2.0",
+    "image_credit_url": "https://commons.wikimedia.org/wiki/File:Indoor_Hydroponics_Garden.jpg",
+    "image_license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "image_status": "licensed",
+    "discovery": "Superflux's *Mitigation of Shock* explores the future through the mundane rather than the extraordinary. Instead of depicting a world transformed by dramatic disasters, it invites visitors to consider how climate change might alter the everyday activities of growing food, preparing meals and maintaining a home.\n\nThere is something powerful about imagining the future through objects. A graph can tell us how much the world might change, but an object invites us to consider how we might live differently within it.\n\nWhat is particularly interesting is that the designers have had to imagine not only the consequences of climate change, but also people's responses to it. Every adapted household object represents a small act of human ingenuity.\n\nPerhaps one of the limitations of how we communicate future risks is that we imagine how the world will change while holding human behaviour relatively constant. Exploring the future through everyday life forces us to consider how people and their environments might evolve together.",
+    "sources": [
+      {
+        "label": "Original source",
+        "url": "https://vimeo.com/321703760"
+      },
+      {
+        "label": "Superflux — Mitigation of Shock",
+        "url": "https://superflux.in/index.php/work/mitigation-of-shock/"
+      }
+    ],
+    "reflections": []
+  },
+  {
     "id": "exploratorium-science-of-sharing",
     "date": "2026-12-08",
     "title": "The drinking fountain that teaches game theory",
