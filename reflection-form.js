@@ -14,11 +14,11 @@ dialog.innerHTML = `<div class="dh-reflection-header"><h2>Add your reflection</h
 document.body.append(dialog);
 const $ = (s) => dialog.querySelector(s);
 const form = $('form'), signIn = $('.dh-signin'), signOut = $('.dh-signout'), status = $('.dh-status');
-let story = null, user = null, backendPromise = null, busy = false;
+let story = null, user = null, backendPromise = null, busy = false, approval = null, authReady = false, checkGeneration = 0;
 function setStatus(s){status.textContent=s}
 function showAccount(){
-  $('.dh-account').textContent=user?'Signed in as '+user.email:'Sign in with Google to contribute.';
-  signIn.hidden=!!user;signOut.hidden=!user;form.hidden=!user;
+  $('.dh-account').textContent=!authReady?'Checking sign-in…':!user?'Sign in with Google to contribute.':approval===null?'Checking contributor access…':approval===true?'Signed in as '+user.email:approval===false?'Daily Hummingbird is currently an invitation-only contributor community. You are welcome to explore the published journal.':'Unable to verify contributor access. Please try signing in again.';
+  signIn.hidden=!authReady||!!user;signOut.hidden=!user;form.hidden=!user||approval!==true;
   if(user&&!form.elements.displayName.value)form.elements.displayName.value=user.displayName||'';
 }
 async function connect(){
@@ -27,7 +27,18 @@ async function connect(){
     const version='12.0.0';
     const [app,auth,db]=await Promise.all(['app','auth','firestore'].map(x=>import('https://www.gstatic.com/firebasejs/'+version+'/firebase-'+x+'.js')));
     const a=app.initializeApp(firebaseConfig), authentication=auth.getAuth(a), firestore=db.getFirestore(a);
-    auth.onAuthStateChanged(authentication,u=>{if(user&&user.uid!==u?.uid)form.reset();user=u;showAccount()},()=>setStatus('Unable to check sign-in status.'));
+    auth.onAuthStateChanged(authentication,async u=>{
+      const generation=++checkGeneration;
+      if(user&&user.uid!==u?.uid)form.reset();
+      user=u;approval=null;authReady=true;showAccount();
+      if(!u)return;
+      try{
+        const invitation=await db.getDocFromServer(db.doc(firestore,'approvedContributors',u.email));
+        if(generation!==checkGeneration)return;
+        approval=invitation.exists()&&invitation.data().active===true;
+      }catch(e){if(generation!==checkGeneration)return;approval='error'}
+      showAccount();
+    },()=>setStatus('Unable to check sign-in status.'));
     return {auth,db,authentication,firestore};
   })().catch(e=>{backendPromise=null;throw e});
   return backendPromise;
@@ -57,7 +68,7 @@ signOut.addEventListener('click',async()=>{
   catch(e){setStatus('Unable to sign out. Please try again.')}
 });
 form.addEventListener('submit',async e=>{
-  e.preventDefault();if(busy||!story||!user)return;
+  e.preventDefault();if(busy||!story||!user||approval!==true)return;
   const name=form.elements.displayName.value.trim(), reflection=form.elements.reflection.value.trim();
   if(!name||!reflection){setStatus('Please enter your name and reflection.');return}
   busy=true;form.querySelector('button[type=submit]').disabled=true;signOut.disabled=true;setStatus('Submitting…');
