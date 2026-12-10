@@ -2156,6 +2156,9 @@ function build(x){
  pieces.push(page('<img src="assets/02_closed_book.png" class="journal-cover-art" alt="Leather notebook cover embossed with a hummingbird" draggable="false" onerror="this.src=\'assets/journal.png\'">','coverpage',true));
 
  sectionPages.archive=pieces.length;
+ const latest=all[0]||x;
+ pieces.push(page('<div class="dh-welcome"><h2><span>Daily Hummingbird</span></h2><div class="dh-welcome-account" aria-live="polite"><p data-dh-greeting>Welcome to the journal.</p><p data-dh-access>Sign in to contribute your own reflections.</p><button type="button" data-dh-login>Contributor sign-in</button><button type="button" data-dh-logout hidden>Sign out</button><p data-dh-account-status role="status"></p></div><div class="dh-welcome-rule"></div><p class="dh-welcome-kicker">Latest published inspiration</p><button type="button" class="archive-entry dh-latest" data-entry-id="'+esc(latest.id)+'"><strong>'+esc(latest.title)+'</strong><span>Read and reflect →</span></button><div class="dh-welcome-rule"></div><button type="button" data-dh-index>Explore the index →</button></div>','dh-welcomepage'));
+ sectionPages.index=pieces.length;
  const previous=all.filter(item=>item.id!==x.id);
  const indexEntry=item=>'<button type="button" class="archive-entry" data-entry-id="'+esc(item.id)+'"><span>'+esc(date(item.date))+'</span><strong>'+esc(item.title)+'</strong></button>';
  const firstEntries=previous.slice(0,5).map(indexEntry).join('');
@@ -2263,24 +2266,32 @@ function sectionBounds(name=currentSection){
 }
 function isSpacer(index){return sheets[index]&&sheets[index].includes('class="page spacerpage"')}
 function isSinglePage(){return window.matchMedia('(max-width:700px)').matches}
+function firstVisible(bounds=sectionBounds()){
+ return bounds.first+(!isSinglePage()&&bounds.name==='archive'?1:0);
+}
+function spreadFor(requested,bounds=sectionBounds()){
+ if(isSinglePage())return Math.min(bounds.last,Math.max(bounds.first,requested));
+ const first=firstVisible(bounds);
+ return Math.min(lastSpreadRight(bounds),first+Math.max(0,Math.ceil((requested-first)/2))*2);
+}
 function lastSpreadRight(bounds=sectionBounds()){
- const length=bounds.last-bounds.first+1;
- return bounds.first+Math.floor(length/2)*2;
+ const first=firstVisible(bounds);
+ return first+Math.max(0,Math.ceil((bounds.last-first)/2))*2;
 }
 function stepPage(direction){
  if(sheetIndex===0){
-  if(direction>0){currentSection='archive';turnTo(sectionPages.archive,'next')}
+  if(direction>0){currentSection='archive';turnTo(firstVisible(sectionBounds()),'next')}
   return;
  }
  const bounds=sectionBounds();
  const single=isSinglePage();
- if(direction<0&&sheetIndex===bounds.first){
+ if(direction<0&&sheetIndex===firstVisible(bounds)){
   if(currentSection==='archive')turnTo(0,'prev');
   return;
  }
  const increment=single?1:2;
  const end=single?bounds.last:lastSpreadRight(bounds);
- let target=Math.max(bounds.first,Math.min(end,sheetIndex+direction*increment));
+ let target=Math.max(firstVisible(bounds),Math.min(end,sheetIndex+direction*increment));
  if(single&&isSpacer(target))target=Math.max(bounds.first,Math.min(end,target+direction));
  // Always make the closing right-hand page the last destination in the book.
  if(currentSection==='collaborators'&&direction>0&&sheetIndex< sectionPages.closing&&target>sectionPages.closing){
@@ -2290,11 +2301,10 @@ function stepPage(direction){
 }
 function openSection(name){
  if(!sectionPages[name]||!sheets.length)return;
- currentSection=(name==='today'?'archive':name);
+ currentSection=(name==='today'||name==='index'?'archive':name);
  const requested=sectionPages[name];
  const bounds=sectionBounds();
- const target=!isSinglePage()&&requested>bounds.first&&(requested-bounds.first)%2===1?requested+1:requested;
- turnTo(Math.min(target,lastSpreadRight(bounds)),'next');
+ turnTo(spreadFor(requested,bounds),'next');
 }
 let sheets=[],sheetIndex=0,turning=false,currentSection='archive';
 function showSheet(){
@@ -2304,7 +2314,7 @@ function showSheet(){
  if(opened){
   const bounds=sectionBounds();
   // Changing viewport from a last left-hand spread to a phone needs a real page.
-  if(single&&sheetIndex>bounds.last)sheetIndex=bounds.last;
+  sheetIndex=spreadFor(sheetIndex,bounds);
  }
  stage.classList.toggle('open-book',opened);
  // The physical bookmark tabs disappear on the closing leaf.
@@ -2352,6 +2362,8 @@ function showSheet(){
   root.querySelectorAll('.reflection-toggle').forEach(btn=>{btn.setAttribute('aria-expanded',String(voiceMenuExpanded));const arrow=btn.querySelector('span');if(arrow)arrow.textContent=voiceMenuExpanded?'▴':'▾'});
  }));
  root.querySelectorAll('.voice-choice').forEach(el=>el.addEventListener('click',e=>{e.stopPropagation();chooseVoice(el.dataset.voice)}));
+ root.querySelectorAll('[data-dh-index]').forEach(el=>el.addEventListener('click',()=>openSection('index')));
+ document.dispatchEvent(new Event('dh:landing-rendered'));
  root.querySelectorAll('[data-today]').forEach(el=>el.addEventListener('click',()=>openSection('today')));
  root.querySelectorAll('.archive-entry[data-entry-id]').forEach(el=>el.addEventListener('click',()=>{
   const item=all.find(y=>y.id===el.dataset.entryId);
@@ -2381,15 +2393,14 @@ function chooseVoice(index){
  sheets=build(activeInspiration);
  currentSection='archive';
  const storyStart=sectionPages.today;
- sheetIndex=!isSinglePage()&&(storyStart-sectionPages.archive)%2===1?storyStart+1:storyStart;
- sheetIndex=Math.min(sheetIndex,lastSpreadRight(sectionBounds()));
+ sheetIndex=spreadFor(storyStart,sectionBounds());
  turning=false;
  showSheet();
 }
 document.querySelectorAll('.journal-tabs button').forEach(btn=>btn.addEventListener('click',()=>{if(!flip)return;const section=btn.dataset.section;if(sectionPages[section]===undefined)return;openSection(section)}));
 prev.addEventListener('click',e=>{e.stopPropagation();if(flip)flip.flipPrev()});
 next.addEventListener('click',e=>{e.stopPropagation();if(flip)flip.flipNext()});
-document.addEventListener('keydown',e=>{if(!flip||e.target.matches('input,textarea,select,button'))return;if(e.key==='ArrowRight')flip.flipNext();if(e.key==='ArrowLeft')flip.flipPrev()});
+document.addEventListener('keydown',e=>{if(!flip||document.querySelector('dialog[open]')||e.target.matches('input,textarea,select,button'))return;if(e.key==='ArrowRight')flip.flipNext();if(e.key==='ArrowLeft')flip.flipPrev()});
 // Recompose the spread when crossing the phone/desktop layout breakpoint.
 const pageMode=window.matchMedia('(max-width:700px)');
 if(pageMode.addEventListener)pageMode.addEventListener('change',()=>{if(sheets.length)showSheet()});
@@ -2406,10 +2417,7 @@ window.addEventListener('resize',()=>{
   const oldOffset=Math.max(0,oldIndex-oldBounds.first);
   sheets=build(activeInspiration);
   const newBounds=sectionBounds();
-  const single=isSinglePage();
-  const last=single?newBounds.last:lastSpreadRight(newBounds);
-  const step=single?1:2;
-  sheetIndex=oldIndex===0?0:Math.max(newBounds.first,Math.min(last,newBounds.first+Math.floor(oldOffset/step)*step));
+  sheetIndex=oldIndex===0?0:spreadFor(newBounds.first+oldOffset,newBounds);
   showSheet();
  },180);
 });
