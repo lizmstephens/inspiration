@@ -1,0 +1,90 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function verifiedGoogle() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && request.auth.token.email_verified == true;
+    }
+    function approvedContributor() {
+      return verifiedGoogle()
+        && exists(/databases/$(database)/documents/approvedContributors/$(request.auth.token.email))
+        && get(/databases/$(database)/documents/approvedContributors/$(request.auth.token.email)).data.active == true;
+    }
+    function own(email) {
+      return approvedContributor() && request.auth.token.email == email;
+    }
+    function ready() {
+      return exists(/databases/$(database)/documents/contributionConfig/current)
+        && get(/databases/$(database)/documents/contributionConfig/current).data.ready == true;
+    }
+    function publicStory(id) {
+      return exists(/databases/$(database)/documents/contributionStories/$(id))
+        && get(/databases/$(database)/documents/contributionStories/$(id)).data.published == true;
+    }
+    function reflectionOpen(id) {
+      return exists(/databases/$(database)/documents/contributionStories/$(id))
+        && get(/databases/$(database)/documents/contributionStories/$(id)).data.published == false
+        && get(/databases/$(database)/documents/contributionStories/$(id)).data.reflectionFrom <= request.time
+        && request.time < get(/databases/$(database)/documents/contributionStories/$(id)).data.reflectionUntil;
+    }
+    function validCommon(d) {
+      return d.uid == request.auth.uid
+        && d.email == request.auth.token.email
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 100
+        && d.storyId is string && d.storyId.size() > 0 && d.storyId.size() <= 80
+        && d.consent == true && d.submittedAt == request.time;
+    }
+    match /approvedContributors/{email} {
+      allow get: if verifiedGoogle() && request.auth.token.email == email;
+      allow list, create, update, delete: if false;
+    }
+    match /contributorPreviews/current {
+      allow get: if approvedContributor() && resource.data.expiresAt > request.time;
+      allow list, create, update, delete: if false;
+    }
+    match /contributionConfig/current {
+      allow get: if approvedContributor();
+      allow list, create, update, delete: if false;
+    }
+    // The legacy import remains available to the admin, but old clients cannot
+    // create late reflections or duplicates through the retired endpoint.
+    match /reflectionSubmissions/{submissionId} {
+      allow read, write: if false;
+    }
+    match /myReflections/{email}/stories/{storyId} {
+      allow get, list: if own(email);
+      allow create, update, delete: if false;
+    }
+    match /blindReflectionRequests/{email}/entries/{storyId} {
+      allow get, list: if own(email);
+      allow create, update: if own(email) && ready() && reflectionOpen(storyId)
+        && request.resource.data.keys().hasAll(['uid','email','name','storyId','reflection','submittedAt','consent'])
+        && request.resource.data.keys().hasOnly(['uid','email','name','storyId','reflection','submittedAt','consent'])
+        && validCommon(request.resource.data)
+        && request.resource.data.storyId == storyId
+        && request.resource.data.reflection is string
+        && request.resource.data.reflection.size() > 0
+        && request.resource.data.reflection.size() <= 12000;
+      allow delete: if false;
+    }
+    match /commentRequests/{commentId} {
+      allow create: if approvedContributor() && ready()
+        && request.resource.data.keys().hasAll(['uid','email','name','storyId','comment','submittedAt','consent'])
+        && request.resource.data.keys().hasOnly(['uid','email','name','storyId','comment','submittedAt','consent'])
+        && validCommon(request.resource.data)
+        && publicStory(request.resource.data.storyId)
+        && request.resource.data.comment is string
+        && request.resource.data.comment.size() > 0
+        && request.resource.data.comment.size() <= 12000;
+      allow read, update, delete: if false;
+    }
+    match /publishedComments/{storyId}/entries/{commentId} {
+      allow get, list: if publicStory(storyId);
+      allow create, update, delete: if false;
+    }
+    match /contributionStories/{storyId} {
+      allow read, write: if false;
+    }
+  }
+}
