@@ -68,3 +68,11 @@
 #book .dh-welcomepage .dh-welcome{max-height:72%;overflow-y:auto}
 
 #book .dh-welcome .dh-preview-open[hidden]{display:none!important}
+
+/* Conversation and independent reflections share the journal's modest ink styling. */
+#book .dh-welcome [data-dh-preview-contributed]{color:#526b4e!important;font-weight:600!important}
+.dh-discussion{margin:10px 0 16px;border-top:1px solid #d5c8a9;max-height:34dvh;overflow:auto}
+.dh-discussion[hidden]{display:none!important}
+.dh-discussion article{padding:10px 0;border-bottom:1px solid #d5c8a9}
+.dh-discussion article strong{font:600 22px/1.2 'Caveat','Segoe Print',cursive;color:#203851}
+.dh-discussion article p{margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}
