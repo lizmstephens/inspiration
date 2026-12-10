@@ -62,3 +62,8 @@
   #book .page-logo.dh-original-flying{width:48px!important;height:29px!important}
   #book .dh-welcomepage .page-logo.dh-email-sticker{width:min(50%,180px)!important}
 }
+
+#book .dh-welcome .dh-preview-open{display:block;width:100%;text-decoration:none!important;margin-top:10px!important}
+#book .dh-welcome .dh-preview-open strong{font-family:'Caveat','Segoe Print',cursive!important;font-size:clamp(22px,2.3vw,30px)!important}
+#book .dh-welcome .dh-preview-open>span{margin-top:8px!important}
+#book .dh-welcomepage .dh-welcome{max-height:72%;overflow-y:auto}
