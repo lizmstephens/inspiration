@@ -5,8 +5,8 @@
  * after the legacy reflection import and the preview sync.
  * No private data or credentials live in GitHub.
  */
-const DHC_PROJECT = 'hummingbird-4b053';
-const DHC_SHEET = '15ti5QEJhIUWpAQJusc5p8dRDhhEZcAqvAul6fz3W8G4';
+const DHC_PROJECT = DH_FIREBASE_PROJECT;
+const DHC_SHEET = DH_SPREADSHEET_ID;
 const DHC_BASE = 'https://firestore.googleapis.com/v1/projects/' +
   DHC_PROJECT + '/databases/(default)/documents';
 const DHC_TZ = 'Europe/London';
