@@ -1,5 +1,45 @@
 [
   {
+    "id": "e-seed-self-burying-seeds",
+    "date": "2026-12-10",
+    "title": "The seeds that plant themselves when it rains",
+    "summary": "In 2023, an international research team led by Carnegie Mellon University unveiled E-seed, a biodegradable seed carrier inspired by the natural behaviour of *Erodium* plants. Made from specially engineered wooden veneers, the carrier changes shape when exposed to moisture, drilling its seed into the soil without motors, batteries or electronics. In controlled experiments on flat ground, the researchers' three-tailed design achieved an 80% drilling success rate after two moisture-triggered cycles. The technology was developed to improve aerial seeding for agriculture and ecological restoration.",
+    "thoughts": "These kinds of stories give me a sense of optimism that we can find environmentally-friendly solutions to challenges if only we put our minds to it. I wonder how this could work as a drought-tolerant seed, allowing people to sow seeds at the start of the season, but it only drills itself into the soil once enough rain has fallen - though it might still be vulnerable to dry spells.",
+    "tags": [
+      "science",
+      "technology",
+      "design",
+      "environment",
+      "resilience"
+    ],
+    "source": "https://www.nature.com/articles/s41586-022-05656-3",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Erodium_cicutarium%2C_flower_and_seed-pod.jpg",
+    "image_credit": "Ivanhoe65 / Wikimedia Commons, CC BY-SA 3.0",
+    "image_credit_url": "https://commons.wikimedia.org/wiki/File:Erodium_cicutarium,_flower_and_seed-pod.jpg",
+    "image_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "image_status": "licensed",
+    "discovery": "E-seed is a fascinating example of designing technology that harnesses environmental variability rather than trying to overcome it. Moisture, which might otherwise be considered a challenge for an engineered device, provides both the energy and the signal for the seed carrier to perform its function.\n\nThere is an elegance to the fact that the mechanism responds directly to the environmental conditions that make its action desirable. It requires no external monitoring, communication or power supply.\n\nMuch technological innovation involves adding layers of sophistication: more sensors, better predictions and more precise control. Biomimicry offers an alternative direction, in which sophistication lies in the design of the material itself.\n\nPerhaps an interesting measure of technological progress is not how much control we can exert over our environment, but how much we can achieve by working with its natural processes.",
+    "sources": [
+      {
+        "label": "Original source",
+        "url": "https://www.nature.com/articles/s41586-022-05656-3"
+      },
+      {
+        "label": "E-seed project",
+        "url": "https://yueyang.design/e-seed/"
+      },
+      {
+        "label": "Nature feature",
+        "url": "https://www.nature.com/articles/d41586-023-00396-4"
+      },
+      {
+        "label": "Video",
+        "url": "https://www.youtube.com/watch?v=ykKyp8RbcEM"
+      }
+    ],
+    "reflections": []
+  },
+  {
     "id": "superflux-mitigation-of-shock",
     "date": "2026-12-09",
     "title": "The museum of objects designed for a different future",
