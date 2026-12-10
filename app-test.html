@@ -2354,6 +2354,14 @@ function showSheet(){
  }
  prev.disabled=sheetIndex===0||(sheetIndex===bounds.first&&currentSection!=='archive');
  next.disabled=opened&&sheetIndex>=(single?bounds.last:lastSpreadRight(bounds));
+ // Alternate the original drawings on physical leaves; keep the banner bird on the welcome page.
+ root.querySelectorAll('.static-leaf').forEach(leaf=>{
+  const sticker=leaf.querySelector('.dh-email-sticker');
+  if(!sticker||leaf.querySelector('.dh-welcomepage'))return;
+  const n=leaf.classList.contains('static-left')?sheetIndex-1:sheetIndex;
+  if(n%3===0)sticker.classList.add('dh-original-perched');
+  if(n%3===2)sticker.classList.add('dh-original-flying');
+ });
  root.querySelectorAll('.dh-reflect-button').forEach(el=>el.addEventListener('click',e=>{e.stopPropagation();if(activeInspiration)document.dispatchEvent(new CustomEvent('dh:add-reflection',{detail:{id:activeInspiration.id,title:activeInspiration.title}}))}));
  root.querySelectorAll('.reflection-toggle').forEach(el=>el.addEventListener('click',e=>{
   e.stopPropagation();voiceMenuExpanded=!voiceMenuExpanded;
