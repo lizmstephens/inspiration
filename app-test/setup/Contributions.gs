@@ -5,16 +5,16 @@
  * after the legacy reflection import and the preview sync.
  * No private data or credentials live in GitHub.
  */
-const DHC_PROJECT = DH_FIREBASE_PROJECT;
-const DHC_SHEET = DH_SPREADSHEET_ID;
-const DHC_BASE = 'https://firestore.googleapis.com/v1/projects/' +
-  DHC_PROJECT + '/databases/(default)/documents';
+function dhcBase() {
+  return 'https://firestore.googleapis.com/v1/projects/' +
+    DH_FIREBASE_PROJECT + '/databases/(default)/documents';
+}
 const DHC_TZ = 'Europe/London';
 const DHC_PUBLIC = 'https://raw.githubusercontent.com/lizmstephens/inspiration/main/inspiration.json';
 const DHC_COMMENT_HEADERS = ['Date','Contributor','Discovery','Comment','Status','Validation Notes','Firebase Submission ID'];
 
 function syncHummingbirdContributions() {
-  const ss = SpreadsheetApp.openById(DHC_SHEET);
+  const ss = SpreadsheetApp.openById(DH_SPREADSHEET_ID);
   const contributors = dhcRows(ss.getSheetByName('Contributors'));
   const active = contributors.filter(r => String(r.Active).trim().toLowerCase() === 'yes' && r.Email && r.Attribution);
   if (!active.length) throw new Error('No active contributors; sync stopped.');
@@ -188,7 +188,7 @@ function dhcHash(text) {
 function dhcApi(path,method,body) {
   const options={method:method||'get',headers:{Authorization:'Bearer '+ScriptApp.getOAuthToken()},muteHttpExceptions:true};
   if (body!==undefined) {options.contentType='application/json';options.payload=JSON.stringify(body);}
-  const response=UrlFetchApp.fetch(DHC_BASE+'/'+path,options);
+  const response=UrlFetchApp.fetch(dhcBase()+'/'+path,options);
   const code=response.getResponseCode();
   if (code===404 && method==='delete') return {};
   if (code<200 || code>=300) throw new Error('Firestore request failed ('+code+') for '+path.split('/')[0]);
