@@ -15,7 +15,8 @@ document.body.append(dialog);
 const $ = (s) => dialog.querySelector(s);
 const form = $('form'), signIn = $('.dh-signin'), signOut = $('.dh-signout'), status = $('.dh-status');
 let story = null, user = null, backendPromise = null, busy = false, approval = null, authReady = false, checkGeneration = 0;
-let landingStatus='', landingBusy=false;
+let landingStatus='', landingBusy=false, preview=null, previewStatus='Checking for your preview…', previewGeneration=0, previewExpiresTimer=null;
+function clearPreview(){++previewGeneration;clearTimeout(previewExpiresTimer);preview=null;previewStatus='Checking for your preview…';document.dispatchEvent(new Event('dh:clear-private-preview'));}
 function setStatus(s){status.textContent=s}
 function paintLanding(){
   document.querySelectorAll('.dh-welcome-account').forEach(panel=>{
@@ -27,15 +28,55 @@ function paintLanding(){
     get('[data-dh-login]').disabled=landingBusy;
     get('[data-dh-logout]').disabled=landingBusy;
     get('[data-dh-account-status]').textContent=landingStatus;
-    panel.closest('.dh-welcome').querySelector('[data-dh-preview]').hidden=approval!==true;
+    const section=panel.closest('.dh-welcome').querySelector('[data-dh-preview]');
+    section.hidden=approval!==true;
+    const button=section.querySelector('[data-dh-preview-open]');
+    const valid=approval===true&&preview&&Date.now()<preview.expiresAt;
+    button.hidden=!valid;
+    section.querySelector('[data-dh-preview-title]').textContent=valid?preview.title:'';
+    const message=section.querySelector('[data-dh-preview-status]');
+    message.hidden=!!valid;
+    message.textContent=previewStatus;
   });
 }
 document.addEventListener('dh:landing-rendered',()=>{
   if(!document.querySelector('.dh-welcome-account'))return;
   paintLanding();
+  if(approval===true&&!preview)loadPreview();
   connect().catch(()=>{landingStatus='Sign-in is temporarily unavailable. Please reload to try again.';paintLanding()});
 });
+async function loadPreview(){
+  if(approval!==true||!user)return null;
+  const generation=++previewGeneration;
+  const uid=user.uid;
+  try{
+    const b=await connect();
+    const snap=await b.db.getDocFromServer(b.db.doc(b.firestore,'contributorPreviews','current'));
+    if(generation!==previewGeneration||user?.uid!==uid||approval!==true)return null;
+    const d=snap.exists()?snap.data():null;
+    const expiresAt=d?.expiresAt?.toMillis?.()||0;
+    if(!d||!d.id||!d.title||!d.summary||expiresAt<=Date.now()){
+      clearPreview();previewStatus='No unpublished discovery is available just now.';paintLanding();return null;
+    }
+    preview={id:String(d.id),title:String(d.title),date:String(d.date),summary:String(d.summary),discovery:String(d.discovery||''),source:String(d.source||''),expiresAt};
+    clearTimeout(previewExpiresTimer);
+    previewExpiresTimer=setTimeout(()=>{clearPreview();previewStatus='No unpublished discovery is available just now.';paintLanding()},Math.max(0,expiresAt-Date.now()));
+    paintLanding();return preview;
+  }catch(e){
+    if(generation!==previewGeneration)return null;
+    clearPreview();previewStatus='The private preview is not available yet.';paintLanding();return null;
+  }
+}
 document.addEventListener('click',async e=>{
+  const open=e.target.closest('[data-dh-preview-open]');
+  if(open){
+    e.preventDefault();
+    if(landingBusy||approval!==true)return;
+    landingBusy=true;open.disabled=true;
+    try{const d=await loadPreview();if(d)document.dispatchEvent(new CustomEvent('dh:open-private-preview',{detail:d}));}
+    finally{landingBusy=false;open.disabled=false;}
+    return;
+  }
   const btn=e.target.closest('[data-dh-login],[data-dh-logout]');
   if(!btn||landingBusy||busy)return;
   landingBusy=true;landingStatus='';paintLanding();
@@ -61,7 +102,7 @@ async function connect(){
     auth.onAuthStateChanged(authentication,async u=>{
       const generation=++checkGeneration;
       if(user&&user.uid!==u?.uid)form.reset();
-      user=u;approval=null;authReady=true;showAccount();
+      user=u;approval=null;authReady=true;clearPreview();showAccount();
       if(!u)return;
       try{
         const invitation=await db.getDocFromServer(db.doc(firestore,'approvedContributors',u.email));
@@ -69,7 +110,8 @@ async function connect(){
         approval=invitation.exists()&&invitation.data().active===true;
       }catch(e){if(generation!==checkGeneration)return;approval='error'}
       showAccount();
-    },()=>setStatus('Unable to check sign-in status.'));
+      if(approval===true)loadPreview();
+    },()=>{clearPreview();approval='error';showAccount();setStatus('Unable to check sign-in status.');});
     return {auth,db,authentication,firestore};
   })().catch(e=>{backendPromise=null;throw e});
   return backendPromise;
