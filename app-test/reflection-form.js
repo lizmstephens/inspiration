@@ -21,12 +21,13 @@ function paintLanding(){
   document.querySelectorAll('.dh-welcome-account').forEach(panel=>{
     const get=s=>panel.querySelector(s);
     get('[data-dh-greeting]').textContent=user&&approval===true?'Welcome, '+(user.displayName||'contributor').split(/\s+/)[0]+'.':'Welcome to the journal.';
-    get('[data-dh-access]').textContent=!authReady?'Checking sign-in…':!user?'Sign in to contribute your own reflections.':approval===null?'Checking contributor access…':approval===true?'You are signed in as an approved contributor.':approval===false?'Contributions are currently by invitation only.':'Unable to verify contributor access.';
+    get('[data-dh-access]').textContent=!authReady?'Checking sign-in…':!user?'Sign in to contribute your own reflections.':approval===null?'Checking contributor access…':approval===true?'':approval===false?'Contributions are currently by invitation only.':'Unable to verify contributor access.';
     get('[data-dh-login]').hidden=!authReady||!!user;
     get('[data-dh-logout]').hidden=!user;
     get('[data-dh-login]').disabled=landingBusy;
     get('[data-dh-logout]').disabled=landingBusy;
     get('[data-dh-account-status]').textContent=landingStatus;
+    panel.closest('.dh-welcome').querySelector('[data-dh-preview]').hidden=approval!==true;
   });
 }
 document.addEventListener('dh:landing-rendered',()=>{
