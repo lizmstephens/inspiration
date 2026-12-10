@@ -2066,7 +2066,7 @@ const label=document.getElementById('page-label'),prev=document.getElementById('
 let flip=null,pages=[],all=[],current=0,sectionPages={};
 let collaboratorData=[];
 let activeInspiration=null,activeVoice=0,voiceMenuExpanded=false;
-function page(html,kind='',hard=false){return '<article class="page '+kind+'" '+(hard?'data-density="hard"':'')+'><div class="page-inner '+(kind==='coverpage'?'cover':'')+'">'+(kind==='coverpage'?'':'<img class="page-logo" src="assets/favicon.svg" alt="" aria-hidden="true">')+html+'</div></article>'}
+function page(html,kind='',hard=false){return '<article class="page '+kind+'" '+(hard?'data-density="hard"':'')+'><div class="page-inner '+(kind==='coverpage'?'cover':'')+'">'+(kind==='coverpage'?'':'<span class="page-logo dh-email-sticker" aria-hidden="true"></span>')+html+'</div></article>'}
 function foot(number,kind){return ''}
 function thoughtsTitle(name){let n=String(name||'Contributor').trim().split(/\s+/)[0];return esc(n)+(n.toLowerCase().endsWith('s')?'’':'’s')+' Thoughts'}
 function chunks(value,first=105,subsequent=155){
@@ -2156,8 +2156,7 @@ function build(x){
  pieces.push(page('<img src="assets/02_closed_book.png" class="journal-cover-art" alt="Leather notebook cover embossed with a hummingbird" draggable="false" onerror="this.src=\'assets/journal.png\'">','coverpage',true));
 
  sectionPages.archive=pieces.length;
- const latest=all[0]||x;
- pieces.push(page('<div class="dh-welcome"><h2><span>Daily Hummingbird</span></h2><div class="dh-welcome-account" aria-live="polite"><p data-dh-greeting>Welcome to the journal.</p><p data-dh-access>Sign in to contribute your own reflections.</p><button type="button" data-dh-login>Contributor sign-in</button><button type="button" data-dh-logout hidden>Sign out</button><p data-dh-account-status role="status"></p></div><div class="dh-welcome-rule"></div><p class="dh-welcome-kicker">Latest published inspiration</p><button type="button" class="archive-entry dh-latest" data-entry-id="'+esc(latest.id)+'"><strong>'+esc(latest.title)+'</strong><span>Read and reflect →</span></button><div class="dh-welcome-rule"></div><button type="button" data-dh-index>Explore the index →</button></div>','dh-welcomepage'));
+ pieces.push(page('<div class="dh-welcome"><div class="index-today dh-welcome-heading"><strong><span class="index-title-highlight">Daily Hummingbird</span></strong></div><div class="dh-welcome-account" aria-live="polite"><p data-dh-greeting>Welcome to the journal.</p><p data-dh-access>Sign in to contribute your own reflections.</p><button type="button" data-dh-login>Contributor sign-in</button><button type="button" data-dh-logout hidden>Sign out</button><p data-dh-account-status role="status"></p></div><div class="dh-welcome-rule"></div><div data-dh-preview hidden><div class="index-current-date">Contributor Preview</div><p class="dh-preview-note">A little inspiration ahead of publication.</p><p class="dh-preview-placeholder">Your next discovery will appear here.</p></div></div>','archivepage dh-welcomepage'));
  sectionPages.index=pieces.length;
  const previous=all.filter(item=>item.id!==x.id);
  const indexEntry=item=>'<button type="button" class="archive-entry" data-entry-id="'+esc(item.id)+'"><span>'+esc(date(item.date))+'</span><strong>'+esc(item.title)+'</strong></button>';
