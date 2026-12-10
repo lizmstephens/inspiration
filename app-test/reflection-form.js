@@ -15,11 +15,41 @@ document.body.append(dialog);
 const $ = (s) => dialog.querySelector(s);
 const form = $('form'), signIn = $('.dh-signin'), signOut = $('.dh-signout'), status = $('.dh-status');
 let story = null, user = null, backendPromise = null, busy = false, approval = null, authReady = false, checkGeneration = 0;
+let landingStatus='', landingBusy=false;
 function setStatus(s){status.textContent=s}
+function paintLanding(){
+  document.querySelectorAll('.dh-welcome-account').forEach(panel=>{
+    const get=s=>panel.querySelector(s);
+    get('[data-dh-greeting]').textContent=user&&approval===true?'Welcome, '+(user.displayName||'contributor').split(/\s+/)[0]+'.':'Welcome to the journal.';
+    get('[data-dh-access]').textContent=!authReady?'Checking sign-in…':!user?'Sign in to contribute your own reflections.':approval===null?'Checking contributor access…':approval===true?'You are signed in as an approved contributor.':approval===false?'Contributions are currently by invitation only.':'Unable to verify contributor access.';
+    get('[data-dh-login]').hidden=!authReady||!!user;
+    get('[data-dh-logout]').hidden=!user;
+    get('[data-dh-login]').disabled=landingBusy;
+    get('[data-dh-logout]').disabled=landingBusy;
+    get('[data-dh-account-status]').textContent=landingStatus;
+  });
+}
+document.addEventListener('dh:landing-rendered',()=>{
+  if(!document.querySelector('.dh-welcome-account'))return;
+  paintLanding();
+  connect().catch(()=>{landingStatus='Sign-in is temporarily unavailable. Please reload to try again.';paintLanding()});
+});
+document.addEventListener('click',async e=>{
+  const btn=e.target.closest('[data-dh-login],[data-dh-logout]');
+  if(!btn||landingBusy||busy)return;
+  landingBusy=true;landingStatus='';paintLanding();
+  try{
+    const b=await connect();
+    if(btn.hasAttribute('data-dh-login'))await b.auth.signInWithPopup(b.authentication,new b.auth.GoogleAuthProvider());
+    else {await b.auth.signOut(b.authentication);form.reset();landingStatus='Signed out.';}
+  }catch(e){landingStatus='Google sign-in or sign-out did not complete. Please try again in your browser.';}
+  finally{landingBusy=false;paintLanding();}
+});
 function showAccount(){
   $('.dh-account').textContent=!authReady?'Checking sign-in…':!user?'Sign in with Google to contribute.':approval===null?'Checking contributor access…':approval===true?'Signed in as '+user.email:approval===false?'Daily Hummingbird is currently an invitation-only contributor community. You are welcome to explore the published journal.':'Unable to verify contributor access. Please try signing in again.';
   signIn.hidden=!authReady||!!user;signOut.hidden=!user;form.hidden=!user||approval!==true;
   if(user&&!form.elements.displayName.value)form.elements.displayName.value=user.displayName||'';
+  paintLanding();
 }
 async function connect(){
   if(!firebaseConfig)throw new Error('Google sign-in is not configured yet.');
