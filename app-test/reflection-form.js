@@ -108,7 +108,7 @@ async function connect(){
       const generation=++checkGeneration;
       if(user&&user.uid!==u?.uid)form.reset();
       user=u;approval=null;authReady=true;checkedContribution=null;++contributionGeneration;clearPreview();showAccount();
-      if(!u)return;
+      if(!u){if(dialog.open&&story?.mode==='comment')prepareContribution();return;}
       try{
         const invitation=await db.getDocFromServer(db.doc(firestore,'approvedContributors',u.email));
         if(generation!==checkGeneration)return;
