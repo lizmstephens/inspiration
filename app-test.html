@@ -2156,12 +2156,13 @@ function build(x){
  pieces.push(page('<img src="assets/02_closed_book.png" class="journal-cover-art" alt="Leather notebook cover embossed with a hummingbird" draggable="false" onerror="this.src=\'assets/journal.png\'">','coverpage',true));
 
  sectionPages.archive=pieces.length;
- pieces.push(page('<div class="dh-welcome"><div class="index-today dh-welcome-heading"><strong><span class="index-title-highlight">Daily Hummingbird</span></strong></div><div class="dh-welcome-account" aria-live="polite"><p data-dh-greeting>Welcome to the journal.</p><p data-dh-access>Sign in to contribute your own reflections.</p><button type="button" data-dh-login>Contributor sign-in</button><button type="button" data-dh-logout hidden>Sign out</button><p data-dh-account-status role="status"></p></div><div class="dh-welcome-rule"></div><div data-dh-preview hidden><div class="index-current-date">Contributor Preview</div><p class="dh-preview-note">A little inspiration ahead of publication.</p><p class="dh-preview-placeholder">Your next discovery will appear here.</p></div></div>','archivepage dh-welcomepage'));
+ pieces.push(page('<div class="dh-welcome"><div class="index-today dh-welcome-heading"><strong><span class="index-title-highlight">Daily Hummingbird</span></strong></div><div class="dh-welcome-account" aria-live="polite"><p data-dh-greeting>Welcome to the journal.</p><p data-dh-access>Sign in to contribute your own reflections.</p><button type="button" data-dh-login>Contributor sign-in</button><button type="button" data-dh-logout hidden>Sign out</button><p data-dh-account-status role="status"></p></div><div class="dh-welcome-rule"></div><div data-dh-preview hidden><div class="index-current-date">Contributor Preview</div><p class="dh-preview-note">A little inspiration ahead of publication.</p><p class="dh-preview-placeholder" data-dh-preview-status>Checking for your preview…</p><button type="button" class="index-today dh-preview-open" data-dh-preview-open hidden><strong><span class="index-title-highlight" data-dh-preview-title></span></strong><span>Read and reflect →</span></button></div></div>','archivepage dh-welcomepage'));
  sectionPages.index=pieces.length;
- const previous=all.filter(item=>item.id!==x.id);
+ const indexStory=x.privatePreview?(all[0]||x):x;
+ const previous=all.filter(item=>item.id!==indexStory.id);
  const indexEntry=item=>'<button type="button" class="archive-entry" data-entry-id="'+esc(item.id)+'"><span>'+esc(date(item.date))+'</span><strong>'+esc(item.title)+'</strong></button>';
  const firstEntries=previous.slice(0,5).map(indexEntry).join('');
- pieces.push(page('<div class="index-intro"><div class="index-current-date">'+esc(date(x.date))+'</div><button type="button" class="archive-entry index-today" data-today="1"><span>Today’s Inspiration</span><strong><span class="index-title-highlight">'+esc(x.title)+'</span></strong></button></div><div class="archive-list">'+firstEntries+'</div>','archivepage'));
+ pieces.push(page('<div class="index-intro"><div class="index-current-date">'+esc(date(indexStory.date))+'</div><button type="button" class="archive-entry index-today" '+(x.privatePreview?'data-entry-id="'+esc(indexStory.id)+'"':'data-today="1"')+'><span>Today’s Inspiration</span><strong><span class="index-title-highlight">'+esc(indexStory.title)+'</span></strong></button></div><div class="archive-list">'+firstEntries+'</div>','archivepage'));
  const perPage=6;
  for(let j=5;j<previous.length;j+=perPage){
   pieces.push(page('<div class="archive-list archive-list-continued">'+previous.slice(j,j+perPage).map(indexEntry).join('')+'</div>','archivepage'));
@@ -2392,6 +2393,13 @@ function turnTo(target,direction){
  sheetIndex=target;showSheet();
 }
 function render(x){activeInspiration=x;activeVoice=0;voiceMenuExpanded=false;sheets=build(x);sheetIndex=0;currentSection='archive';turning=false;showSheet()}
+document.addEventListener('dh:open-private-preview',e=>{
+ if(!all.length||!e.detail||!e.detail.id)return;
+ render({...e.detail,privatePreview:true});openSection('today');
+});
+document.addEventListener('dh:clear-private-preview',()=>{
+ if(activeInspiration?.privatePreview&&all.length){render(all[0]);openSection('archive');}
+});
 function chooseVoice(index){
  if(!activeInspiration)return;
  const chosen=Number(index);
