@@ -1,9 +1,8 @@
-import {commentsFor,displayComments} from './comments.js?v=4';
 import { firebaseConfig } from './firebase-config.js';
 const dialog = document.createElement('dialog');
 dialog.className = 'dh-reflection-dialog';
 dialog.innerHTML = `<div class="dh-reflection-header"><h2>Add your reflection</h2><button type="button" class="dh-close" aria-label="Close">×</button></div>
-<p class="dh-story"></p><div class="dh-discussion" hidden></div><p class="dh-account"></p>
+<p class="dh-story"></p><p class="dh-account"></p>
 <button type="button" class="dh-signin" hidden>Sign in with Google</button>
 <button type="button" class="dh-signout" hidden>Sign out</button>
 <form hidden>
@@ -24,7 +23,7 @@ function paintLanding(){
   document.querySelectorAll('.dh-welcome-account').forEach(panel=>{
     const get=s=>panel.querySelector(s);
     get('[data-dh-greeting]').textContent=user&&approval===true?'Welcome, '+(user.displayName||'contributor').split(/\s+/)[0]+'.':'Welcome to the journal.';
-    get('[data-dh-access]').textContent=!authReady?'Checking sign-in…':!user?'Sign in to write independent reflections and join the conversation.':approval===null?'Checking contributor access…':approval===true?'':approval===false?'Contributions are currently by invitation only.':'Unable to verify contributor access.';
+    get('[data-dh-access]').textContent=!authReady?'Checking sign-in…':!user?'Sign in to write reflections and suggest a discovery.':approval===null?'Checking contributor access…':approval===true?'':approval===false?'Contributions are currently by invitation only.':'Unable to verify contributor access.';
     get('[data-dh-login]').hidden=!authReady||!!user;
     get('[data-dh-logout]').hidden=!user;
     get('[data-dh-login]').disabled=landingBusy;
@@ -94,6 +93,7 @@ document.addEventListener('click',async e=>{
   finally{landingBusy=false;paintLanding();}
 });
 function showAccount(){
+  updateSuggestAccess();
   $('.dh-account').textContent=!authReady?'Checking sign-in…':!user?'Sign in with Google to contribute.':approval===null?'Checking contributor access…':approval===true?'Signed in as '+user.email:approval===false?'Daily Hummingbird is currently an invitation-only contributor community. You are welcome to explore the published journal.':'Unable to verify contributor access. Please try signing in again.';
   signIn.hidden=!authReady||!!user;signOut.hidden=!user;form.hidden=!user||approval!==true||!checkedContribution||checkedContribution.uid!==user.uid||checkedContribution.id!==story?.id||checkedContribution.mode!==story?.mode;
   if(user&&!form.elements.displayName.value)form.elements.displayName.value=user.displayName||'';
@@ -109,7 +109,7 @@ async function connect(){
       const generation=++checkGeneration;
       if(user&&user.uid!==u?.uid)form.reset();
       user=u;approval=null;authReady=true;checkedContribution=null;++contributionGeneration;clearPreview();showAccount();
-      if(!u){if(dialog.open&&story?.mode==='comment')prepareContribution();return;}
+      if(!u)return;
       try{
         const invitation=await db.getDocFromServer(db.doc(firestore,'approvedContributors',u.email));
         if(generation!==checkGeneration)return;
@@ -142,40 +142,29 @@ async function prepareContribution(){
   const generation=++contributionGeneration;
   const current=story, uid=user?.uid, email=user?.email;
   checkedContribution=null;form.hidden=true;
-  const comment=current.mode==='comment';
-  $('.dh-reflection-header h2').textContent=comment?'Join the Conversation':'Your Independent Reflection';
-  $('.dh-field-label').textContent=comment?'Add a comment':'Your Independent Reflection';
-  form.elements.reflection.placeholder=comment?'What would you like to add to the conversation?':'What did this story make you think about?';
-  form.querySelector('button[type=submit]').textContent=comment?'Submit comment for review':'Submit independent reflection';
-  const discussion=$('.dh-discussion');
-  discussion.replaceChildren();discussion.hidden=!comment;
+  $('.dh-reflection-header h2').textContent='Your Independent Reflection';
+  $('.dh-field-label').textContent='Your Independent Reflection';
+  form.elements.reflection.placeholder='What did this story make you think about?';
+  form.querySelector('button[type=submit]').textContent='Submit independent reflection';
   setStatus('');
   let stage='Connecting to Firebase';
   try{
     const b=await connect();
-    if(comment){
-      stage='Reading published comments for '+current.id;
-      const entries=await commentsFor(current.id);
-      if(generation!==contributionGeneration)return;
-      displayComments(discussion,entries);
-    }
     if(!uid||approval!==true)return;
     stage='Checking contribution configuration';
     const config=await b.db.getDocFromServer(b.db.doc(b.firestore,'contributionConfig','current'));
     if(generation!==contributionGeneration||user?.uid!==uid||approval!==true)return;
     if(!config.exists()||config.data().ready!==true){setStatus('The new contribution system has not been enabled yet.');return;}
-    if(!comment){
-      if(!current.expiresAt||Date.now()>=current.expiresAt){setStatus('Independent reflections have closed for this story.');return;}
-      stage='Reading your existing reflection';
-      const existing=await readOwnReflection(b,uid,email,current.id);
-      if(generation!==contributionGeneration||user?.uid!==uid||approval!==true)return;
-      if(existing){
-        form.elements.reflection.value=existing.reflection||'';
-        if(existing.name)form.elements.displayName.value=existing.name;
-        form.querySelector('button[type=submit]').textContent='Save revised reflection';
-        setStatus('You have already contributed. '+(existing.pending?'Your latest version is awaiting synchronisation.':'Status: '+(existing.status||'Received')+'.')+' You can revise it until publication.');
-        if(preview?.id===current.id){previewContributed=true;paintLanding();}
-      }
+    if(!current.expiresAt||Date.now()>=current.expiresAt){setStatus('Independent reflections have closed for this story.');return;}
+    stage='Reading your existing reflection';
+    const existing=await readOwnReflection(b,uid,email,current.id);
+    if(generation!==contributionGeneration||user?.uid!==uid||approval!==true)return;
+    if(existing){
+      form.elements.reflection.value=existing.reflection||'';
+      if(existing.name)form.elements.displayName.value=existing.name;
+      form.querySelector('button[type=submit]').textContent='Save revised reflection';
+      setStatus('You have already contributed. '+(existing.pending?'Your latest version is awaiting synchronisation.':'Status: '+(existing.status||'Received')+'.')+' You can revise it until publication.');
+      if(preview?.id===current.id){previewContributed=true;paintLanding();}
     }
     checkedContribution={uid,id:current.id,mode:current.mode};
     showAccount();
@@ -190,6 +179,7 @@ async function prepareContribution(){
 document.addEventListener('dh:add-reflection',async e=>{
   if(busy)return;
   const next=e.detail;
+  if(next?.mode!=='reflection')return;
   if(story?.id!==next.id||story?.mode!==next.mode)form.reset();
   story=next;checkedContribution=null;form.hidden=true;
   $('.dh-story').textContent=story.title;
@@ -209,7 +199,7 @@ signIn.addEventListener('click',async()=>{
 });
 signOut.addEventListener('click',async()=>{
   if(busy)return;
-  try{const b=await connect();await b.auth.signOut(b.authentication);form.reset();setStatus('Signed out.');if(story?.mode==='comment'&&dialog.open)prepareContribution();}
+  try{const b=await connect();await b.auth.signOut(b.authentication);form.reset();setStatus('Signed out.');}
   catch(e){setStatus('Unable to sign out. Please try again.')}
 });
 form.addEventListener('submit',async e=>{
@@ -220,18 +210,82 @@ form.addEventListener('submit',async e=>{
   try{
     const b=await connect();
     const data={uid:user.uid,email:user.email,name,storyId:String(story.id),consent:true,submittedAt:b.db.serverTimestamp()};
-    if(story.mode==='comment'){
-      await b.db.addDoc(b.db.collection(b.firestore,'commentRequests'),{...data,comment:reflection});
-      form.reset();form.elements.displayName.value=user.displayName||name;
-      setStatus('Thank you! Your comment is awaiting review. Once approved, it will appear in this story’s conversation.');
-    }else{
-      if(!story.expiresAt||Date.now()>=story.expiresAt)throw new Error('Reflection period closed');
-      await b.db.setDoc(b.db.doc(b.firestore,'blindReflectionRequests',user.email,'entries',String(story.id)),{...data,reflection});
-      form.elements.consent.checked=false;
-      form.querySelector('button[type=submit]').textContent='Save revised reflection';
-      if(preview?.id===story.id){previewContributed=true;paintLanding()}
-      setStatus('Thank you! Your Independent Reflection is saved for review. You can revise it until publication.');
-    }
+    if(!story.expiresAt||Date.now()>=story.expiresAt)throw new Error('Reflection period closed');
+    await b.db.setDoc(b.db.doc(b.firestore,'blindReflectionRequests',user.email,'entries',String(story.id)),{...data,reflection});
+    form.elements.consent.checked=false;
+    form.querySelector('button[type=submit]').textContent='Save revised reflection';
+    if(preview?.id===story.id){previewContributed=true;paintLanding()}
+    setStatus('Thank you! Your Independent Reflection is saved for review. You can revise it until publication.');
   }catch(e){setStatus('Your contribution could not be submitted. Your text is still here; please try again.')}
   finally{busy=false;form.querySelector('button[type=submit]').disabled=false;signOut.disabled=false}
 });
+
+// Suggestions go to the editor. No suggestion is added to a public story.
+const suggestTab=document.createElement('button');
+suggestTab.type='button';
+suggestTab.className='dh-suggest-tab';
+suggestTab.textContent='Suggest';
+suggestTab.setAttribute('aria-haspopup','dialog');
+const suggestion=document.createElement('dialog');
+suggestion.className='dh-reflection-dialog dh-suggestion';
+suggestion.setAttribute('aria-labelledby','suggest-title');
+suggestion.innerHTML=`<div class="dh-reflection-header"><h2 id="suggest-title">Suggest a Discovery</h2>
+<button type="button" class="dh-close" aria-label="Close">×</button></div>
+<p>What have you come across that might surprise someone else?</p>
+<form>
+<label>What did you discover?<input name="title" maxlength="100" required autofocus></label>
+<label>Source link (optional)<input type="url" name="source" maxlength="400" placeholder="https://"></label>
+<label>Why share it?<textarea name="reason" rows="4" maxlength="500" required placeholder="What caught your attention?"></textarea></label>
+<p>Review and send your suggestion to dailyhummingbirds@gmail.com from your registered email address. Liz will consider it for a future discovery.</p>
+<button type="submit">Open email draft</button>
+<button type="button" class="dh-copy">Copy suggestion</button>
+<div class="dh-status" role="status"></div>
+</form>`;
+const proposal=suggestion.querySelector('form');
+const notice=proposal.querySelector('[role=status]');
+let proposer=null;
+function updateSuggestAccess(){
+  const uid=approval===true&&user?user.uid:null;
+  if(uid!==proposer){
+    suggestion.close();
+    proposal.reset();
+    notice.textContent='';
+    proposer=uid;
+  }
+  if(!uid){suggestTab.remove();suggestion.remove();return}
+  if(!suggestTab.isConnected){
+    document.querySelector('.journal-tabs').append(suggestTab);
+    document.body.append(suggestion);
+  }
+}
+function canSuggest(){return !!proposer&&user?.uid===proposer&&approval===true}
+suggestTab.onclick=e=>{
+  e.stopPropagation();
+  if(canSuggest()){notice.textContent='';suggestion.showModal()}
+};
+suggestion.querySelector('.dh-close').onclick=()=>suggestion.close();
+proposal.oninput=e=>{notice.textContent='';e.target.setCustomValidity('')};
+function draft(){
+  if(!canSuggest())return;
+  const {title,source,reason}=proposal.elements;
+  for(const field of [title,reason])field.setCustomValidity(field.value.trim()?'':'Please enter some text.');
+  source.setCustomValidity(source.value&&!/^https?:\/\//i.test(source.value)?'Use an http or https link.':'');
+  if(!proposal.reportValidity())return;
+  return {subject:'Discovery suggestion — '+title.value.trim(),
+    body:[title.value.trim(),source.value.trim(),reason.value.trim()].filter(Boolean).join('\r\n\r\n')};
+}
+proposal.onsubmit=e=>{
+  e.preventDefault();
+  const message=draft();
+  if(!message)return;
+  notice.textContent='Send from your email app to finish. If it didn’t open, use Copy suggestion.';
+  location.href='mailto:dailyhummingbirds@gmail.com?subject='+encodeURIComponent(message.subject)+'&body='+encodeURIComponent(message.body);
+};
+suggestion.querySelector('.dh-copy').onclick=async()=>{
+  const message=draft();
+  if(!message)return;
+  try{
+    await navigator.clipboard.writeText(message.subject+'\n\n'+message.body);
+    notice.textContent='Copied. Paste into an email to dailyhummingbirds@gmail.com.';
+  }catch{notice.textContent='Please copy the text from the fields above.'}
+};
