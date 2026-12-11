@@ -1,4 +1,4 @@
-import {commentsFor,displayComments} from './comments.js?v=3';
+import {commentsFor,displayComments} from './comments.js?v=4';
 import { firebaseConfig } from './firebase-config.js';
 const dialog = document.createElement('dialog');
 dialog.className = 'dh-reflection-dialog';
