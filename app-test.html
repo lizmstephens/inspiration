@@ -2044,8 +2044,8 @@ body{
 <link rel="manifest" href="app-test/manifest.webmanifest">
 <link rel="apple-touch-icon" href="app-test/app-icon-192.png">
 <meta name="apple-mobile-web-app-title" content="Hummingbird Test">
-<link rel="stylesheet" href="app-test/reflection-form.css?v=7">
-<script type="module" src="app-test/reflection-form.js?v=20261211-7"></script>
+<link rel="stylesheet" href="app-test/reflection-form.css?v=8">
+<script type="module" src="app-test/reflection-form.js?v=20261211-8"></script>
 
 </head>
 <body>
@@ -2132,6 +2132,25 @@ function paginateVoice(textContent, makeMarkup,moveLinks){
  if(!wasOpened)stage.classList.remove('open-book');
  return parts;
 }
+function isPublishedReflection(c){
+ return !!(c&&c.approved===true&&String(c.name||'').trim()&&
+   (String(c.text||'').trim()||String(c.image||'').trim()));
+}
+function publishedCollaborators(profiles,stories){
+ const key=value=>String(value||'').trim().toLowerCase().replace(/\s+/g,' ');
+ const authors=new Set();
+ for(const item of stories){
+  if(String(item.thoughts||'').trim())authors.add('liz stephens');
+  for(const entry of (item.reflections||[]).filter(isPublishedReflection))authors.add(key(entry.name));
+ }
+ // Published bylines often use a first name. Skip ambiguous matches.
+ const firstNames=profiles.map(profile=>key(profile.name).split(' ')[0]);
+ return profiles.filter((profile,i)=>{
+  const first=firstNames[i];
+  return authors.has(key(profile.name))||
+   (authors.has(first)&&firstNames.indexOf(first)===firstNames.lastIndexOf(first));
+ });
+}
 function build(x){
  let pieces=[];sectionPages={};
  pieces.push(page('<img src="assets/02_closed_book.png" class="journal-cover-art" alt="Leather notebook cover embossed with a hummingbird" draggable="false" onerror="this.src=\'assets/journal.png\'">','coverpage',true));
@@ -2155,7 +2174,7 @@ function build(x){
  const voices=[{label:'Original Story',text:x.summary,kind:'original'}];
  if(x.discovery&&String(x.discovery).trim())voices.push({label:'AI',text:x.discovery,kind:'reflection'});
  if(x.thoughts&&String(x.thoughts).trim())voices.push({label:'Liz',text:x.thoughts,kind:'reflection'});
- (x.reflections||[]).filter(c=>c&&c.approved===true&&c.name&&((c.text&&String(c.text).trim())||c.image)).forEach(c=>{
+ (x.reflections||[]).filter(isPublishedReflection).forEach(c=>{
   const first=String(c.name).trim().split(/\s+/)[0];
   voices.push({label:first,text:c.text||'',image:c.image||'',kind:'reflection'});
  });
@@ -2445,7 +2464,8 @@ window.addEventListener('resize',refit);
 document.fonts?.addEventListener('loadingdone',refit);
 
 Promise.all([fetch('inspiration.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Could not load discoveries');return r.json()}),fetch('collaborators.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Could not load collaborators');return r.json()})]).then(([data,collaborators])=>{
- collaboratorData=collaborators;
+ collaboratorData=publishedCollaborators(collaborators,data);
+ document.querySelector('[data-section="collaborators"]').hidden=!collaboratorData.length;
  all=data.slice().sort((a,b)=>b.date.localeCompare(a.date));
  const param=new URLSearchParams(location.search).get('id');const chosen=all.find(x=>x.id===param)||all[0];render(chosen);
 }).catch(err=>{console.error(err);label.textContent='Unable to load discoveries';root.innerHTML='<p class="fallback-message">The discovery data could not be loaded. Please refresh the page.</p>'});
