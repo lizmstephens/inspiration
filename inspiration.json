@@ -1,5 +1,47 @@
 [
   {
+    "id": "bumblebee-cultural-transmission",
+    "date": "2026-12-11",
+    "title": "The bumblebees that developed their own culture",
+    "summary": "In a 2016 study published in *PLOS Biology*, researchers at Queen Mary University of London challenged bumblebees to retrieve artificial flowers containing sugar water by pulling strings. Very few bees discovered the technique independently, but others successfully learned by observing trained individuals. When researchers introduced a single trained bee into each experimental colony, the technique spread to most of its foragers. Newly trained bees subsequently became demonstrators themselves, allowing the acquired skill to persist even after the original demonstrator was no longer present. The experiments demonstrated how culturally transmitted behaviours can emerge in insects through relatively simple learning mechanisms.",
+    "thoughts": "Ha! Training of trainers!",
+    "tags": [
+      "science",
+      "behaviour",
+      "learning",
+      "culture",
+      "collaboration"
+    ],
+    "source": "https://doi.org/10.1371/journal.pbio.1002564",
+    "image": "https://journals.plos.org/plosbiology/article/figure/image?size=large&id=10.1371/image.pbio.v14.i10.g001",
+    "image_credit": "© 2016 Olli Loukola / PLOS Biology, CC BY",
+    "image_credit_url": "https://doi.org/10.1371/image.pbio.v14.i10",
+    "image_license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "image_status": "licensed",
+    "discovery": "What is particularly interesting about this experiment is the distinction between the ability to discover a solution and the ability to learn it. Very few bees independently worked out how to retrieve the reward, yet many were capable of mastering the technique once they had observed another bee doing it.\n\nThis suggests that the capacity of a group to solve problems depends not only on the ingenuity of its individual members, but also on how effectively discoveries spread between them.\n\nThe fact that newly trained bees became demonstrators themselves is particularly significant. The transmission of knowledge was not dependent on the continued presence of the original innovator.\n\nWe often measure innovation through the development of new ideas, with considerably less attention paid to the mechanisms through which those ideas become embedded in collective behaviour. Yet these are two quite different challenges.\n\nPerhaps we should devote as much ingenuity to designing how innovations spread as we do to developing the innovations themselves.",
+    "sources": [
+      {
+        "label": "Original source",
+        "url": "https://doi.org/10.1371/journal.pbio.1002564"
+      },
+      {
+        "label": "Subsequent study in Science",
+        "url": "https://doi.org/10.1126/science.aag2360"
+      },
+      {
+        "label": "Original experimental photograph",
+        "url": "https://doi.org/10.1371/image.pbio.v14.i10"
+      }
+    ],
+    "reflections": [
+      {
+        "name": "Erin",
+        "text": "It's fascinating to reflect on how much of what we know/do has been taught\nand passed down through society. Many little things that seem obvious or\nreflexive are all learned. I'm reminded of the social media videos that go\nviral because someone shows something mundane (like vomiting in a silver\nbowl) and so many other people resonate and say that's how their family\ndoes it as well. Amazing to think this also applies beyond humans!",
+        "approved": true
+      }
+    ]
+  },
+  {
     "id": "e-seed-self-burying-seeds",
     "date": "2026-12-10",
     "title": "The seeds that plant themselves when it rains",
