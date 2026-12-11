@@ -150,13 +150,13 @@
 #book .page.story.voice-story .story-date,
 #book .page.story.voice-story .voice-copy > p{font-size:16px!important}
 #book .page.voice-story.dh-sources .voice-part-count{margin-top:auto!important}
-.stage.open-book .journal-tabs button.dh-suggest-tab{background:#efbd98!important;color:#253047!important}
 .dh-suggestion p{margin:10px 0;font:16px/1.45 Georgia,serif}
 .dh-suggestion form p{font-size:14px;margin:0}
-@media(max-width:700px){
- .stage.open-book .journal-tabs:has(.dh-suggest-tab){gap:4px!important}
- .stage.open-book .journal-tabs:has(.dh-suggest-tab) button{padding-inline:6px!important;min-width:0!important;font-size:17px!important}
+#book .dh-welcome .dh-welcome-account button.dh-suggest-button{
+ display:block;margin:8px 0!important;text-decoration:none;
+ background:linear-gradient(transparent 58%,#efbd9880 58% 91%,transparent 91%)!important;
 }
-@media(min-width:701px) and (max-width:850px){
- .stage.open-book .journal-tabs:has(.dh-suggest-tab){left:54%!important;translate:0 -14px}
+.stage .journal-tabs button[hidden]{display:none!important}
+@media(max-width:350px){
+ #book .dh-welcome .dh-welcome-account{padding-inline:20px}
 }

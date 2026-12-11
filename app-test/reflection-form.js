@@ -43,6 +43,7 @@ function paintLanding(){
   });
 }
 document.addEventListener('dh:landing-rendered',()=>{
+  updateSuggestAccess();
   if(!document.querySelector('.dh-welcome-account'))return;
   paintLanding();
   if(approval===true&&!preview)loadPreview();
@@ -221,11 +222,11 @@ form.addEventListener('submit',async e=>{
 });
 
 // Suggestions go to the editor. No suggestion is added to a public story.
-const suggestTab=document.createElement('button');
-suggestTab.type='button';
-suggestTab.className='dh-suggest-tab';
-suggestTab.textContent='Suggest';
-suggestTab.setAttribute('aria-haspopup','dialog');
+const suggestButton=document.createElement('button');
+suggestButton.type='button';
+suggestButton.className='dh-suggest-button';
+suggestButton.textContent='Suggest a Discovery';
+suggestButton.setAttribute('aria-haspopup','dialog');
 const suggestion=document.createElement('dialog');
 suggestion.className='dh-reflection-dialog dh-suggestion';
 suggestion.setAttribute('aria-labelledby','suggest-title');
@@ -252,14 +253,13 @@ function updateSuggestAccess(){
     notice.textContent='';
     proposer=uid;
   }
-  if(!uid){suggestTab.remove();suggestion.remove();return}
-  if(!suggestTab.isConnected){
-    document.querySelector('.journal-tabs').append(suggestTab);
-    document.body.append(suggestion);
-  }
+  if(!uid){suggestButton.remove();suggestion.remove();return}
+  const account=document.querySelector('.dh-welcome-account');
+  if(account&&!account.contains(suggestButton))account.querySelector('[data-dh-logout]').before(suggestButton);
+  if(!suggestion.isConnected)document.body.append(suggestion);
 }
 function canSuggest(){return !!proposer&&user?.uid===proposer&&approval===true}
-suggestTab.onclick=e=>{
+suggestButton.onclick=e=>{
   e.stopPropagation();
   if(canSuggest()){notice.textContent='';suggestion.showModal()}
 };
