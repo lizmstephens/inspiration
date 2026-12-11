@@ -41,7 +41,7 @@ async function refresh() {
   if (!id) return;
   try {
     const rows=await commentsFor(id);
-    if (button) button.textContent='Join the Conversation ('+rows.length+')';
+    if (button) button.querySelector('.dh-count').textContent='('+rows.length+')';
     if (list) displayComments(list,rows);
   } catch {
     if (list) list.textContent='Comments could not load. Reopen this page to try again.';
