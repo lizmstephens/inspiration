@@ -2047,6 +2047,14 @@ body{
 <link rel="stylesheet" href="app-test/reflection-form.css?v=8">
 <script type="module" src="app-test/reflection-form.js?v=20261211-8"></script>
 
+<style>
+#book .static-leaf .page.dh-index .archive-list{flex:1 1 0!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important}
+#book .page.dh-index .index-intro,#book .page.dh-index .archive-entry{flex:none!important;max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere}
+#book .page.dh-index .archive-entry strong{max-height:none!important;white-space:normal!important;overflow-wrap:anywhere}
+@media(max-width:390px){
+ #book .static-leaf .page.dh-index>.page-inner{padding-inline:max(18px,calc(201px - 50vw))!important}
+}
+</style>
 </head>
 <body>
 <div style="position:fixed;z-index:9999;top:0;left:0;background:#ffe0a0;color:#172942;padding:5px 10px;font:600 12px/1.3 Arial,sans-serif;border-radius:0 0 6px 0">TEST VERSION</div>
@@ -2161,12 +2169,36 @@ function build(x){
  const indexStory=x.privatePreview?(all[0]||x):x;
  const previous=all.filter(item=>item.id!==indexStory.id);
  const indexEntry=item=>'<button type="button" class="archive-entry" data-entry-id="'+esc(item.id)+'"><span>'+esc(date(item.date))+'</span><strong>'+esc(item.title)+'</strong></button>';
- const firstEntries=previous.slice(0,5).map(indexEntry).join('');
- pieces.push(page('<div class="index-intro"><div class="index-current-date">'+esc(date(indexStory.date))+'</div><button type="button" class="archive-entry index-today" '+(x.privatePreview?'data-entry-id="'+esc(indexStory.id)+'"':'data-today="1"')+'><span>Today’s Inspiration</span><strong><span class="index-title-highlight">'+esc(indexStory.title)+'</span></strong></button></div><div class="archive-list">'+firstEntries+'</div>','archivepage'));
- const perPage=6;
- for(let j=5;j<previous.length;j+=perPage){
-  pieces.push(page('<div class="archive-list archive-list-continued">'+previous.slice(j,j+perPage).map(indexEntry).join('')+'</div>','archivepage'));
- }
+ const intro='<div class="index-intro"><div class="index-current-date">'+esc(date(indexStory.date))+'</div><button type="button" class="archive-entry index-today" '+(x.privatePreview?'data-entry-id="'+esc(indexStory.id)+'"':'data-today="1"')+'><span>Today’s Inspiration</span><strong><span class="index-title-highlight">'+esc(indexStory.title)+'</span></strong></button></div>';
+ // Measure each title and date on its actual side of the open notebook.
+ const indexStage=document.getElementById('journal-stage');
+ const alreadyOpen=indexStage.classList.contains('open-book');
+ indexStage.classList.add('open-book');
+ const leaf=document.createElement('div');
+ leaf.style.cssText='visibility:hidden!important;pointer-events:none!important';
+ root.appendChild(leaf);
+ let cursor=0,first=true;
+ do{
+  const left=!isSinglePage()&&(pieces.length-sectionPages.archive)%2===0;
+  leaf.className='static-leaf '+(left?'static-left':'static-right');
+  leaf.innerHTML=page((first?intro:'')+'<div class="archive-list'+(first?'':' archive-list-continued')+'"></div>','archivepage dh-index');
+  const list=leaf.querySelector('.archive-list');
+  const limit=list.getBoundingClientRect().bottom-6;
+  const start=cursor;
+  while(cursor<previous.length){
+   list.insertAdjacentHTML('beforeend',indexEntry(previous[cursor]));
+   const entry=list.lastElementChild;
+   if(entry.getBoundingClientRect().bottom>limit&&(first||cursor>start)){
+    entry.remove();
+    break;
+   }
+   cursor++;
+  }
+  pieces.push(leaf.innerHTML);
+  first=false;
+ }while(cursor<previous.length);
+ leaf.remove();
+ if(!alreadyOpen)indexStage.classList.remove('open-book');
  if(!isSinglePage()&&(pieces.length-sectionPages.archive)%2)pieces.push(page('','blankpage'));
  sectionPages.today=pieces.length;
  const img=x.image?'<figure class="paper-photo"><img src="'+link(x.image)+'" alt="Image accompanying '+esc(x.title)+'" loading="lazy"><figcaption class="photo-credit">'+(x.image_credit_url?'<a href="'+link(x.image_credit_url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.image_credit||'Image source')+'</a>':esc(x.image_credit||''))+(x.image_license_url?' · <a href="'+link(x.image_license_url)+'" target="_blank" rel="noopener noreferrer">Licence</a>':'')+'</figcaption></figure>':'';
