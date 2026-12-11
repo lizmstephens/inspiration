@@ -114,9 +114,9 @@
  font:700 26px/1.12 Caveat,'Segoe Print',cursive!important;
 }
 #book .page.story.voice-story .story-continuation-title{font-size:21px!important}
-#book .page.story.voice-story .story-date{font-size:16px!important;white-space:normal!important}
+#book .page.story.voice-story .story-date{white-space:normal!important}
 #book .page.voice-story .dh-actions{
- border-top:1px solid #ad865b66;margin-top:12px;padding-top:6px;display:grid;gap:2px;
+ border:0;margin-top:12px;padding-top:6px;display:grid;gap:2px;
  text-align:left;min-width:0;
 }
 #book .page.voice-story .dh-actions button{justify-self:start}
@@ -142,3 +142,11 @@
  #book .page.voice-story .dh-actions{margin-top:6px;padding-top:3px}
  #book .page.story.voice-story .story-intro .paper-photo img{height:98px!important}
 }
+
+#book .page.story.voice-story .story-continuation-title .ink-highlight{
+ background:linear-gradient(177deg,transparent 5%,rgba(239,172,143,.48) 8% 92%,transparent 96%);
+ padding:1px 2px 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone;
+}
+#book .page.story.voice-story .story-date,
+#book .page.story.voice-story .voice-copy > p{font-size:16px!important}
+#book .page.voice-story.dh-sources .voice-part-count{margin-top:auto!important}
