@@ -76,3 +76,6 @@
 .dh-discussion article{padding:10px 0;border-bottom:1px solid #d5c8a9}
 .dh-discussion article strong{font:600 22px/1.2 'Caveat','Segoe Print',cursive;color:#203851}
 .dh-discussion article p{margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+#book .dh-comments-link,#book .dh-comments-page .dh-reflect-button{display:block!important;background:transparent!important;color:#314c64!important;font:600 15px/1.3 'DM Sans',sans-serif!important;border:none!important;padding:5px 0!important;text-decoration:underline!important;text-underline-offset:3px;cursor:pointer}
+#book .dh-comments-page .dh-note,#book .dh-comments-page .dh-discussion{font:15px/1.45 'DM Sans',sans-serif;color:#203851}
+#book .dh-comments-page .dh-discussion{max-height:min(34dvh,45%);overflow-y:auto;touch-action:pan-y}

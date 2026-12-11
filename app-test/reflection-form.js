@@ -1,3 +1,4 @@
+import {commentsFor,displayComments} from './comments.js';
 import { firebaseConfig } from './firebase-config.js';
 const dialog = document.createElement('dialog');
 dialog.className = 'dh-reflection-dialog';
@@ -23,7 +24,7 @@ function paintLanding(){
   document.querySelectorAll('.dh-welcome-account').forEach(panel=>{
     const get=s=>panel.querySelector(s);
     get('[data-dh-greeting]').textContent=user&&approval===true?'Welcome, '+(user.displayName||'contributor').split(/\s+/)[0]+'.':'Welcome to the journal.';
-    get('[data-dh-access]').textContent=!authReady?'Checking sign-in…':!user?'Sign in to contribute your own reflections.':approval===null?'Checking contributor access…':approval===true?'':approval===false?'Contributions are currently by invitation only.':'Unable to verify contributor access.';
+    get('[data-dh-access]').textContent=!authReady?'Checking sign-in…':!user?'Sign in to write reflections and comments.':approval===null?'Checking contributor access…':approval===true?'':approval===false?'Contributions are currently by invitation only.':'Unable to verify contributor access.';
     get('[data-dh-login]').hidden=!authReady||!!user;
     get('[data-dh-logout]').hidden=!user;
     get('[data-dh-login]').disabled=landingBusy;
@@ -142,10 +143,10 @@ async function prepareContribution(){
   const current=story, uid=user?.uid, email=user?.email;
   checkedContribution=null;form.hidden=true;
   const comment=current.mode==='comment';
-  $('.dh-reflection-header h2').textContent=comment?'Conversation':'Your reflection';
+  $('.dh-reflection-header h2').textContent=comment?'Article comments':'Your reflection';
   $('.dh-field-label').textContent=comment?'Add a comment':'Your reflection';
   form.elements.reflection.placeholder=comment?'What would you like to add to the conversation?':'What did this story make you think about?';
-  form.querySelector('button[type=submit]').textContent=comment?'Submit comment':'Submit reflection';
+  form.querySelector('button[type=submit]').textContent=comment?'Submit comment for review':'Submit reflection';
   const discussion=$('.dh-discussion');
   discussion.replaceChildren();discussion.hidden=!comment;
   setStatus('');
@@ -154,15 +155,9 @@ async function prepareContribution(){
     const b=await connect();
     if(comment){
       stage='Reading published comments for '+current.id;
-      const snap=await b.db.getDocsFromServer(b.db.collection(b.firestore,'publishedComments',current.id,'entries'));
+      const entries=await commentsFor(current.id);
       if(generation!==contributionGeneration)return;
-      const entries=snap.docs.map(x=>x.data()).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
-      if(!entries.length){const p=document.createElement('p');p.textContent='No comments yet.';discussion.append(p)}
-      for(const entry of entries){
-        const a=document.createElement('article'),name=document.createElement('strong'),body=document.createElement('p');
-        name.textContent=entry.name||'Contributor';body.textContent=entry.comment||'';
-        a.append(name,body);discussion.append(a);
-      }
+      displayComments(discussion,entries);
     }
     if(!uid||approval!==true)return;
     stage='Checking contribution configuration';
@@ -228,7 +223,7 @@ form.addEventListener('submit',async e=>{
     if(story.mode==='comment'){
       await b.db.addDoc(b.db.collection(b.firestore,'commentRequests'),{...data,comment:reflection});
       form.reset();form.elements.displayName.value=user.displayName||name;
-      setStatus('Thank you! Your comment is awaiting review.');
+      setStatus('Thank you! Your comment is awaiting review. Once approved, it will appear on this story’s Comments page.');
     }else{
       if(!story.expiresAt||Date.now()>=story.expiresAt)throw new Error('Reflection period closed');
       await b.db.setDoc(b.db.doc(b.firestore,'blindReflectionRequests',user.email,'entries',String(story.id)),{...data,reflection});
