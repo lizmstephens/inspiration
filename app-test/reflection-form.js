@@ -1,4 +1,4 @@
-import {commentsFor,displayComments} from './comments.js';
+import {commentsFor,displayComments} from './comments.js?v=3';
 import { firebaseConfig } from './firebase-config.js';
 const dialog = document.createElement('dialog');
 dialog.className = 'dh-reflection-dialog';
@@ -8,9 +8,9 @@ dialog.innerHTML = `<div class="dh-reflection-header"><h2>Add your reflection</h
 <button type="button" class="dh-signout" hidden>Sign out</button>
 <form hidden>
 <label>Display name <input name="displayName" maxlength="100" required autocomplete="name"></label>
-<label><span class="dh-field-label">Your reflection</span> <textarea name="reflection" rows="7" maxlength="12000" required placeholder="What did this story make you think about?"></textarea></label>
+<label><span class="dh-field-label">Your Independent Reflection</span> <textarea name="reflection" rows="7" maxlength="12000" required placeholder="What did this story make you think about?"></textarea></label>
 <label class="dh-consent"><input type="checkbox" name="consent" required> <span class="dh-consent-copy">I agree that my name and contribution may be published in Daily Hummingbird after review. My email is used to identify my contribution and is not published.</span></label>
-<button type="submit">Submit reflection</button>
+<button type="submit">Submit independent reflection</button>
 </form><p class="dh-status" role="status" aria-live="polite"></p>`;
 document.body.append(dialog);
 const $ = (s) => dialog.querySelector(s);
@@ -24,7 +24,7 @@ function paintLanding(){
   document.querySelectorAll('.dh-welcome-account').forEach(panel=>{
     const get=s=>panel.querySelector(s);
     get('[data-dh-greeting]').textContent=user&&approval===true?'Welcome, '+(user.displayName||'contributor').split(/\s+/)[0]+'.':'Welcome to the journal.';
-    get('[data-dh-access]').textContent=!authReady?'Checking sign-in…':!user?'Sign in to write reflections and comments.':approval===null?'Checking contributor access…':approval===true?'':approval===false?'Contributions are currently by invitation only.':'Unable to verify contributor access.';
+    get('[data-dh-access]').textContent=!authReady?'Checking sign-in…':!user?'Sign in to write independent reflections and join the conversation.':approval===null?'Checking contributor access…':approval===true?'':approval===false?'Contributions are currently by invitation only.':'Unable to verify contributor access.';
     get('[data-dh-login]').hidden=!authReady||!!user;
     get('[data-dh-logout]').hidden=!user;
     get('[data-dh-login]').disabled=landingBusy;
@@ -40,7 +40,7 @@ function paintLanding(){
     message.hidden=!!valid;
     message.textContent=previewStatus;
     section.querySelector('[data-dh-preview-contributed]').hidden=!valid||!previewContributed;
-    section.querySelector('[data-dh-preview-action]').textContent=previewContributed?'Read or view your reflection →':'Read and reflect →';
+    section.querySelector('[data-dh-preview-action]').textContent=previewContributed?'View or edit your Independent Reflection →':'Write your Independent Reflection →';
   });
 }
 document.addEventListener('dh:landing-rendered',()=>{
@@ -143,10 +143,10 @@ async function prepareContribution(){
   const current=story, uid=user?.uid, email=user?.email;
   checkedContribution=null;form.hidden=true;
   const comment=current.mode==='comment';
-  $('.dh-reflection-header h2').textContent=comment?'Article comments':'Your reflection';
-  $('.dh-field-label').textContent=comment?'Add a comment':'Your reflection';
+  $('.dh-reflection-header h2').textContent=comment?'Join the Conversation':'Your Independent Reflection';
+  $('.dh-field-label').textContent=comment?'Add a comment':'Your Independent Reflection';
   form.elements.reflection.placeholder=comment?'What would you like to add to the conversation?':'What did this story make you think about?';
-  form.querySelector('button[type=submit]').textContent=comment?'Submit comment for review':'Submit reflection';
+  form.querySelector('button[type=submit]').textContent=comment?'Submit comment for review':'Submit independent reflection';
   const discussion=$('.dh-discussion');
   discussion.replaceChildren();discussion.hidden=!comment;
   setStatus('');
@@ -223,14 +223,14 @@ form.addEventListener('submit',async e=>{
     if(story.mode==='comment'){
       await b.db.addDoc(b.db.collection(b.firestore,'commentRequests'),{...data,comment:reflection});
       form.reset();form.elements.displayName.value=user.displayName||name;
-      setStatus('Thank you! Your comment is awaiting review. Once approved, it will appear on this story’s Comments page.');
+      setStatus('Thank you! Your comment is awaiting review. Once approved, it will appear in this story’s conversation.');
     }else{
       if(!story.expiresAt||Date.now()>=story.expiresAt)throw new Error('Reflection period closed');
       await b.db.setDoc(b.db.doc(b.firestore,'blindReflectionRequests',user.email,'entries',String(story.id)),{...data,reflection});
       form.elements.consent.checked=false;
       form.querySelector('button[type=submit]').textContent='Save revised reflection';
       if(preview?.id===story.id){previewContributed=true;paintLanding()}
-      setStatus('Thank you! Your reflection is saved for review. You can revise it until publication.');
+      setStatus('Thank you! Your Independent Reflection is saved for review. You can revise it until publication.');
     }
   }catch(e){setStatus('Your contribution could not be submitted. Your text is still here; please try again.')}
   finally{busy=false;form.querySelector('button[type=submit]').disabled=false;signOut.disabled=false}
