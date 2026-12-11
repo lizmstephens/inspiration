@@ -149,9 +149,11 @@ async function prepareContribution(){
   const discussion=$('.dh-discussion');
   discussion.replaceChildren();discussion.hidden=!comment;
   setStatus('');
+  let stage='Connecting to Firebase';
   try{
     const b=await connect();
     if(comment){
+      stage='Reading published comments for '+current.id;
       const snap=await b.db.getDocsFromServer(b.db.collection(b.firestore,'publishedComments',current.id,'entries'));
       if(generation!==contributionGeneration)return;
       const entries=snap.docs.map(x=>x.data()).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
@@ -163,11 +165,13 @@ async function prepareContribution(){
       }
     }
     if(!uid||approval!==true)return;
+    stage='Checking contribution configuration';
     const config=await b.db.getDocFromServer(b.db.doc(b.firestore,'contributionConfig','current'));
     if(generation!==contributionGeneration||user?.uid!==uid||approval!==true)return;
     if(!config.exists()||config.data().ready!==true){setStatus('The new contribution system has not been enabled yet.');return;}
     if(!comment){
       if(!current.expiresAt||Date.now()>=current.expiresAt){setStatus('Independent reflections have closed for this story.');return;}
+      stage='Reading your existing reflection';
       const existing=await readOwnReflection(b,uid,email,current.id);
       if(generation!==contributionGeneration||user?.uid!==uid||approval!==true)return;
       if(existing){
@@ -182,7 +186,10 @@ async function prepareContribution(){
     showAccount();
   }catch(e){
     if(generation!==contributionGeneration)return;
-    setStatus('Unable to load contributions. Please try again when the new sync is configured.');
+    const code=e?.code||'unknown';
+    console.warn('Daily Hummingbird contribution check:',stage,code);
+    const hint=code==='permission-denied'?'Firebase refused access. Check the published Firestore rules and story registration.':code==='unavailable'?'Firebase could not be reached. Check your connection and try again.':'The contribution check did not complete.';
+    setStatus(stage+' — '+code+'. '+hint);
   }
 }
 document.addEventListener('dh:add-reflection',async e=>{
