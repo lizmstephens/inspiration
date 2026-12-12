@@ -42,7 +42,9 @@ function paintLanding(){
     section.querySelector('[data-dh-preview-action]').textContent=previewContributed?'View or edit your Independent Reflection →':'Write your Independent Reflection →';
   });
 }
-document.addEventListener('dh:landing-rendered',()=>{
+let publishedId;
+document.addEventListener('dh:landing-rendered',event=>{
+  publishedId=event.detail?.publishedId;
   updateSuggestAccess();
   if(!document.querySelector('.dh-welcome-account'))return;
   paintLanding();
@@ -221,7 +223,7 @@ form.addEventListener('submit',async e=>{
   finally{busy=false;form.querySelector('button[type=submit]').disabled=false;signOut.disabled=false}
 });
 
-// Suggestions go to the editor. No suggestion is added to a public story.
+// Only the link is shown in the Suggestions sheet.
 const suggestButton=document.createElement('button');
 suggestButton.type='button';
 suggestButton.className='dh-suggest-button';
@@ -232,14 +234,10 @@ suggestion.className='dh-reflection-dialog dh-suggestion';
 suggestion.setAttribute('aria-labelledby','suggest-title');
 suggestion.innerHTML=`<div class="dh-reflection-header"><h2 id="suggest-title">Suggest a Discovery</h2>
 <button type="button" class="dh-close" aria-label="Close">×</button></div>
-<p>What have you come across that might surprise someone else?</p>
+<p>Our AI will consider your link for a future discovery.</p>
 <form>
-<label>What did you discover?<input name="title" maxlength="100" required autofocus></label>
-<label>Source link (optional)<input type="url" name="source" maxlength="400" placeholder="https://"></label>
-<label>Why share it?<textarea name="reason" rows="4" maxlength="500" required placeholder="What caught your attention?"></textarea></label>
-<p>Review and send your suggestion to dailyhummingbirds@gmail.com from your registered email address. Liz will consider it for a future discovery.</p>
-<button type="submit">Open email draft</button>
-<button type="button" class="dh-copy">Copy suggestion</button>
+<label>Link<input type="url" name="source" maxlength="2048" placeholder="https://" required autofocus inputmode="url"></label>
+<button type="submit">Submit suggestion</button>
 <div class="dh-status" role="status"></div>
 </form>`;
 const proposal=suggestion.querySelector('form');
@@ -250,6 +248,7 @@ function updateSuggestAccess(){
   if(uid!==proposer){
     suggestion.close();
     proposal.reset();
+    proposal.elements.source.setCustomValidity('');
     notice.textContent='';
     proposer=uid;
   }
@@ -265,27 +264,46 @@ suggestButton.onclick=e=>{
 };
 suggestion.querySelector('.dh-close').onclick=()=>suggestion.close();
 proposal.oninput=e=>{notice.textContent='';e.target.setCustomValidity('')};
-function draft(){
-  if(!canSuggest())return;
-  const {title,source,reason}=proposal.elements;
-  for(const field of [title,reason])field.setCustomValidity(field.value.trim()?'':'Please enter some text.');
-  source.setCustomValidity(source.value&&!/^https?:\/\//i.test(source.value)?'Use an http or https link.':'');
-  if(!proposal.reportValidity())return;
-  return {subject:'Discovery suggestion — '+title.value.trim(),
-    body:[title.value.trim(),source.value.trim(),reason.value.trim()].filter(Boolean).join('\r\n\r\n')};
-}
-proposal.onsubmit=e=>{
+const submitSuggestion=proposal.querySelector('button[type=submit]');
+proposal.onsubmit=async e=>{
   e.preventDefault();
-  const message=draft();
-  if(!message)return;
-  notice.textContent='Send from your email app to finish. If it didn’t open, use Copy suggestion.';
-  location.href='mailto:dailyhummingbirds@gmail.com?subject='+encodeURIComponent(message.subject)+'&body='+encodeURIComponent(message.body);
-};
-suggestion.querySelector('.dh-copy').onclick=async()=>{
-  const message=draft();
-  if(!message)return;
+  if(!canSuggest()||submitSuggestion.disabled)return;
+  const field=proposal.elements.source;
+  let url;
   try{
-    await navigator.clipboard.writeText(message.subject+'\n\n'+message.body);
-    notice.textContent='Copied. Paste into an email to dailyhummingbirds@gmail.com.';
-  }catch{notice.textContent='Please copy the text from the fields above.'}
+    const raw=field.value.trim();
+    const parsed=new URL(raw);
+    if(!/^https?:\/\//i.test(raw)||/\s/.test(raw)||parsed.username||parsed.password||
+       !parsed.hostname.includes('.')||parsed.href.length>2048)throw new Error();
+    url=parsed.href;
+  }catch{
+    field.setCustomValidity('Please enter a single web link starting with https:// or http://.');
+    field.reportValidity();
+    return;
+  }
+  const uid=proposer;
+  submitSuggestion.disabled=true;
+  field.readOnly=true;
+  notice.textContent='Submitting…';
+  try{
+    const b=await connect();
+    if(!canSuggest()||uid!==proposer)return;
+    if(!publishedId)throw new Error('No published discovery');
+    // The existing contributor sync needs a published ID for routing.
+    // A reserved submission ID separates links from legacy comments.
+    const bucket=b.db.collection(b.firestore,'commentRequests');
+    const ref=b.db.doc(bucket,'suggestion-'+b.db.doc(bucket).id);
+    await b.db.setDoc(ref,{
+      uid,email:user.email,name:'Discovery suggestion',storyId:String(publishedId),
+      comment:url,consent:true,submittedAt:b.db.serverTimestamp()
+    });
+    if(uid!==proposer)return;
+    proposal.reset();
+    notice.textContent='Thank you! Your link has been submitted for consideration.';
+  }catch{
+    if(uid===proposer)notice.textContent='Your link could not be submitted. Please try again.';
+  }finally{
+    submitSuggestion.disabled=false;
+    field.readOnly=false;
+  }
 };
