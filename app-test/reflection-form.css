@@ -161,9 +161,9 @@
 #book .page.dh-front .page-logo{display:none!important}
 #book .page.dh-front>.page-inner{display:flex!important;flex-direction:column;gap:24px;overflow-y:auto!important;padding:38px 26px!important;color:#1b3247}
 #book .page.dh-front .dh-welcome,#book .dh-front .dh-daily{flex:none;max-height:none;overflow:visible;min-width:0}
-#book .dh-masthead{display:flex;align-items:center;gap:3%;container-type:inline-size;margin-bottom:12px}
+#book .dh-masthead{display:flex;align-items:flex-end;container-type:inline-size;margin-bottom:clamp(40px,8vh,85px)}
 #book .dh-masthead span{font:700 min(9.5cqw,44px)/1.2 Caveat,cursive;white-space:nowrap;background:linear-gradient(178deg,transparent 66%,#efac8f88 69% 88%,transparent 91%)}
-#book .dh-masthead .dh-bird{flex:none;width:21%!important;height:auto!important;aspect-ratio:370/257;mix-blend-mode:multiply}
+#book .dh-masthead .dh-bird{flex:none;margin-left:-5%;width:37%!important;height:auto!important;aspect-ratio:370/257;mix-blend-mode:multiply}
 #book .dh-daily .dh-suggest-button{justify-self:start;text-decoration:underline;text-underline-offset:4px}
 #book .dh-identity{display:flex;align-items:baseline;gap:15px;flex-wrap:wrap}
 #book .dh-front .dh-welcome [data-dh-greeting]{font:600 29px/1.15 Caveat,cursive!important;overflow-wrap:anywhere}
@@ -182,7 +182,7 @@
 #book .dh-daily button:hover,#book .dh-home:hover{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:700px){
  #book .page.dh-front>.page-inner{padding:16px max(18px,calc(201px - 50vw))!important;gap:12px}
- #book .dh-front .dh-masthead{max-width:282px}
+ #book .dh-front .dh-masthead{max-width:282px;margin-bottom:26px}
  #book .dh-front .dh-daily{gap:12px}
  #book .dh-front .dh-daily button span{font-size:23px}
  #book .dh-front .dh-welcome{gap:6px}
