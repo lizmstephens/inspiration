@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#fff4e0"><link rel="icon" href="app/bird-round-192.png" type="image/png">
+<meta name="theme-color" content="#fff4e0"><link rel="icon" href="app/launcher-round-192.png" sizes="192x192" type="image/png">
 <title>Daily Hummingbird</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,450;9..144,600;9..144,700&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -1549,7 +1549,7 @@ body{
 }
 @media(max-width:700px){
  body{
-  background:#d9bd9a url('assets/01_oak_table.png') center top / 100% auto no-repeat!important;
+  background:#d9bd9a url('assets/hummingbird-table-mobile.png') center top / 100% auto no-repeat!important;
   background-attachment:fixed!important;
  }
  .stage,.stage.open-book{
@@ -1614,7 +1614,7 @@ body{
     including the area beneath the controls. */
  html,body{min-height:100vh!important;min-height:100dvh!important}
  body{
-  background-image:url('assets/01_oak_table.png')!important;
+  background-image:url('assets/hummingbird-table-mobile.png')!important;
   background-color:#d9bd9a!important;
   background-repeat:no-repeat!important;
   background-position:center top!important;
@@ -2041,7 +2041,7 @@ body{
 </style>
 
 <style id="reflections-images">.reflection-illustration{margin:0 auto 0.5rem;text-align:center}.reflection-illustration img{display:block;max-width:100%;width:auto;max-height:48vh;height:auto;object-fit:contain;margin:0 auto}.reflection-illustration figcaption{font-size:.85em}</style>
-<link rel="manifest" href="app/manifest.webmanifest?v=2">
+<link rel="manifest" href="app/manifest.webmanifest?v=3">
 <style>
 /* Show the coffeehouse corner of the original desk, keeping the loose sketches off the page. */
 body::after{
@@ -2050,9 +2050,12 @@ body::after{
  background:url("assets/hummingbird-table.png") right top / 348% auto no-repeat;
  mask-image:radial-gradient(ellipse 55% 77% at 57% 0%,black 66%,transparent 98%);
 }
-@media(max-width:700px){body::after{width:min(57.6vw,35vh)}}
+@media(max-width:700px), (pointer:coarse) and (max-width:1024px){
+ body{background:#d9bd9a url("assets/hummingbird-table-mobile.png") right top / cover no-repeat!important}
+ body::after{content:none}
+}
 </style>
-<link rel="apple-touch-icon" href="app/app-icon-192.png">
+<link rel="apple-touch-icon" sizes="192x192" href="app/launcher-round-192.png">
 <meta name="apple-mobile-web-app-title" content="Hummingbird">
 <link rel="stylesheet" href="app/reflection-form.css?v=11">
 <script type="module" src="app/reflection-form.js?v=20261212-3"></script>
