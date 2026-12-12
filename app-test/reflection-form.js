@@ -22,14 +22,16 @@ function setStatus(s){status.textContent=s}
 function paintLanding(){
   document.querySelectorAll('.dh-welcome-account').forEach(panel=>{
     const get=s=>panel.querySelector(s);
-    get('[data-dh-greeting]').textContent=user&&approval===true?'Welcome, '+(user.displayName||'contributor').split(/\s+/)[0]+'.':'Welcome to the journal.';
-    get('[data-dh-access]').textContent=!authReady?'Checking sign-in…':!user?'Sign in to write reflections and suggest a discovery.':approval===null?'Checking contributor access…':approval===true?'':approval===false?'Contributions are currently by invitation only.':'Unable to verify contributor access.';
+    const firstName=user?.displayName?.trim().split(/\s+/)[0];
+    get('[data-dh-greeting]').textContent=firstName?'Welcome '+firstName:'Welcome';
+    get('[data-dh-access]').textContent=!authReady?'Checking sign-in…':!user?'Sign in for your contributor preview.':approval===null?'Checking contributor access…':approval===true?'':approval===false?'Contributions are currently by invitation only.':'Unable to verify contributor access.';
     get('[data-dh-login]').hidden=!authReady||!!user;
     get('[data-dh-logout]').hidden=!user;
     get('[data-dh-login]').disabled=landingBusy;
     get('[data-dh-logout]').disabled=landingBusy;
     get('[data-dh-account-status]').textContent=landingStatus;
-    const section=panel.closest('.dh-welcome').querySelector('[data-dh-preview]');
+  });
+  document.querySelectorAll('[data-dh-preview]').forEach(section=>{
     section.hidden=approval!==true;
     const button=section.querySelector('[data-dh-preview-open]');
     const valid=approval===true&&preview&&Date.now()<preview.expiresAt;
@@ -39,14 +41,13 @@ function paintLanding(){
     message.hidden=!!valid;
     message.textContent=previewStatus;
     section.querySelector('[data-dh-preview-contributed]').hidden=!valid||!previewContributed;
-    section.querySelector('[data-dh-preview-action]').textContent=previewContributed?'View or edit your Independent Reflection →':'Write your Independent Reflection →';
   });
 }
 let publishedId;
 document.addEventListener('dh:landing-rendered',event=>{
   publishedId=event.detail?.publishedId;
   updateSuggestAccess();
-  if(!document.querySelector('.dh-welcome-account'))return;
+  if(!document.querySelector('.dh-welcome-account,[data-dh-preview]'))return;
   paintLanding();
   if(approval===true&&!preview)loadPreview();
   connect().catch(()=>{landingStatus='Sign-in is temporarily unavailable. Please reload to try again.';paintLanding()});
@@ -254,7 +255,7 @@ function updateSuggestAccess(){
   }
   if(!uid){suggestButton.remove();suggestion.remove();return}
   const account=document.querySelector('.dh-welcome-account');
-  if(account&&!account.contains(suggestButton))account.querySelector('[data-dh-logout]').before(suggestButton);
+  if(account&&!account.contains(suggestButton))account.append(suggestButton);
   if(!suggestion.isConnected)document.body.append(suggestion);
 }
 function canSuggest(){return !!proposer&&user?.uid===proposer&&approval===true}

@@ -2044,8 +2044,8 @@ body{
 <link rel="manifest" href="app-test/manifest.webmanifest">
 <link rel="apple-touch-icon" href="app-test/app-icon-192.png">
 <meta name="apple-mobile-web-app-title" content="Hummingbird Test">
-<link rel="stylesheet" href="app-test/reflection-form.css?v=8">
-<script type="module" src="app-test/reflection-form.js?v=20261212-1"></script>
+<link rel="stylesheet" href="app-test/reflection-form.css?v=9">
+<script type="module" src="app-test/reflection-form.js?v=20261212-2"></script>
 
 <style>
 #book .static-leaf .page.dh-index .archive-list{flex:1 1 0!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important}
@@ -2061,7 +2061,7 @@ body{
 
 
 <main>
- <div class="stage" id="journal-stage"><div class="open-leather" aria-hidden="true"></div><div class="closed-leather" aria-hidden="true"></div><div class="sunlight" aria-hidden="true"></div><div class="journal-tabs"><button type="button" data-section="archive">Index</button><button type="button" data-section="about">About</button><button type="button" data-section="collaborators">Collaborators</button></div><div id="book" aria-label="Interactive discovery notebook"></div></div>
+ <div class="stage" id="journal-stage"><div class="open-leather" aria-hidden="true"></div><div class="closed-leather" aria-hidden="true"></div><div class="sunlight" aria-hidden="true"></div><div class="journal-tabs"><button type="button" data-section="index">Index</button><button type="button" data-section="about">About</button><button type="button" data-section="collaborators">Collaborators</button></div><div id="book" aria-label="Interactive discovery notebook"></div></div>
  <div class="controls"><button id="prev" aria-label="Previous page" disabled>‹</button><div id="page-label" aria-live="polite">Opening notebook…</div><button id="next" aria-label="Next page" disabled>›</button></div>
 </main>
 <script>
@@ -2069,7 +2069,15 @@ body{
 'use strict';
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const link=u=>{try{const x=new URL(u,location.href);return ['http:','https:'].includes(x.protocol)?esc(x.href):'#'}catch(e){return '#'}};
-const date=s=>new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(s+'T12:00:00Z'));
+const journalDate=new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+function date(value){
+ const parts=journalDate.formatToParts(new Date(value+'T12:00:00Z'));
+ return parts.filter(part=>part.type!=='literal').map(({type,value})=>{
+  if(type!=='day')return value;
+  const n=Number(value);
+  return value+((n>=11&&n<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
+ }).join(' ');
+}
 const root=document.getElementById('book');
 const label=document.getElementById('page-label'),prev=document.getElementById('prev'),next=document.getElementById('next');
 let flip=null,pages=[],all=[],current=0,sectionPages={};
@@ -2159,17 +2167,36 @@ function publishedCollaborators(profiles,stories){
    (authors.has(first)&&firstNames.indexOf(first)===firstNames.lastIndexOf(first));
  });
 }
+function reflectionVoices(x){
+ const voices=[];
+ if(x.discovery&&String(x.discovery).trim())voices.push({label:'AI',text:x.discovery,kind:'reflection'});
+ if(x.thoughts&&String(x.thoughts).trim())voices.push({label:'Liz',text:x.thoughts,kind:'reflection'});
+ (x.reflections||[]).filter(isPublishedReflection).forEach(c=>{
+  const first=String(c.name).trim().split(/\s+/)[0];
+  voices.push({label:first,text:c.text||'',image:c.image||'',kind:'reflection'});
+ });
+ return voices;
+}
 function build(x){
  let pieces=[];sectionPages={};
  pieces.push(page('<img src="assets/02_closed_book.png" class="journal-cover-art" alt="Leather notebook cover embossed with a hummingbird" draggable="false" onerror="this.src=\'assets/journal.png\'">','coverpage',true));
 
  sectionPages.archive=pieces.length;
- pieces.push(page('<div class="dh-welcome"><div class="archive-entry index-today dh-welcome-heading"><strong><span class="index-title-highlight">Daily Hummingbird</span></strong></div><div class="dh-welcome-account" aria-live="polite"><p data-dh-greeting>Welcome to the journal.</p><p data-dh-access>Sign in to write reflections and suggest a discovery.</p><button type="button" data-dh-login>Contributor sign-in</button><button type="button" data-dh-logout hidden>Sign out</button><p data-dh-account-status role="status"></p></div><div class="dh-welcome-rule"></div><div data-dh-preview hidden><div class="index-current-date">Contributor Preview</div><p class="dh-preview-note">Write your own reflection before the story appears, without seeing other responses.</p><p class="dh-preview-placeholder" data-dh-preview-status>Checking for your preview…</p><button type="button" class="archive-entry index-today dh-preview-open" data-dh-preview-open hidden><strong><span class="index-title-highlight" data-dh-preview-title></span></strong><span data-dh-preview-action>Write your Independent Reflection →</span></button><p data-dh-preview-contributed hidden>You’ve contributed a reflection.</p></div></div>','archivepage dh-welcomepage'));
+ const latest=all[0];
+ const count=reflectionVoices(latest).length;
+ const welcome='<div class="dh-welcome"><img class="dh-masthead" src="assets/hummingbird-desktop-transparent.png" alt="Daily Hummingbird">'+
+  '<div class="dh-welcome-account" aria-live="polite"><div class="dh-identity"><p data-dh-greeting>Welcome</p><button type="button" data-dh-login hidden>Sign In</button><button type="button" data-dh-logout hidden>Sign Out</button></div><p data-dh-access></p><p data-dh-account-status role="status"></p></div></div>';
+ const daily='<div class="dh-daily"><time datetime="'+esc(latest.date)+'">'+esc(date(latest.date))+'</time>'+
+  '<section data-dh-preview hidden><div class="dh-caption">Your Preview Inspiration</div><p data-dh-preview-status></p>'+
+  '<button type="button" data-dh-preview-open hidden><span data-dh-preview-title></span><small data-dh-preview-contributed hidden>Reflection saved</small></button></section>'+
+  '<section><div class="dh-caption">Today’s Published Inspiration</div><button type="button" data-entry-id="'+esc(latest.id)+'"><span>'+esc(latest.title)+'</span><small>'+count+(count===1?' reflection':' reflections')+'</small></button></section>'+
+  '<button type="button" data-dh-index>Browse the Index →</button></div>';
+ pieces.push(page(welcome+(isSinglePage()?daily:''),'dh-welcomepage dh-front'));
+ if(!isSinglePage())pieces.push(page(daily,'dh-front'));
  sectionPages.index=pieces.length;
- const indexStory=x.privatePreview?(all[0]||x):x;
- const previous=all.filter(item=>item.id!==indexStory.id);
+ const previous=all;
  const indexEntry=item=>'<button type="button" class="archive-entry" data-entry-id="'+esc(item.id)+'"><span>'+esc(date(item.date))+'</span><strong>'+esc(item.title)+'</strong></button>';
- const intro='<div class="index-intro"><div class="index-current-date">'+esc(date(indexStory.date))+'</div><button type="button" class="archive-entry index-today" '+(x.privatePreview?'data-entry-id="'+esc(indexStory.id)+'"':'data-today="1"')+'><span>Today’s Inspiration</span><strong><span class="index-title-highlight">'+esc(indexStory.title)+'</span></strong></button></div>';
+ const intro='<button type="button" class="dh-home">← Daily Hummingbird</button>';
  // Measure each title and date on its actual side of the open notebook.
  const indexStage=document.getElementById('journal-stage');
  const alreadyOpen=indexStage.classList.contains('open-book');
@@ -2203,13 +2230,7 @@ function build(x){
  sectionPages.today=pieces.length;
  const img=x.image?'<figure class="paper-photo"><img src="'+link(x.image)+'" alt="Image accompanying '+esc(x.title)+'" loading="lazy"><figcaption class="photo-credit">'+(x.image_credit_url?'<a href="'+link(x.image_credit_url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.image_credit||'Image source')+'</a>':esc(x.image_credit||''))+(x.image_license_url?' · <a href="'+link(x.image_license_url)+'" target="_blank" rel="noopener noreferrer">Licence</a>':'')+'</figcaption></figure>':'';
  const sources=(x.sources&&x.sources.length?x.sources:[{url:x.source}]).filter(a=>a.url);
- const voices=[{label:'Original Story',text:x.summary,kind:'original'}];
- if(x.discovery&&String(x.discovery).trim())voices.push({label:'AI',text:x.discovery,kind:'reflection'});
- if(x.thoughts&&String(x.thoughts).trim())voices.push({label:'Liz',text:x.thoughts,kind:'reflection'});
- (x.reflections||[]).filter(isPublishedReflection).forEach(c=>{
-  const first=String(c.name).trim().split(/\s+/)[0];
-  voices.push({label:first,text:c.text||'',image:c.image||'',kind:'reflection'});
- });
+ const voices=[{label:'Original Story',text:x.summary,kind:'original'},...reflectionVoices(x)];
  const selected=Math.min(activeVoice,voices.length-1);
  const voiceButtons=voices.map((v,i)=>'<button type="button" class="voice-choice'+(i===selected?' selected':'')+'" data-voice="'+i+'" aria-pressed="'+(i===selected?'true':'false')+'">'+esc(v.label)+'</button>').join('');
  const countLabel='Reflections ('+(voices.length-1)+')';
@@ -2426,8 +2447,8 @@ function showSheet(){
  root.querySelectorAll('.voice-choice').forEach(el=>el.addEventListener('click',e=>{e.stopPropagation();chooseVoice(el.dataset.voice)}));
  root.querySelectorAll('[data-dh-index]').forEach(el=>el.addEventListener('click',()=>openSection('index')));
  document.dispatchEvent(new CustomEvent('dh:landing-rendered',{detail:{publishedId:all[0]?.id}}));
- root.querySelectorAll('[data-today]').forEach(el=>el.addEventListener('click',()=>openSection('today')));
- root.querySelectorAll('.archive-entry[data-entry-id]').forEach(el=>el.addEventListener('click',()=>{
+ root.querySelectorAll('.dh-home').forEach(el=>el.addEventListener('click',e=>{e.stopPropagation();openSection('archive')}));
+ root.querySelectorAll('[data-entry-id]').forEach(el=>el.addEventListener('click',()=>{
   const item=all.find(y=>y.id===el.dataset.entryId);
   if(item){
    history.replaceState(null,'','?id='+encodeURIComponent(item.id));
@@ -2480,6 +2501,7 @@ function refit(){
  resizeReflowTimer=setTimeout(()=>{
   if(!activeInspiration||!sheets.length)return;
   const oldIndex=sheetIndex;
+  const onFront=currentSection==="archive"&&oldIndex>=sectionPages.archive&&oldIndex<sectionPages.index;
   const oldBounds=sectionBounds();
   const storyPage=currentSection==='archive'&&oldIndex>=sectionPages.today?
     Math.max(0,oldIndex-sectionPages.today-(wasSingle?0:1)):-1;
@@ -2487,7 +2509,7 @@ function refit(){
   const oldOffset=Math.max(0,oldIndex-oldBounds.first);
   sheets=build(activeInspiration);
   const newBounds=sectionBounds();
-  const target=storyPage<0?newBounds.first+oldOffset:sectionPages.today+storyPage;
+  const target=onFront?sectionPages.archive:storyPage<0?newBounds.first+oldOffset:sectionPages.today+storyPage;
   sheetIndex=oldIndex===0?0:spreadFor(target,newBounds);
   showSheet();
  },150);
