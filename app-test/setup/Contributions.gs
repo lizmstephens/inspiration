@@ -128,6 +128,8 @@ function syncHummingbirdContributions() {
   // withdraws the public copy at the next successful sync.
   const published = new Map();
   dhcRows(comments).forEach(r => {
+    // The Suggestions tab filters these rows by ID. Never publish them.
+    if (String(r['Firebase Submission ID']||'').startsWith('suggestion-')) return;
     const story = String(r.Discovery || '').trim();
     if (!publicIds.has(story) || String(r.Status).trim().toLowerCase()!=='approved' || !r.Comment || !r.Contributor) return;
     const date = dhcTime(r.Date);

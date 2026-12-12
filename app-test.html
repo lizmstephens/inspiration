@@ -2045,7 +2045,7 @@ body{
 <link rel="apple-touch-icon" href="app-test/app-icon-192.png">
 <meta name="apple-mobile-web-app-title" content="Hummingbird Test">
 <link rel="stylesheet" href="app-test/reflection-form.css?v=8">
-<script type="module" src="app-test/reflection-form.js?v=20261211-8"></script>
+<script type="module" src="app-test/reflection-form.js?v=20261212-1"></script>
 
 <style>
 #book .static-leaf .page.dh-index .archive-list{flex:1 1 0!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important}
@@ -2425,7 +2425,7 @@ function showSheet(){
  }));
  root.querySelectorAll('.voice-choice').forEach(el=>el.addEventListener('click',e=>{e.stopPropagation();chooseVoice(el.dataset.voice)}));
  root.querySelectorAll('[data-dh-index]').forEach(el=>el.addEventListener('click',()=>openSection('index')));
- document.dispatchEvent(new Event('dh:landing-rendered'));
+ document.dispatchEvent(new CustomEvent('dh:landing-rendered',{detail:{publishedId:all[0]?.id}}));
  root.querySelectorAll('[data-today]').forEach(el=>el.addEventListener('click',()=>openSection('today')));
  root.querySelectorAll('.archive-entry[data-entry-id]').forEach(el=>el.addEventListener('click',()=>{
   const item=all.find(y=>y.id===el.dataset.entryId);
