@@ -29,7 +29,7 @@
 #book .dh-welcome-rule{border-top:1px solid #d5c8a9;flex:none;width:100%}
 #book .dh-welcome [data-dh-account-status]:empty,#book .dh-welcome [data-dh-access]:empty{display:none}
 #book .dh-welcome .dh-preview-placeholder{margin-top:12px!important}
-#book .page-logo.dh-email-sticker{
+#book .dh-bird,#book .page-logo.dh-email-sticker{
   width:50px!important;height:35px!important;
   background: url('../assets/hummingbird-email-banner.png') right center / auto 100% no-repeat!important;
   background-color:transparent!important;border:0!important;border-radius:0!important;
@@ -152,20 +152,19 @@
 #book .page.voice-story.dh-sources .voice-part-count{margin-top:auto!important}
 .dh-suggestion p{margin:10px 0;font:16px/1.45 Georgia,serif}
 .dh-suggestion form p{font-size:14px;margin:0}
-#book .dh-welcome .dh-welcome-account button.dh-suggest-button{
- display:block;margin:8px 0!important;text-decoration:none;
- background:linear-gradient(transparent 58%,#efbd9880 58% 91%,transparent 91%)!important;
-}
 .stage .journal-tabs button[hidden]{display:none!important}
 @media(max-width:350px){
  #book .dh-welcome .dh-welcome-account{padding-inline:20px}
 }
 
-/* The opening spread uses the same handwritten masthead as the email. */
+/* Opening spread */
 #book .page.dh-front .page-logo{display:none!important}
 #book .page.dh-front>.page-inner{display:flex!important;flex-direction:column;gap:24px;overflow-y:auto!important;padding:38px 26px!important;color:#1b3247}
 #book .page.dh-front .dh-welcome,#book .dh-front .dh-daily{flex:none;max-height:none;overflow:visible;min-width:0}
-#book .dh-masthead{mask-image:radial-gradient(ellipse 72% 69%,black 66%,transparent 100%);width:100%;height:auto;display:block;mix-blend-mode:multiply}
+#book .dh-masthead{display:flex;align-items:center;gap:3%;container-type:inline-size;margin-bottom:12px}
+#book .dh-masthead span{font:700 min(9.5cqw,44px)/1.2 Caveat,cursive;white-space:nowrap;background:linear-gradient(178deg,transparent 66%,#efac8f88 69% 88%,transparent 91%)}
+#book .dh-masthead .dh-bird{flex:none;width:21%!important;height:auto!important;aspect-ratio:370/257;mix-blend-mode:multiply}
+#book .dh-daily .dh-suggest-button{justify-self:start;text-decoration:underline;text-underline-offset:4px}
 #book .dh-identity{display:flex;align-items:baseline;gap:15px;flex-wrap:wrap}
 #book .dh-front .dh-welcome [data-dh-greeting]{font:600 29px/1.15 Caveat,cursive!important;overflow-wrap:anywhere}
 #book .dh-front .dh-welcome-account{padding:0}
@@ -173,11 +172,11 @@
 #book .dh-front [hidden]{display:none!important}
 #book .dh-daily{display:grid;gap:28px}
 #book .dh-daily time{font:600 23px/1.2 Caveat,cursive;color:#805937}
-#book .dh-caption{font:600 20px/1.2 Caveat,cursive;color:#496952;margin-bottom:6px}
+#book .dh-daily .dh-caption{font:600 20px/1.2 Caveat,cursive;color:#496952;margin-bottom:6px}
 #book .dh-daily button,#book .dh-home{display:block;background:none;border:0;color:#172f49;padding:0;cursor:pointer;text-align:left;font:700 26px/1.2 Caveat,cursive;overflow-wrap:anywhere}
 #book .dh-daily button span{background:linear-gradient(177deg,transparent 12%,#efac8f76 15% 91%,transparent 94%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
 #book .dh-daily [data-dh-preview] button span{background:linear-gradient(177deg,transparent 12%,#adc7a67a 15% 91%,transparent 94%)}
-#book .dh-daily small,#book .dh-daily [data-dh-index],#book .dh-home{display:block;font:600 19px/1.25 Caveat,cursive;margin-top:6px;color:#365572}
+#book .dh-daily small,#book .dh-home{display:block;font:600 19px/1.25 Caveat,cursive;margin-top:6px;color:#365572}
 #book .dh-daily p{font:16px/1.4 Georgia,serif;margin:0}
 #book .dh-home{margin:0 0 12px}
 #book .dh-daily button:hover,#book .dh-home:hover{text-decoration:underline;text-underline-offset:3px}

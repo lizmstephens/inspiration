@@ -227,13 +227,13 @@ form.addEventListener('submit',async e=>{
 // Only the link is shown in the Suggestions sheet.
 const suggestButton=document.createElement('button');
 suggestButton.type='button';
-suggestButton.className='dh-suggest-button';
-suggestButton.textContent='Suggest a Discovery';
+suggestButton.className='dh-caption dh-suggest-button';
+suggestButton.textContent='Suggest your own Inspiration';
 suggestButton.setAttribute('aria-haspopup','dialog');
 const suggestion=document.createElement('dialog');
 suggestion.className='dh-reflection-dialog dh-suggestion';
 suggestion.setAttribute('aria-labelledby','suggest-title');
-suggestion.innerHTML=`<div class="dh-reflection-header"><h2 id="suggest-title">Suggest a Discovery</h2>
+suggestion.innerHTML=`<div class="dh-reflection-header"><h2 id="suggest-title">Suggest your own Inspiration</h2>
 <button type="button" class="dh-close" aria-label="Close">×</button></div>
 <p>Our AI will consider your link for a future discovery.</p>
 <form>
@@ -254,8 +254,8 @@ function updateSuggestAccess(){
     proposer=uid;
   }
   if(!uid){suggestButton.remove();suggestion.remove();return}
-  const account=document.querySelector('.dh-welcome-account');
-  if(account&&!account.contains(suggestButton))account.append(suggestButton);
+  const daily=document.querySelector('#book .dh-daily');
+  if(daily&&!daily.contains(suggestButton))daily.append(suggestButton);
   if(!suggestion.isConnected)document.body.append(suggestion);
 }
 function canSuggest(){return !!proposer&&user?.uid===proposer&&approval===true}
