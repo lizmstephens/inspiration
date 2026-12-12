@@ -1,5 +1,41 @@
 [
   {
+    "id": "marken-waterwolf-exercise",
+    "date": "2026-12-12",
+    "title": "The village that rehearsed its own disappearance",
+    "summary": "In the Netherlands, the village of Marken has been used to explore an alternative approach to flood safety known as multi-layer safety. Rather than relying exclusively on flood defences, the approach combines prevention, adaptation of the built environment and emergency preparedness.\n\nIn November 2016, an exercise called *Waterwolf* involved approximately 1,000 people and 35 organisations in rehearsing a flood emergency. Schoolchildren were evacuated in military vehicles, residents practised moving their cars to safety, and emergency services rehearsed rescuing people by boat following a simulated breach of the flood defences. The exercise also included arrangements for evacuating pets.",
+    "thoughts": "Interesting rehearsing such a catastrophic outcome. I wonder how people (especially the children) responded emotionally to this kind of exercise, did it scare them? Perhaps there is something to be learnt from it. I'm also interested in the 'Waterwolf' figure. To me that is pretty scary, and certainly a lot less friendly that Smokey the wildfire prevention mascot in the US!",
+    "tags": [
+      "resilience",
+      "community",
+      "learning",
+      "collaboration",
+      "risk"
+    ],
+    "source": "https://bombmagazine.org/articles/2019/03/13/domesticating-waves-in-the-netherlands/",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Marken,_The_Netherlands_12.jpg",
+    "image_credit": "Rene Cortin / Wikimedia Commons, CC BY-SA 4.0",
+    "image_credit_url": "https://commons.wikimedia.org/wiki/File:Marken,_The_Netherlands_12.jpg",
+    "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "image_status": "licensed",
+    "discovery": "Disaster preparedness exercises are often designed around the responsibilities of emergency responders. Yet the Waterwolf exercise involved residents rehearsing the disruption of their own everyday lives.\n\nThe inclusion of pets is particularly interesting. Something that might appear relatively insignificant in a strategic emergency plan could be fundamental to an individual's willingness to evacuate. Rehearsing an emergency with the people who would actually experience it creates opportunities to uncover these mismatches in priorities.\n\nThere is also an important distinction between testing whether an emergency plan works and using an exercise to discover what an emergency plan needs to contain.\n\nThe former treats the plan as something to be validated; the latter treats it as a hypothesis to be challenged.\n\nPerhaps the most valuable outcome of a preparedness exercise is not a demonstration of readiness, but the discovery of something that nobody had previously thought to prepare for.",
+    "sources": [
+      {
+        "label": "Original source",
+        "url": "https://bombmagazine.org/articles/2019/03/13/domesticating-waves-in-the-netherlands/"
+      },
+      {
+        "label": "Dutch national broadcaster's coverage",
+        "url": "https://nos.nl/artikel/2141007-kinderen-eerst-is-het-devies-bij-rampenoefening-marken"
+      },
+      {
+        "label": "Wider flood protection design project",
+        "url": "https://hnsland.nl/en/projects/flood-protection-marken/"
+      }
+    ],
+    "reflections": []
+  },
+  {
     "id": "bumblebee-cultural-transmission",
     "date": "2026-12-11",
     "title": "The bumblebees that developed their own culture",
