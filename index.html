@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#fff4e0"><link rel="icon" href="app/app-icon-192.png" type="image/png">
+<meta name="theme-color" content="#fff4e0"><link rel="icon" href="app/bird-round-192.png" type="image/png">
 <title>Daily Hummingbird</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,450;9..144,600;9..144,700&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -2041,7 +2041,17 @@ body{
 </style>
 
 <style id="reflections-images">.reflection-illustration{margin:0 auto 0.5rem;text-align:center}.reflection-illustration img{display:block;max-width:100%;width:auto;max-height:48vh;height:auto;object-fit:contain;margin:0 auto}.reflection-illustration figcaption{font-size:.85em}</style>
-<link rel="manifest" href="app/manifest.webmanifest">
+<link rel="manifest" href="app/manifest.webmanifest?v=2">
+<style>
+/* Show the coffeehouse corner of the original desk, keeping the loose sketches off the page. */
+body::after{
+ content:"";position:fixed;top:0;right:0;pointer-events:none;z-index:0;
+ width:min(36vw,54vh,576px);aspect-ratio:1.85;
+ background:url("assets/hummingbird-table.png") right top / 348% auto no-repeat;
+ mask-image:radial-gradient(ellipse 55% 77% at 57% 0%,black 66%,transparent 98%);
+}
+@media(max-width:700px){body::after{width:min(57.6vw,35vh)}}
+</style>
 <link rel="apple-touch-icon" href="app/app-icon-192.png">
 <meta name="apple-mobile-web-app-title" content="Hummingbird">
 <link rel="stylesheet" href="app/reflection-form.css?v=11">
