@@ -190,3 +190,11 @@
  #book .dh-front .dh-daily button span{line-height:1.12}
  #book .dh-front .dh-daily button:not(.dh-caption){font-size:23px;line-height:1.12}
 }
+#book [data-queue]{display:grid;gap:16px;min-width:0}
+#book .dh-daily [data-queue] button{width:100%;min-width:0}
+#book [data-queue] small{font:16px/1.35 Georgia,serif;color:#4e614c}
+#book .dh-welcome-account [data-mail]{margin-top:12px}
+#book .dh-welcome-account [data-mail] small{display:block;font:16px/1.4 Georgia,serif}
+#book .dh-welcome-account a{display:inline-block;margin-top:10px;color:#365572;font:600 20px/1.25 Caveat,cursive}
+#book .dh-welcome-account [data-daily]{padding:6px 12px!important;border:1px solid currentColor!important;border-radius:14px}
+#book [data-daily][aria-checked=true]{background:#adc7a67a!important}

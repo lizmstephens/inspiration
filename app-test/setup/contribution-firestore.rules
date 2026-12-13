@@ -39,9 +39,21 @@ service cloud.firestore {
       allow get: if verifiedGoogle() && request.auth.token.email == email;
       allow list, create, update, delete: if false;
     }
-    match /contributorPreviews/current {
-      allow get: if approvedContributor() && resource.data.expiresAt > request.time;
-      allow list, create, update, delete: if false;
+    match /dailyEmailPreferences/{email} {
+      allow get: if own(email);
+      allow create, update: if own(email)
+        && request.resource.data.keys().hasOnly(['enabled','updatedAt'])
+        && request.resource.data.enabled is bool
+        && request.resource.data.updatedAt == request.time;
+    }
+    match /contributionConfig/queue {
+      allow get: if approvedContributor();
+    }
+    match /emailedPreviews/{id} {
+      allow get: if approvedContributor() && ready() && reflectionOpen(id)
+        && resource.data.id == id
+        && resource.data.sentAt <= request.time
+        && resource.data.expiresAt > request.time;
     }
     match /contributionConfig/current {
       allow get: if approvedContributor();

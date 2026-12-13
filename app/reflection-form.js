@@ -6,7 +6,7 @@ dialog.innerHTML = `<div class="dh-reflection-header"><h2>Add your reflection</h
 <button type="button" class="dh-signin" hidden>Sign in with Google</button>
 <button type="button" class="dh-signout" hidden>Sign out</button>
 <form hidden>
-<label>Display name <input name="displayName" maxlength="100" required autocomplete="name"></label>
+<a href="privacy.html" target="_blank" rel="noopener">How we use your reflection</a><label>Display name <input name="displayName" maxlength="100" required autocomplete="name"></label>
 <label><span class="dh-field-label">Your Independent Reflection</span> <textarea name="reflection" rows="7" maxlength="12000" required placeholder="What did this story make you think about?"></textarea></label>
 <label class="dh-consent"><input type="checkbox" name="consent" required> <span class="dh-consent-copy">I agree that my name and contribution may be published in Daily Hummingbird after review. My email is used to identify my contribution and is not published.</span></label>
 <button type="submit">Submit independent reflection</button>
@@ -16,11 +16,73 @@ const $ = (s) => dialog.querySelector(s);
 const form = $('form'), signIn = $('.dh-signin'), signOut = $('.dh-signout'), status = $('.dh-status');
 let story = null, user = null, backendPromise = null, busy = false, approval = null, authReady = false, checkGeneration = 0;
 let landingStatus='', landingBusy=false, preview=null, previewStatus='Checking for your preview…', previewGeneration=0, previewExpiresTimer=null;
-let previewContributed=false, contributionGeneration=0, checkedContribution=null;
-function clearPreview(){++previewGeneration;clearTimeout(previewExpiresTimer);preview=null;previewContributed=false;previewStatus='Checking for your preview…';document.dispatchEvent(new Event('dh:clear-private-preview'));}
+let contributionGeneration=0, checkedContribution=null;
+let queue=[], publicIds=new Set(), daily=null, saving=false, mailStatus='', mailGeneration=0;
+function clearPreview(){
+  ++previewGeneration;
+  clearTimeout(previewExpiresTimer);
+  preview=null;
+  queue=[];
+  previewStatus='Checking for previews…';
+  document.dispatchEvent(new Event('dh:clear-private-preview'));
+}
+function markSaved(id){
+  const item=queue.find(x=>x.id===id);
+  if(item){item.saved=true;paintLanding()}
+}
+function paintMail(panel){
+  const area=panel.querySelector('[data-mail]'), button=area.querySelector('button');
+  area.hidden=approval!==true;
+  button.hidden=daily===null;
+  button.disabled=saving;
+  button.setAttribute('role','switch');
+  button.setAttribute('aria-label','Daily emails');
+  button.setAttribute('aria-checked',String(daily===true));
+  button.textContent='Daily emails · '+(daily?'On':'Off');
+  area.querySelector('small').textContent=mailStatus;
+  area.querySelector('a').hidden=daily!==null;
+}
+async function loadPreferenceOnReturn(){
+  const uid=user?.uid;
+  if(!uid||saving)return;
+  const b=await connect();
+  if(user?.uid===uid&&!saving&&approval===true)await loadMail(b,uid);
+}
+async function loadMail(b,uid){
+  const version=++mailGeneration;
+  try{
+    const ref=b.db.doc(b.firestore,'dailyEmailPreferences',user.email);
+    const result=await b.db.getDocFromServer(ref);
+    if(version!==mailGeneration||user?.uid!==uid||approval!==true)return;
+    daily=result.exists()?result.data().enabled===true:false;
+    mailStatus='';
+  }catch{
+    if(version!==mailGeneration)return;
+    daily=null;mailStatus='Email settings unavailable.';
+  }
+  paintLanding();
+}
+document.addEventListener('click',async event=>{
+  if(!event.target.closest('[data-daily]')||approval!==true||daily===null||saving)return;
+  const version=++mailGeneration, uid=user.uid, enabled=!daily;
+  saving=true;mailStatus='Saving…';paintLanding();
+  try{
+    const b=await connect();
+    if(version!==mailGeneration||user?.uid!==uid||approval!==true)return;
+    await b.db.setDoc(b.db.doc(b.firestore,'dailyEmailPreferences',user.email),
+      {enabled,updatedAt:b.db.serverTimestamp()});
+    if(version!==mailGeneration)return;
+    daily=enabled;mailStatus=enabled?'Daily emails on.':'Daily emails off. You still have preview access.';
+  }catch{
+    if(version===mailGeneration)mailStatus='Could not save. Please try again.';
+  }finally{
+    if(version===mailGeneration){saving=false;paintLanding()}
+  }
+});
 function setStatus(s){status.textContent=s}
 function paintLanding(){
   document.querySelectorAll('.dh-welcome-account').forEach(panel=>{
+    paintMail(panel);
     const get=s=>panel.querySelector(s);
     const firstName=user?.displayName?.trim().split(/\s+/)[0];
     get('[data-dh-greeting]').textContent=firstName?'Welcome '+firstName:'Welcome';
@@ -33,47 +95,87 @@ function paintLanding(){
   });
   document.querySelectorAll('[data-dh-preview]').forEach(section=>{
     section.hidden=approval!==true;
-    const button=section.querySelector('[data-dh-preview-open]');
-    const valid=approval===true&&preview&&Date.now()<preview.expiresAt;
-    button.hidden=!valid;
-    section.querySelector('[data-dh-preview-title]').textContent=valid?preview.title:'';
-    const message=section.querySelector('[data-dh-preview-status]');
-    message.hidden=!!valid;
-    message.textContent=previewStatus;
-    section.querySelector('[data-dh-preview-contributed]').hidden=!valid||!previewContributed;
+    const list=section.querySelector('[data-queue]');
+    list.replaceChildren();
+    const items=approval===true?queue.filter(valid):[];
+    section.querySelector('[data-queue-heading]').textContent=items.length>1?'Your Preview Inspirations':'Your Preview Inspiration';
+    for(const d of items){
+      const button=section.querySelector('template').content.firstElementChild.cloneNode(true);
+      button.dataset.dhPreviewOpen=d.id;
+      button.querySelector('span').textContent=d.title;
+      const note=button.querySelector('small');
+      const due=d.planned?new Date(d.planned+'T12:00:00Z'):null;
+      const day=due?.getUTCDate();
+      const suffix=day>=11&&day<=13?'th':({1:'st',2:'nd',3:'rd'}[day%10]||'th');
+      const label=due&&due.getTime()>=Date.now()-43200000
+        ?'Publication planned for '+day+suffix+' '+due.toLocaleString('en-GB',{month:'long',timeZone:'UTC'})
+        :'Open until publication';
+      note.textContent=(d.saved?'Reflection saved · ':'')+label;
+      list.append(button);
+    }
+    section.querySelector('[data-dh-preview-status]').textContent=previewStatus;
+
   });
 }
 let publishedId;
 document.addEventListener('dh:landing-rendered',event=>{
   publishedId=event.detail?.publishedId;
+  publicIds=new Set(event.detail?.publicIds||[]);
   updateSuggestAccess();
   if(!document.querySelector('.dh-welcome-account,[data-dh-preview]'))return;
   paintLanding();
-  if(approval===true&&!preview)loadPreview();
+  if(approval===true&&!landingBusy){loadPreview();loadPreferenceOnReturn()}
   connect().catch(()=>{landingStatus='Sign-in is temporarily unavailable. Please reload to try again.';paintLanding()});
 });
-async function loadPreview(){
+function valid(d){
+  return d?.id&&d.title&&d.summary&&!publicIds.has(d.id)&&d.expiresAt>Date.now();
+}
+async function loadPreview(selected){
   if(approval!==true||!user)return null;
   const generation=++previewGeneration;
-  const uid=user.uid;
+  const {uid,email}=user;
+  const current=()=>generation===previewGeneration&&user?.uid===uid&&approval===true;
   try{
     const b=await connect();
-    const snap=await b.db.getDocFromServer(b.db.doc(b.firestore,'contributorPreviews','current'));
-    if(generation!==previewGeneration||user?.uid!==uid||approval!==true)return null;
-    const d=snap.exists()?snap.data():null;
-    const expiresAt=d?.expiresAt?.toMillis?.()||0;
-    if(!d||!d.id||!d.title||!d.summary||expiresAt<=Date.now()){
-      clearPreview();previewStatus='No unpublished discovery is available just now.';paintLanding();return null;
+    const read=async(group,key)=>{
+      const snap=await b.db.getDocFromServer(b.db.doc(b.firestore,group,key));
+      return snap.exists()?snap.data():null;
+    };
+    const index=await read('contributionConfig','queue');
+    if(!index)throw new Error('No queue');
+    if(!current())return null;
+    const ids=[...new Set(JSON.parse(index.ids))];
+    const results=await Promise.allSettled(ids.map(async key=>{
+      const d=await read('emailedPreviews',key);
+      if(!d||key!==d.id)return null;
+      const item={id:String(d.id),title:d.title,date:d.date,summary:d.summary,source:d.source||'',planned:d.planned,expiresAt:d.expiresAt?.toMillis?.()||0};
+      if(!valid(item)||!current())return null;
+      try{item.saved=!!await readOwnReflection(b,uid,email,item.id)}catch{}
+      return item;
+    }));
+    if(!current())return null;
+    const previous=queue;
+    queue=results.map(r=>r.value).filter(valid).sort((a,b)=>a.expiresAt-b.expiresAt);
+    preview=queue[0]||null;
+    previewStatus=results.some(r=>r.status==='rejected')?'Some previews are unavailable.':preview?'':'No emailed discoveries are awaiting publication.';
+    for(const old of previous){
+      if(!queue.some(d=>d.id===old.id))
+        document.dispatchEvent(new CustomEvent('dh:clear-private-preview',{detail:{id:old.id}}));
     }
-    preview={id:String(d.id),title:String(d.title),date:String(d.date),summary:String(d.summary),discovery:String(d.discovery||''),source:String(d.source||''),expiresAt};
     clearTimeout(previewExpiresTimer);
-    previewExpiresTimer=setTimeout(()=>{clearPreview();previewStatus='No unpublished discovery is available just now.';paintLanding()},Math.max(0,expiresAt-Date.now()));
+    if(preview){
+      const remaining=preview.expiresAt-Date.now();
+      previewExpiresTimer=setTimeout(()=>loadPreview(),Math.min(2147483647,Math.max(0,remaining)));
+    }
+    if(story){
+      const refreshed=queue.find(d=>d.id===story.id);
+      if(refreshed)story.expiresAt=refreshed.expiresAt;
+    }
     paintLanding();
-    try{const own=await readOwnReflection(b,uid,user.email,preview.id);if(generation===previewGeneration&&user?.uid===uid){previewContributed=!!own;paintLanding()}}catch(_){}
-    return generation===previewGeneration?preview:null;
-  }catch(e){
-    if(generation!==previewGeneration)return null;
-    clearPreview();previewStatus='The private preview is not available yet.';paintLanding();return null;
+    return queue.find(d=>d.id===selected)||null;
+  }catch{
+    if(current()){clearPreview();previewStatus='Could not load previews.';paintLanding()}
+    return null;
   }
 }
 document.addEventListener('click',async e=>{
@@ -82,7 +184,7 @@ document.addEventListener('click',async e=>{
     e.preventDefault();
     if(landingBusy||approval!==true)return;
     landingBusy=true;open.disabled=true;
-    try{const d=await loadPreview();if(d)document.dispatchEvent(new CustomEvent('dh:open-private-preview',{detail:d}));}
+    try{const d=await loadPreview(open.dataset.dhPreviewOpen);if(d)document.dispatchEvent(new CustomEvent('dh:open-private-preview',{detail:d}));}
     finally{landingBusy=false;open.disabled=false;}
     return;
   }
@@ -112,6 +214,7 @@ async function connect(){
     auth.onAuthStateChanged(authentication,async u=>{
       const generation=++checkGeneration;
       if(user&&user.uid!==u?.uid)form.reset();
+      ++mailGeneration;daily=null;saving=false;mailStatus='';
       user=u;approval=null;authReady=true;checkedContribution=null;++contributionGeneration;clearPreview();showAccount();
       if(!u)return;
       try{
@@ -120,7 +223,7 @@ async function connect(){
         approval=invitation.exists()&&invitation.data().active===true;
       }catch(e){if(generation!==checkGeneration)return;approval='error'}
       showAccount();
-      if(approval===true)loadPreview();
+      if(approval===true){loadPreview();loadMail({db,firestore},u.uid)}
       if(dialog.open&&story)prepareContribution();
     },()=>{clearPreview();approval='error';showAccount();setStatus('Unable to check sign-in status.');});
     return {auth,db,authentication,firestore};
@@ -168,7 +271,7 @@ async function prepareContribution(){
       if(existing.name)form.elements.displayName.value=existing.name;
       form.querySelector('button[type=submit]').textContent='Save revised reflection';
       setStatus('You have already contributed. '+(existing.pending?'Your latest version is awaiting synchronisation.':'Status: '+(existing.status||'Received')+'.')+' You can revise it until publication.');
-      if(preview?.id===current.id){previewContributed=true;paintLanding();}
+      markSaved(current.id);
     }
     checkedContribution={uid,id:current.id,mode:current.mode};
     showAccount();
@@ -185,13 +288,16 @@ document.addEventListener('dh:add-reflection',async e=>{
   const next=e.detail;
   if(next?.mode!=='reflection')return;
   if(story?.id!==next.id||story?.mode!==next.mode)form.reset();
-  story=next;checkedContribution=null;form.hidden=true;
+  const available=queue.find(d=>d.id===next.id&&valid(d));
+  if(!available){setStatus('Preview unavailable.');return}
+  story={...next,expiresAt:available.expiresAt};checkedContribution=null;form.hidden=true;
   $('.dh-story').textContent=story.title;
   if(!dialog.open)dialog.showModal();
   try{await connect();showAccount();await prepareContribution()}catch(e){setStatus('Sign-in is temporarily unavailable. Please try again.')}
 });
-document.addEventListener('dh:clear-private-preview',()=>{
-  if(story?.mode==='reflection'&&dialog.open){checkedContribution=null;++contributionGeneration;form.hidden=true;dialog.close();form.reset();}
+document.addEventListener('dh:clear-private-preview',event=>{
+  if(event.detail?.id&&event.detail.id!==story?.id)return;
+  if(story?.mode==='reflection'){checkedContribution=null;++contributionGeneration;form.hidden=true;dialog.close();form.reset();story=null;$('.dh-story').textContent='';}
 });
 $('.dh-close').addEventListener('click',()=>{if(!busy)dialog.close()});
 dialog.addEventListener('cancel',e=>{if(busy)e.preventDefault()});
@@ -218,7 +324,7 @@ form.addEventListener('submit',async e=>{
     await b.db.setDoc(b.db.doc(b.firestore,'blindReflectionRequests',user.email,'entries',String(story.id)),{...data,reflection});
     form.elements.consent.checked=false;
     form.querySelector('button[type=submit]').textContent='Save revised reflection';
-    if(preview?.id===story.id){previewContributed=true;paintLanding()}
+    markSaved(story.id);
     setStatus('Thank you! Your Independent Reflection is saved for review. You can revise it until publication.');
   }catch(e){setStatus('Your contribution could not be submitted. Your text is still here; please try again.')}
   finally{busy=false;form.querySelector('button[type=submit]').disabled=false;signOut.disabled=false}
@@ -235,7 +341,7 @@ suggestion.className='dh-reflection-dialog dh-suggestion';
 suggestion.setAttribute('aria-labelledby','suggest-title');
 suggestion.innerHTML=`<div class="dh-reflection-header"><h2 id="suggest-title">Suggest your own Inspiration</h2>
 <button type="button" class="dh-close" aria-label="Close">×</button></div>
-<p>Our AI will consider your link for a future discovery.</p>
+<p>Our AI will consider your link for a future discovery. <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></p>
 <form>
 <label>Link<input type="url" name="source" maxlength="2048" placeholder="https://" required autofocus inputmode="url"></label>
 <button type="submit">Submit suggestion</button>

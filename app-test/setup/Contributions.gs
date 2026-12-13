@@ -2,7 +2,7 @@
  * DAILY HUMMINGBIRD — independent reflections and moderated comments.
  * Add as Contributions.gs to the existing Firebase Sync Apps Script.
  * Call syncHummingbirdContributions() inside the existing locked sync function
- * after the legacy reflection import and the preview sync.
+ * after the legacy reflection import. Retire the single-preview writer.
  * No private data or credentials live in GitHub.
  */
 function dhcBase() {
@@ -33,21 +33,17 @@ function syncHummingbirdContributions() {
     throw new Error('Public journal data could not be verified; sync stopped.');
   }
   const publicIds = new Set(publicData.map(r => String(r.id)));
-  const registry = new Map(), schedules = new Map();
-  // Actual public JSON, not a planned publication date, enables comments.
-  publicIds.forEach(id => registry.set(id, {published:true}));
-  dhcRows(ss.getSheetByName('Discoveries')).forEach(r => {
-    const id = String(r.ID || '').trim();
-    if (!id || String(r.Status).trim().toLowerCase() !== 'approved') return;
-    const from = dhcDay(r['Email Date']), until = dhcDay(r['Publication Date']);
-    if (!from || !until || from >= until) return;
-    const reflectionFrom=Utilities.parseDate(from+' 08:00:00', DHC_TZ, 'yyyy-MM-dd HH:mm:ss');
-    const reflectionUntil=Utilities.parseDate(until+' 00:00:00', DHC_TZ, 'yyyy-MM-dd HH:mm:ss');
-    schedules.set(id,{from:reflectionFrom.getTime(),until:reflectionUntil.getTime()});
-    if (!registry.has(id)) registry.set(id,{published:false,reflectionFrom,reflectionUntil});
-  });
+  const discoveries=ss.getSheetByName('Discoveries');
+  const columns=discoveries.getRange(1,1,1,discoveries.getLastColumn()).getValues()[0];
+  if (!['First emailed at','Published at'].every(h=>columns.includes(h)))
+    throw new Error('Missing delivery or publication timestamp column.');
+  const {registry,schedules,previews}=dhcPreviewQueue(dhcRows(discoveries),publicIds,Date.now());
   dhcReconcile('story', new Map(Array.from(registry, ([id,v]) => ['contributionStories/'+dhcSeg(id), v])));
 
+  dhcReconcile('preview', previews);
+  dhcReconcile('queue',new Map([['contributionConfig/queue',{
+    ids:JSON.stringify(Array.from(previews.values(), d=>d.id))
+  }]]));
   const reflections = ss.getSheetByName('Reflections');
   const rh = reflections.getRange(1,1,1,8).getValues()[0];
   const expected = ['Date','Contributor','Discovery','Reflection','Status','Validation Notes','Firebase Submission ID'];
@@ -229,4 +225,33 @@ function dhcReconcile(group, desired) {
     const path=k.slice(prefix.length);
     if (!desired.has(path)) {dhcApi(path,'delete');props.deleteProperty(k);}
   });
+}
+
+// Use the real dispatch time. A planned date alone never releases a draft.
+// If publication slips, renew access in short intervals until the actual publication.
+function dhcPreviewQueue(rows, publicIds, now) {
+  const registry=new Map(), schedules=new Map(), previews=new Map();
+  publicIds.forEach(id=>registry.set(id,{published:true}));
+  for (const row of rows) {
+    const id=String(row.ID||'').trim(), sentAt=row['First emailed at'];
+    if (!id || String(row.Status).trim().toLowerCase()!=='approved' ||
+        !(sentAt instanceof Date) || !(sentAt.getTime()<=now)) continue;
+    if (schedules.has(id)) throw new Error('Duplicate emailed discovery ID');
+    const publishedAt=dhcTime(row['Published at']);
+    const published=publicIds.has(id)||!!publishedAt;
+    const planned=dhcDay(row['Publication Date']);
+    const target=planned?Utilities.parseDate(planned+' 00:00:00',DHC_TZ,'yyyy-MM-dd HH:mm:ss').getTime():0;
+    const lease=Math.ceil(now/600000)*600000+600000;
+    const until=published?(publishedAt||now):Math.max(target,lease);
+    schedules.set(id,{from:sentAt.getTime(),until});
+    if (published) {registry.set(id,{published:true});continue}
+    if (!row.Title || !row['Original Story']) continue;
+    const expiresAt=new Date(until);
+    registry.set(id,{published:false,reflectionFrom:sentAt,reflectionUntil:expiresAt});
+    previews.set('emailedPreviews/'+dhcSeg(id),{
+      id,title:String(row.Title),summary:String(row['Original Story']),
+      date:planned||dhcDay(sentAt),planned:planned||'',source:String(row['Source URL']||''),sentAt,expiresAt
+    });
+  }
+  return {registry,schedules,previews};
 }
