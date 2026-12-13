@@ -18,7 +18,37 @@ const form = $('form'), signIn = $('.dh-signin'), signOut = $('.dh-signout'), st
 let story = null, user = null, backendPromise = null, busy = false, approval = null, authReady = false, checkGeneration = 0;
 let landingStatus='', landingBusy=false, preview=null, previewStatus='Checking for your preview…', previewGeneration=0, previewExpiresTimer=null;
 let previewContributed=false, contributionGeneration=0, checkedContribution=null;
-function clearPreview(){++previewGeneration;clearTimeout(previewExpiresTimer);preview=null;previewContributed=false;previewStatus='Checking for your preview…';document.dispatchEvent(new Event('dh:clear-private-preview'));}
+let previews=[];
+const week=document.createElement('dialog');
+week.className='dh-reflection-dialog dh-week';
+week.setAttribute('aria-labelledby','week-heading');
+week.innerHTML='<form method="dialog"><button aria-label="Close previews">×</button></form><h2 id="week-heading">Your Preview Inspirations</h2><div></div><p role="status"></p>';
+document.body.append(week);
+const weekList=week.querySelector('div');
+function publicationDay(iso){
+  const d=new Date(iso+'T12:00:00Z'),day=d.getUTCDate();
+  const suffix=day>=11&&day<=13?'th':({1:'st',2:'nd',3:'rd'}[day%10]||'th');
+  return day+suffix+' '+d.toLocaleDateString('en-GB',{month:'long',timeZone:'UTC'});
+}
+function showWeek(){
+  weekList.replaceChildren();
+  week.querySelector('p').textContent='';
+  const uid=user.uid,email=user.email;
+  for(const item of previews){
+    const button=document.createElement('button'),label=document.createElement('small');
+    button.type='button';
+    button.dataset.previewId=item.id;
+    label.textContent='Publishes '+publicationDay(item.date);
+    button.append(label,document.createTextNode(item.title));
+    weekList.append(button);
+    connect().then(b=>readOwnReflection(b,uid,email,item.id)).then(own=>{
+      if(own&&user?.uid===uid&&button.isConnected)label.textContent+=' · Reflection saved';
+    }).catch(()=>{});
+  }
+  week.showModal();
+  week.scrollTop=0;
+}
+function clearPreview(){previews=[];week.close();weekList.replaceChildren();++previewGeneration;clearTimeout(previewExpiresTimer);preview=null;previewContributed=false;previewStatus='Checking for your preview…';document.dispatchEvent(new Event('dh:clear-private-preview'));}
 function setStatus(s){status.textContent=s}
 function paintLanding(){
   document.querySelectorAll('.dh-welcome-account').forEach(panel=>{
@@ -37,6 +67,12 @@ function paintLanding(){
     const button=section.querySelector('[data-dh-preview-open]');
     const valid=approval===true&&preview&&Date.now()<preview.expiresAt;
     button.hidden=!valid;
+    const more=section.querySelector('[data-dh-week]');
+    if(more){
+      more.hidden=!valid||previews.length<2;
+      more.textContent=valid?'View all '+previews.length+' previews →':'';
+    }
+    section.querySelector('.dh-caption').textContent=valid&&previews.length>1?'Next to be published':'Your Preview Inspiration';
     section.querySelector('[data-dh-preview-title]').textContent=valid?preview.title:'';
     const message=section.querySelector('[data-dh-preview-status]');
     message.hidden=!!valid;
@@ -53,7 +89,7 @@ document.addEventListener('dh:landing-rendered',event=>{
   if(approval===true&&!preview)loadPreview();
   connect().catch(()=>{landingStatus='Sign-in is temporarily unavailable. Please reload to try again.';paintLanding()});
 });
-async function loadPreview(){
+async function loadPreview(selectedId){
   if(approval!==true||!user)return null;
   const generation=++previewGeneration;
   const uid=user.uid;
@@ -66,24 +102,40 @@ async function loadPreview(){
     if(!d||!d.id||!d.title||!d.summary||expiresAt<=Date.now()){
       clearPreview();previewStatus='No unpublished discovery is available just now.';paintLanding();return null;
     }
-    preview={id:String(d.id),title:String(d.title),date:String(d.date),summary:String(d.summary),discovery:String(d.discovery||''),source:String(d.source||''),expiresAt};
+    const items=d.queue?JSON.parse(d.queue):[{...d,expiresAt}];
+    previews=items.filter(x=>x.id&&x.title&&x.summary&&x.expiresAt>Date.now()).slice(0,7);
+    if(!previews.length){clearPreview();paintLanding();return null}
+    if(preview?.id!==previews[0].id)previewContributed=false;
+    preview=previews[0];
     clearTimeout(previewExpiresTimer);
     previewExpiresTimer=setTimeout(()=>{clearPreview();previewStatus='No unpublished discovery is available just now.';paintLanding()},Math.max(0,expiresAt-Date.now()));
     paintLanding();
     try{const own=await readOwnReflection(b,uid,user.email,preview.id);if(generation===previewGeneration&&user?.uid===uid){previewContributed=!!own;paintLanding()}}catch(_){}
-    return generation===previewGeneration?preview:null;
+    return generation===previewGeneration?(selectedId?previews.find(x=>x.id===selectedId):preview):null;
   }catch(e){
     if(generation!==previewGeneration)return null;
     clearPreview();previewStatus='The private preview is not available yet.';paintLanding();return null;
   }
 }
 document.addEventListener('click',async e=>{
-  const open=e.target.closest('[data-dh-preview-open]');
+  const browse=e.target.closest('[data-dh-week]');
+  const open=e.target.closest('[data-dh-preview-open],[data-preview-id]');
+  if(browse){
+    e.preventDefault();
+    if(landingBusy||approval!==true)return;
+    landingBusy=true;
+    try{if(await loadPreview())showWeek()}finally{landingBusy=false}
+    return;
+  }
   if(open){
     e.preventDefault();
     if(landingBusy||approval!==true)return;
     landingBusy=true;open.disabled=true;
-    try{const d=await loadPreview();if(d)document.dispatchEvent(new CustomEvent('dh:open-private-preview',{detail:d}));}
+    try{
+      const d=await loadPreview(open.dataset.previewId||preview?.id);
+      if(d){week.close();document.dispatchEvent(new CustomEvent('dh:open-private-preview',{detail:d}))}
+      else if(week.open)week.querySelector('p').textContent='This preview has closed. Reopen the list to refresh it.';
+    }
     finally{landingBusy=false;open.disabled=false;}
     return;
   }

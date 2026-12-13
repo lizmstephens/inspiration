@@ -193,3 +193,13 @@
 #book .dh-privacy{margin-top:10px;font:600 19px/1.25 Caveat,cursive;color:#365572;text-underline-offset:3px}
 .dh-reflection-dialog .dh-disclosure{font:16px/1.4 Georgia,serif}
 .dh-reflection-dialog a{color:#254969;text-underline-offset:2px}
+#book .dh-daily button[data-dh-week]{margin-top:7px;color:#355b47;font:600 20px/1.2 Caveat,cursive;text-decoration:underline;text-underline-offset:3px}
+#book .dh-daily [hidden]{display:none!important}
+dialog.dh-week{background:radial-gradient(#e0cba982 1px,transparent 1.5px) 0 0/23px 23px,#fff4dc;overscroll-behavior:contain}
+dialog.dh-week h2{font:700 32px/1.1 Caveat,cursive;margin:0 30px 20px 0}
+dialog.dh-week button{background:none;border:0;color:#193957;text-align:left;padding:0;cursor:pointer;font:700 25px/1.16 Caveat,cursive}
+dialog.dh-week form{float:right}
+dialog.dh-week form button{font:26px Georgia;padding:0 6px}
+dialog.dh-week div button{display:block;width:100%;padding:10px 6px;overflow-wrap:anywhere}
+dialog.dh-week div button:hover,dialog.dh-week div button:focus-visible{background:#b2cfa86b}
+dialog.dh-week small{display:block;font:600 15px/1.5 'DM Sans',sans-serif;color:#486345}
