@@ -1,5 +1,51 @@
 [
   {
+    "id": "orpheus-chamber-orchestra",
+    "date": "2026-12-13",
+    "title": "The orchestra that plays without a conductor",
+    "summary": "Founded in 1972, the Orpheus Chamber Orchestra in New York performs without a conductor. Instead, musicians share responsibility for interpreting the music, with leadership rotating between players according to the repertoire. A small core group develops an initial interpretation before rehearsals with the full orchestra, during which musicians can challenge and refine artistic decisions. The orchestra has sustained this collaborative model for over five decades, winning a Grammy Award and becoming the subject of research and teaching on organisational leadership.",
+    "thoughts": "I'm really interested in how this rotating leadership enables new ideas to break through, as well as helping to develop the skillset of everyone in the orchestra, and maybe even changes how the orchestra plays together.",
+    "tags": [
+      "collaboration",
+      "leadership",
+      "decision-making",
+      "communication",
+      "culture"
+    ],
+    "source": "https://orpheusnyc.org/about/about-us",
+    "image": "",
+    "image_credit": "",
+    "image_credit_url": "",
+    "image_license_url": "",
+    "image_status": "placeholder",
+    "discovery": "An orchestra brings together people with highly specialised skills, but its collective achievement depends on their ability to listen, respond, interpret and adjust to one another. Individual excellence is necessary but insufficient. Importantly, listening is not a passive contribution: it actively shapes the outcome.\n\nWhat is fascinating about Orpheus is the distinction between holding a leadership position and exercising leadership. The orchestra creates a structure in which someone can lead with considerable authority in one moment and become an attentive collaborator in the next. Neither role diminishes their standing.\n\nAs organisations confront increasingly complex challenges, it becomes less plausible that any single leader possesses the expertise to guide every aspect of their work. Perhaps the role of organisational leadership should increasingly be to create the conditions in which expertise can emerge, leadership can move between people, and unexpected collective thinking can happen.\n\nPerhaps the challenge is not to build a team of leaders, but to build a team that knows when to lead, when to follow, and when to listen.",
+    "sources": [
+      {
+        "label": "Original source",
+        "url": "https://orpheusnyc.org/about/about-us"
+      },
+      {
+        "label": "The Orpheus Process",
+        "url": "https://www.theviolinchannel.com/blog-orpheus-chamber-orchestra-james-wilson-process-inner-workings/"
+      },
+      {
+        "label": "At 50, Orpheus maintains its maverick spirit",
+        "url": "https://cso.org/experience/article/8066/at-50-orpheus-chamber-orchestra-maintains-its"
+      },
+      {
+        "label": "Distributing Leadership",
+        "url": "https://ecommons.cornell.edu/server/api/core/bitstreams/dcdf9b06-b6e1-4cc3-95db-c729d5289294/content"
+      }
+    ],
+    "reflections": [
+      {
+        "name": "Sayanti",
+        "text": "How interesting. Challenges the notion that we always need a leader/someone\nto lead. Maybe it's in the absence of a lead that others can develop to\ntheir full potential in the face of adversity. But then again, there is\nmerit in experience and having someone with experience guide processes. I\nguess its about finding the balance.",
+        "approved": true
+      }
+    ]
+  },
+  {
     "id": "marken-waterwolf-exercise",
     "date": "2026-12-12",
     "title": "The village that rehearsed its own disappearance",
