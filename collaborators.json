@@ -8,14 +8,6 @@
     "curator": true
   },
   {
-    "name": "Dorothy Heinrich",
-    "country": "Canada, UK",
-    "background": "science, climate, humanitarian, anticipatory action, unprecedented extremes",
-    "linkedin": "https://uk.linkedin.com/in/dorothy-heinrich",
-    "image": "https://www.climatecentre.org/wp-content/uploads/admin-ajax.png",
-    "curator": false
-  },
-  {
     "name": "Macarena Cardenas",
     "country": "UK, Chile",
     "background": "climate, resilience, nature, built environment",
@@ -40,27 +32,11 @@
     "curator": false
   },
   {
-    "name": "Karen Dall",
-    "country": "Germany",
-    "background": "climate, resilience, humanitarian, anticipatory action, learning, geospatial",
-    "linkedin": "https://www.linkedin.com/in/karendall/",
-    "image": "https://www.anticipation-hub.org/Images/_processed_/9/2/csm_karen-dall_7c7f1e03bf.jpg",
-    "curator": false
-  },
-  {
     "name": "Sayanti Sengupta",
     "country": "Germany, India",
     "background": "climate, social protection, resilience, humanitarian, anticipatory action, policy",
     "linkedin": "https://de.linkedin.com/in/sayanti-sengupta-8b47a0100",
     "image": "https://www.climatecentre.org/wp-content/uploads/Sayanti-01.png",
-    "curator": false
-  },
-  {
-    "name": "Rebeka Ryvola",
-    "country": "Czech Republic, Canada",
-    "background": "climate, humanitarian, art, imagination, communication, collaboration",
-    "linkedin": "https://www.linkedin.com/in/rebekaryvola/",
-    "image": "https://www.climatecentre.org/wp-content/uploads/Rebeka-01.png",
     "curator": false
   },
   {
