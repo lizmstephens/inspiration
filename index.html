@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="en">
 <head>
+<meta name="referrer" content="no-referrer">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fff4e0"><link rel="icon" href="assets/launcher-round-192.png" sizes="192x192" type="image/png">
 <title>Daily Hummingbird</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,450;9..144,600;9..144,700&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="assets/fonts/journal.css" rel="stylesheet">
 <style>
 :root{--navy:#10243d;--ink:#172942;--cream:#fff8e9;--gold:#ffe0a0}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 10%,#223b58,var(--navy) 75%);color:white;font-family:'DM Sans',Arial,sans-serif;min-height:100vh}
@@ -492,7 +493,7 @@ body{background-color:#c9a17d!important;background-image:url('assets/table.jpg')
 
 /* Layered journal rebuild: the table and illumination never move. */
 html,body{min-height:100%;overflow-x:hidden}
-body{background:#b88a5c url('assets/01_oak_table.png') center top / cover fixed no-repeat!important;color:#4a3025}
+body{background:#b88a5c url('assets/hummingbird-table.png') center top / cover fixed no-repeat!important;color:#4a3025}
 main{position:relative;max-width:1536px;margin:0 auto}
 .stage,.stage.open-book{position:relative;isolation:isolate;max-width:700px;width:100%;min-height:0!important;margin:18px auto 0;padding:54px 15px 8px!important;background:none!important;box-shadow:none!important;overflow:visible!important}
 .stage:before,.stage:after,.stage.open-book:before,.stage.open-book:after{content:none!important;display:none!important}
@@ -551,7 +552,7 @@ main{position:relative;max-width:1536px;margin:0 auto}
 /* Precise geometry measured from 1536x1024 source alpha bounds:
    open x=396..1304, closed x=851..1304, both y=191..833.
    Book midpoint x=850; paper width=454 and height=642. */
-body{background:#b88a5c url('assets/01_oak_table.png') center top / cover fixed no-repeat!important}
+body{background:#b88a5c url('assets/hummingbird-table.png') center top / cover fixed no-repeat!important}
 main{width:100%;max-width:none!important;overflow:hidden}
 .stage,.stage.open-book{
  --scene-width:min(100vw,1536px);
@@ -1473,7 +1474,7 @@ html{background:#ad835d!important}
 body{
  background:
  linear-gradient(115deg,rgba(255,243,211,.26) 0%,rgba(255,243,211,.04) 35%,rgba(57,33,19,.23) 100%),
- url('assets/01_oak_table.png') center center / cover fixed no-repeat!important;
+ url('assets/hummingbird-table.png') center center / cover fixed no-repeat!important;
 }
 @media(min-width:701px){
  .stage,.stage.open-book,.stage:not(.open-book){
@@ -1521,7 +1522,7 @@ body{
 /* Final photographed tabletop, supplied as a separate GitHub asset. */
 html{background:#d9bd9a!important}
 body{
- background:#d9bd9a url('assets/01_oak_table.png') center center / cover fixed no-repeat!important;
+ background:#d9bd9a url('assets/hummingbird-table.png') center center / cover fixed no-repeat!important;
 }
 @media(max-width:700px){
  body{background-position:40% center!important;background-attachment:scroll!important}
@@ -1750,7 +1751,7 @@ body{
 @media(min-width:701px){
  html,body{overflow-x:hidden!important}
  body{
-  background-image:url('assets/01_oak_table.png')!important;
+  background-image:url('assets/hummingbird-table.png')!important;
   background-repeat:no-repeat!important;
   background-position:right top!important;
   background-size:cover!important;
@@ -2043,13 +2044,6 @@ body{
 <style id="reflections-images">.reflection-illustration{margin:0 auto 0.5rem;text-align:center}.reflection-illustration img{display:block;max-width:100%;width:auto;max-height:48vh;height:auto;object-fit:contain;margin:0 auto}.reflection-illustration figcaption{font-size:.85em}</style>
 <link rel="manifest" href="app/manifest.webmanifest?v=4">
 <style>
-/* Show the coffeehouse corner of the original desk, keeping the loose sketches off the page. */
-body::after{
- content:"";position:fixed;top:0;right:0;pointer-events:none;z-index:0;
- width:min(36vw,54vh,576px);aspect-ratio:1.85;
- background:url("assets/hummingbird-table.png") right top / 348% auto no-repeat;
- mask-image:radial-gradient(ellipse 55% 77% at 57% 0%,black 66%,transparent 98%);
-}
 @media(max-width:700px), (pointer:coarse) and (max-width:1024px){
  body{background:#d9bd9a url("assets/hummingbird-table-mobile.png") right top / cover no-repeat!important}
  body::after{content:none}
@@ -2057,8 +2051,8 @@ body::after{
 </style>
 <link rel="apple-touch-icon" sizes="192x192" href="assets/launcher-round-192.png">
 <meta name="apple-mobile-web-app-title" content="Hummingbird">
-<link rel="stylesheet" href="app/reflection-form.css?v=11">
-<script type="module" src="app/reflection-form.js?v=20261212-3"></script>
+<link rel="stylesheet" href="app/reflection-form.css?v=privacy1">
+<script type="module" src="app/reflection-form.js?v=privacy1"></script>
 
 <style>
 #book .static-leaf .page.dh-index .archive-list{flex:1 1 0!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important}
@@ -2197,7 +2191,7 @@ function build(x){
  const latest=all[0];
  const count=reflectionVoices(latest).length;
  const welcome='<div class="dh-welcome"><div class="dh-masthead" role="heading" aria-level="1"><span>Daily Hummingbird</span><i class="dh-bird" aria-hidden="true"></i></div>'+
-  '<div class="dh-welcome-account" aria-live="polite"><div class="dh-identity"><p data-dh-greeting>Welcome</p><button type="button" data-dh-login hidden>Sign In</button><button type="button" data-dh-logout hidden>Sign Out</button></div><p data-dh-access></p><p data-dh-account-status role="status"></p></div></div>';
+  '<div class="dh-welcome-account" aria-live="polite"><div class="dh-identity"><p data-dh-greeting>Welcome</p><button type="button" data-dh-login hidden>Sign In</button><button type="button" data-dh-logout hidden>Sign Out</button></div><p data-dh-access></p><div class="dh-privacy"><a href="preferences.html">Preferences</a> · <a href="privacy.html">Privacy</a></div><p data-dh-account-status role="status"></p></div></div>';
  const daily='<div class="dh-daily"><time datetime="'+esc(latest.date)+'">'+esc(date(latest.date))+'</time>'+
   '<section data-dh-preview hidden><div class="dh-caption">Your Preview Inspiration</div><p data-dh-preview-status></p>'+
   '<button type="button" data-dh-preview-open hidden><span data-dh-preview-title></span><small data-dh-preview-contributed hidden>Reflection saved</small></button></section>'+
@@ -2269,7 +2263,7 @@ function build(x){
  sectionPages.storyEnd=pieces.length;
  if(!isSinglePage()&&total%2)pieces.push(page('','blankpage'));
  sectionPages.about=pieces.length;
- const aboutHtml='<h2>About Daily Hummingbird</h2><div class="copy about-copy"><p>At Daily Hummingbird, we begin by thinking independently. Contributors write their reflections before seeing anyone else’s. When the story is published, you can read those different perspectives side by side.</p>'+"\n        <p>\n          I'm Liz Stephens,\n          <a href=\"https://research.reading.ac.uk/meteorology/people/liz-stephens/\" target=\"_blank\" rel=\"noopener noreferrer\">\n            Professor of Climate Risks and Resilience at the University of Reading\n          </a>\n          , in a joint role with the Red Cross Red Crescent Climate Centre.\n        </p>\n        <p>\n          I spend much of my professional life thinking about climate risk, forecasting and how scientific information can be put to use. Though I'm a scientist by background, I find myself most energised and inspired by engaging with people and ideas from many different backgrounds.\n        </p>\n        <p>\n          I'm also experimenting with using generative AI in different areas of my work, trying to understand how it can make me better at what I do (rather than replace me!).\n        </p>\n        <p>\n          Daily Hummingbird has grown out of that experimentation. I use ChatGPT to find me interesting articles from, well, just about anywhere; science to humanities, art to technology. It's designed to be a quick, cup-of-tea-sized encounter with something to inspire me at the start of the day. Through our conversations, ChatGPT learns what interests me and why, helping me curate the content. I'm now adding my own reflections, so you can see what's AI-generated and what's human.\n        </p>\n        <p>\n          Sometimes the connection to my work is obvious, sometimes it's unexpected, and sometimes it's just a bit of fun.\n        </p>\n        <p>\n          Over time, I'd like to invite other people to share their perspectives too. Looking at the same idea from different backgrounds can help cross-pollinate ideas (hence the hummingbird).\n        </p>\n        <p>\n          <em>\n            This is a personal curation project, not an official publication of my affiliated institutions.\n          </em>\n        </p>\n        <p>\n          <a href=\"archive.html\" class=\"pill\">\n            Explore the archive →\n          </a>\n        </p>\n      "+'</div>';
+ const aboutHtml='<h2>About Daily Hummingbird</h2><div class="copy about-copy"><p><a href="privacy.html" target="_blank" rel="noopener">Privacy and contributor choices</a></p><p>At Daily Hummingbird, we begin by thinking independently. Contributors write their reflections before seeing anyone else’s. When the story is published, you can read those different perspectives side by side.</p>'+"\n        <p>\n          I'm Liz Stephens,\n          <a href=\"https://research.reading.ac.uk/meteorology/people/liz-stephens/\" target=\"_blank\" rel=\"noopener noreferrer\">\n            Professor of Climate Risks and Resilience at the University of Reading\n          </a>\n          , in a joint role with the Red Cross Red Crescent Climate Centre.\n        </p>\n        <p>\n          I spend much of my professional life thinking about climate risk, forecasting and how scientific information can be put to use. Though I'm a scientist by background, I find myself most energised and inspired by engaging with people and ideas from many different backgrounds.\n        </p>\n        <p>\n          I'm also experimenting with using generative AI in different areas of my work, trying to understand how it can make me better at what I do (rather than replace me!).\n        </p>\n        <p>\n          Daily Hummingbird has grown out of that experimentation. I use ChatGPT to find me interesting articles from, well, just about anywhere; science to humanities, art to technology. It's designed to be a quick, cup-of-tea-sized encounter with something to inspire me at the start of the day. Through our conversations, ChatGPT learns what interests me and why, helping me curate the content. I'm now adding my own reflections, so you can see what's AI-generated and what's human.\n        </p>\n        <p>\n          Sometimes the connection to my work is obvious, sometimes it's unexpected, and sometimes it's just a bit of fun.\n        </p>\n        <p>\n          Over time, I'd like to invite other people to share their perspectives too. Looking at the same idea from different backgrounds can help cross-pollinate ideas (hence the hummingbird).\n        </p>\n        <p>\n          <em>\n            This is a personal curation project, not an official publication of my affiliated institutions.\n          </em>\n        </p>\n        <p>\n          <a href=\"archive.html\" class=\"pill\">\n            Explore the archive →\n          </a>\n        </p>\n      "+'</div>';
  const aboutParagraphs=[...aboutHtml.matchAll(/<p(?:\s[^>]*)?>[\s\S]*?<\/p>/g)].map(m=>m[0]);
  // Pack About paragraphs according to the rendered notebook page, not a
  // fixed word count. Keep whole paragraphs and links intact wherever possible.

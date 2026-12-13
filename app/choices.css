@@ -1,0 +1,17 @@
+@import url('../assets/fonts/journal.css');
+*{box-sizing:border-box}
+body{margin:0;padding:4vh 12px;background:#dab790 url('../assets/hummingbird-table.png') right top/cover fixed;color:#193854;font:18px/1.55 Georgia,serif}
+@media(max-width:700px),(pointer:coarse) and (max-width:1024px){body{padding:10px;background-image:url('../assets/hummingbird-table-mobile.png')}}
+main{background:radial-gradient(#dbbe9755 1px,transparent 1.5px) 0 0/24px 24px,#fff4dd;max-width:710px;margin:auto;padding:clamp(18px,5vw,56px);border-radius:18px;box-shadow:0 3px 16px #54260480;overflow-wrap:anywhere}
+nav,button,small,footer{font:600 16px/1.45 'DM Sans',sans-serif}
+nav,footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2{font:700 32px/1.15 Caveat,cursive;margin:1em 0 .3em}
+h1{font-size:clamp(39px,7vw,54px);margin:.55em 0;width:fit-content;background:linear-gradient(transparent 57%,#ffc8a6 57% 90%,transparent 90%)}
+p{margin:.5em 0 1em}
+a{color:#21486b;text-underline-offset:3px}
+button{padding:10px 18px;border-radius:22px;color:white;background:#244967;border:0;cursor:pointer}
+button:disabled{opacity:.65}
+[role=switch]{float:right;min-width:76px;margin:0 0 8px 8px;background:#62564a}
+[aria-checked=true]{background:#26634f}
+section{clear:both}
+footer{margin-top:2em}

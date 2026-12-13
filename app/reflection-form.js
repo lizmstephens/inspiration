@@ -6,9 +6,10 @@ dialog.innerHTML = `<div class="dh-reflection-header"><h2>Add your reflection</h
 <button type="button" class="dh-signin" hidden>Sign in with Google</button>
 <button type="button" class="dh-signout" hidden>Sign out</button>
 <form hidden>
-<label>Display name <input name="displayName" maxlength="100" required autocomplete="name"></label>
+<div class="dh-disclosure">Your byline comes from your contributor record. <a href="privacy.html#choices" target="_blank" rel="noopener">Check your choices or request a different byline</a> before submitting. Please leave out private details about yourself or others.</div>
+<label>Name for the editor <input name="displayName" maxlength="100" required autocomplete="name"></label>
 <label><span class="dh-field-label">Your Independent Reflection</span> <textarea name="reflection" rows="7" maxlength="12000" required placeholder="What did this story make you think about?"></textarea></label>
-<label class="dh-consent"><input type="checkbox" name="consent" required> <span class="dh-consent-copy">I agree that my name and contribution may be published in Daily Hummingbird after review. My email is used to identify my contribution and is not published.</span></label>
+<label class="dh-consent"><input type="checkbox" name="consent" required> <span class="dh-consent-copy">I agree to publication of this reflection with my contributor byline on the public Daily Hummingbird website. My sign-in email stays private. I can withdraw permission by contacting Liz.</span></label>
 <button type="submit">Submit independent reflection</button>
 </form><p class="dh-status" role="status" aria-live="polite"></p>`;
 document.body.append(dialog);
@@ -235,7 +236,7 @@ suggestion.className='dh-reflection-dialog dh-suggestion';
 suggestion.setAttribute('aria-labelledby','suggest-title');
 suggestion.innerHTML=`<div class="dh-reflection-header"><h2 id="suggest-title">Suggest your own Inspiration</h2>
 <button type="button" class="dh-close" aria-label="Close">×</button></div>
-<p>Our AI will consider your link for a future discovery.</p>
+<p>Share a public link only. Your suggestion is linked to your account and may be reviewed by AI. Please leave out personal information and access codes. <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></p>
 <form>
 <label>Link<input type="url" name="source" maxlength="2048" placeholder="https://" required autofocus inputmode="url"></label>
 <button type="submit">Submit suggestion</button>

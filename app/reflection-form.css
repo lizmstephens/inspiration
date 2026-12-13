@@ -190,3 +190,6 @@
  #book .dh-front .dh-daily button span{line-height:1.12}
  #book .dh-front .dh-daily button:not(.dh-caption){font-size:23px;line-height:1.12}
 }
+#book .dh-privacy{margin-top:10px;font:600 19px/1.25 Caveat,cursive;color:#365572;text-underline-offset:3px}
+.dh-reflection-dialog .dh-disclosure{font:16px/1.4 Georgia,serif}
+.dh-reflection-dialog a{color:#254969;text-underline-offset:2px}
