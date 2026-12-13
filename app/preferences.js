@@ -21,6 +21,23 @@ async function start(){
     const token=++generation;
     const current=()=>token===generation&&session.currentUser?.uid===user?.uid;
     el('settings').hidden=true;
+    el('deletion').open=false;
+    el('pause').hidden=false;
+    const credit=el('credit');
+    credit.textContent=user?'Checking the name on your reflections…':'Sign in to see the name used for your reflections.';
+    if(user){
+      db.getDocFromServer(db.doc(store,'approvedContributors',user.email)).then(snapshot=>{
+        if(!current())return;
+        const record=snapshot.data();
+        const name=record?.active===true && typeof record.byline==='string' && record.byline.trim();
+        credit.textContent=name?'Your reflections are currently credited to ':'Your publishing name is unavailable. Please ask Liz to check it.';
+        if(name){
+          const label=document.createElement('strong');
+          label.textContent=name;
+          credit.append(label,'.');
+        }
+      }).catch(()=>{if(current())credit.textContent='Could not load your publishing name. Reload or ask Liz to check it.'});
+    }
     el('login').hidden=!!user;
     el('logout').hidden=!user;
     el('account').textContent=user?'Signed in as '+user.email:'Sign in with your registered Google account to manage your choices.';
@@ -48,6 +65,7 @@ async function start(){
         };
       });
       el('settings').hidden=false;
+      el('pause').hidden=true;
       say('');
     }catch(e){if(current())say(e.code==='permission-denied'?'Use an active contributor account or ask Liz for help.':'Cannot load preferences. Please reload or email Liz.')}
   },()=>say('Please reload or use the email links below.'));

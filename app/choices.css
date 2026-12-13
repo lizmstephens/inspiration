@@ -15,3 +15,8 @@ button:disabled{opacity:.65}
 [aria-checked=true]{background:#26634f}
 section{clear:both}
 footer{margin-top:2em}
+#deletion{margin:1em 0;color:#763226}
+#deletion summary{cursor:pointer;font-weight:bold;text-decoration:underline;text-underline-offset:3px}
+#deletion[open]{padding:16px;background:#ffe5cd;border-radius:10px}
+#deletion p{color:#193854}
+#deletion a{color:inherit;font-weight:bold}

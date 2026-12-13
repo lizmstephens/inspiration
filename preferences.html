@@ -1,5 +1,5 @@
 <!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
-<link rel="stylesheet" href="app/choices.css"><link rel="icon" href="assets/launcher-round-192.png">
+<link rel="stylesheet" href="app/choices.css?v=byline1"><link rel="icon" href="assets/launcher-round-192.png">
 <title>Preferences · Daily Hummingbird</title>
 <main><nav><a href="./">← Daily Hummingbird</a><a href="privacy.html">Privacy</a></nav>
 <h1>Preferences</h1>
@@ -12,9 +12,21 @@
 <p>Show your approved card on the Collaborators page once you have a published reflection. Changes appear at the next successful daily publication. Your byline on stories stays the same.</p></section>
 <small>Each switch saves immediately. Allow a few minutes for the next sync.</small></div>
 <p role="status" id="status">Checking sign-in…</p>
-<h2>Your name and reflections</h2>
-<p>To use your full name, first name or a pseudonym, <a href="mailto:dailyhummingbirds@gmail.com?subject=Change%20details">send Liz your preferred byline</a>. Say whether to update earlier stories too. For a pseudonym, switch off your public profile first.</p>
-<p><a href="privacy.html#choices">Edit or withdraw a reflection, request your data or ask for deletion</a></p>
-<footer><a href="mailto:dailyhummingbirds@gmail.com?subject=Unsubscribe">Pause emails without signing in</a><a href="mailto:dailyhummingbirds@gmail.com?subject=Change%20details">Ask Liz for help</a></footer>
-<small>Send the email from your registered address to complete the request.</small></main>
-<script type="module" src="app/preferences.js"></script></html>
+<section>
+<h2>Your reflections</h2>
+<p id="credit" aria-live="polite">Sign in to see the name used for your reflections.</p>
+<p><a href="mailto:dailyhummingbirds@gmail.com?subject=Change%20details&amp;body=Please%20change%20the%20name%20on%20my%20reflections%20to%20%E2%80%A6%0AApply%20this%20to%20future%20reflections%20only%20/%20past%20and%20future%20reflections%20%28choose%20one%29.">Request a name change</a></p>
+<small>You can use your full name, first name or a pseudonym. Tell Liz if you’d like earlier reflections updated too.</small>
+<p><a href="mailto:dailyhummingbirds@gmail.com?subject=Edit%20reflection">Edit a reflection</a> · <a href="mailto:dailyhummingbirds@gmail.com?subject=Remove%20reflection">Withdraw a reflection</a></p>
+</section>
+<section><h2>Your data</h2>
+<p><a href="mailto:dailyhummingbirds@gmail.com?subject=Privacy%20request&amp;body=Please%20send%20me%20a%20copy%20of%20my%20personal%20data.">Request a copy of your data</a></p>
+<details id="deletion"><summary>Request deletion of my account and data</summary>
+<p><strong>Once your data is deleted, this cannot be undone.</strong> You’ll lose contributor access and daily emails will stop. This request includes your profile, suggestions and reflections, including those already published.</p>
+<p>Liz will verify your identity and review the request before removing anything. Some records may need to be kept. Copies in earlier website versions, backups or other people’s inboxes may remain.</p>
+<p><small>This opens an email draft. Send it from your registered address to start the review.</small></p>
+<a href="mailto:dailyhummingbirds@gmail.com?subject=Privacy%20request&amp;body=Please%20close%20my%20Daily%20Hummingbird%20account%20and%20delete%20my%20personal%20data%2C%20including%20my%20profile%2C%20suggestions%20and%20all%20reflections%2C%20published%20and%20unpublished.%20I%20understand%20completed%20deletion%20is%20irreversible.%20Please%20confirm%20what%20has%20been%20removed%20and%20explain%20anything%20you%20need%20to%20retain.">Open deletion request email</a>
+</details></section>
+<footer><a id="pause" href="mailto:dailyhummingbirds@gmail.com?subject=Unsubscribe">Pause emails without signing in</a><a href="mailto:dailyhummingbirds@gmail.com?subject=Change%20details">Ask Liz for help</a></footer>
+<small>Send requests from your registered email address. Include the story title for edits or withdrawals.</small></main>
+<script type="module" src="app/preferences.js?v=byline1"></script></html>
