@@ -2067,7 +2067,7 @@ body{
 
 
 <main>
- <div class="stage" id="journal-stage"><div class="open-leather" aria-hidden="true"></div><div class="closed-leather" aria-hidden="true"></div><div class="sunlight" aria-hidden="true"></div><div class="journal-tabs"><button type="button" data-section="index">Index</button><button type="button" data-section="about">About</button><button type="button" data-section="collaborators">Collaborators</button></div><div id="book" aria-label="Interactive discovery notebook"></div></div>
+ <div class="stage" id="journal-stage"><div class="open-leather" aria-hidden="true"></div><div class="closed-leather" aria-hidden="true"></div><div class="sunlight" aria-hidden="true"></div><div class="journal-tabs"><button type="button" data-section="index">Index</button><button type="button" data-section="about">About</button><button type="button" id="dh-install" hidden>Install the app</button><button type="button" data-section="collaborators">Collaborators</button></div><div id="book" aria-label="Interactive discovery notebook"></div></div>
  <div class="controls"><button id="prev" aria-label="Previous page" disabled>‹</button><div id="page-label" aria-live="polite">Opening notebook…</div><button id="next" aria-label="Next page" disabled>›</button></div>
 </main>
 <script>
@@ -2537,6 +2537,26 @@ Promise.all([fetch('inspiration.json',{cache:'no-store'}).then(r=>{if(!r.ok)thro
  if(alertKind==='published'&&param===chosen.id)openSection('today');
  if(alertKind==='preview')openSection('archive');
 }).catch(err=>{console.error(err);label.textContent='Unable to load discoveries';root.innerHTML='<p class="fallback-message">The discovery data could not be loaded. Please refresh the page.</p>'});
+})();
+</script>
+<dialog id="dh-install-help" style="max-width:min(340px,85vw);border:1px solid #172942;border-radius:8px;background:#fff8e9;color:#172942;padding:24px;font:16px/1.5 'DM Sans',Arial,sans-serif"><h2 style="font-size:20px;margin-top:0">Install Daily Hummingbird</h2><p id="dh-install-copy"></p><form method="dialog"><button style="font:inherit;padding:6px 16px">Close</button></form></dialog>
+<style>#dh-install[hidden]{display:none!important}#dh-install-help::backdrop{background:#10243d99}</style>
+<script>
+(function(){
+ const button=document.getElementById('dh-install'),dialog=document.getElementById('dh-install-help');
+ const standalone=window.matchMedia('(display-mode: standalone)');
+ let promptEvent=null;
+ function refresh(){button.hidden=standalone.matches||navigator.standalone===true;}
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;refresh();});
+ window.addEventListener('appinstalled',()=>{promptEvent=null;button.hidden=true;});
+ standalone.addEventListener?.('change',refresh);
+ button.addEventListener('click',async()=>{
+ if(promptEvent){const event=promptEvent;promptEvent=null;try{await event.prompt();const result=await event.userChoice;if(result.outcome==='accepted')button.hidden=true;return;}catch(e){}}
+ const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ document.getElementById('dh-install-copy').textContent=ios?'Open this website in Safari, tap Share, then Add to Home Screen. Enable Open as Web App if shown, then tap Add.':'On Android, open this website in Chrome, tap the three-dot menu, then Install app or Add to Home screen. On a computer, look for the install icon in the browser address bar or the browser menu.';
+ dialog.showModal();
+ });
+ refresh();
 })();
 </script>
 </body></html>
