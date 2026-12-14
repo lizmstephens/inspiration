@@ -1,5 +1,42 @@
 [
   {
+    "id": "moon-trees",
+    "date": "2026-12-14",
+    "title": "The seeds that travelled around the Moon",
+    "summary": "In 1971, Apollo 14 astronaut Stuart Roosa carried approximately 500 tree seeds into lunar orbit as part of a collaboration between NASA and the US Forest Service. After returning to Earth, the seeds were germinated and their growth compared with that of seeds that had remained on Earth. No discernible differences were reported. The resulting Moon Trees were distributed to locations across the United States and internationally. Decades later, NASA began documenting their whereabouts, creating a living, geographically distributed record of the experiment. A second generation of Moon Trees was initiated through the Artemis I mission in 2022.",
+    "thoughts": "I like the absurdity of this, it feels like a very 'human' idea - sending seeds around the moon. I can imagine seeing 'moon tree' written on a sign and wanting to find out more. Probably a relatively insignificant science experiment but something that captures the imagination of lots of people.",
+    "tags": [
+      "science",
+      "collaboration",
+      "culture",
+      "learning"
+    ],
+    "source": "https://nssdc.gsfc.nasa.gov/planetary/lunar/moon_tree.html",
+    "image": "",
+    "image_credit": "",
+    "image_credit_url": "",
+    "image_license_url": "",
+    "image_status": "placeholder",
+    "discovery": "I'm interested in the distinction between communicating science and giving people something through which they can connect with science.\n\nSomeone could walk past a Moon Tree every day without knowing its significance. Once they discover its story, their relationship with that tree might change permanently. The scientific knowledge hasn't changed the physical environment, but it has changed how someone experiences it.\n\nIn climate risk research, we invest considerable effort in communicating the possibility of events that people have never experienced. Could we instead create enduring physical objects in communities that embody those possibilities? Flood markers that represent plausible future extremes rather than historical events, for example, or installations that become part of people's everyday surroundings.\n\nInternational research collaborations typically leave behind reports, tools and professional networks. What might they leave behind if we explicitly designed for curiosity, emotional connection and local ownership?\n\nThe Moon Trees weren't simply a means of disseminating scientific findings. They became things that communities could nurture, tell stories about and pass on to future generations.\n\nWhat would be the equivalent of planting a Moon Tree at the end of a climate risk research project?",
+    "sources": [
+      {
+        "label": "Original source",
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/moon_tree.html"
+      },
+      {
+        "label": "NASA Artemis programme",
+        "url": "https://www.nasa.gov/humans-in-space/artemis/"
+      }
+    ],
+    "reflections": [
+      {
+        "name": "Janot",
+        "text": "Thousands of Apollo first generation and Artemis second generation Moon trees have been planted around the US, but some of the first generation Moon Trees were given for planting beyond North America: a sycamore was planted at the Chateau Lafayette in Chavaniac, France, along with three in Brazil including a Sweetgum at Brasilia’s IBAMA Institute, and Redwoods in Cambara do Sul's São José Central Park and in the Rio Grande do Sul town of Santa Rosa. Firefly’s 1st soft landing mission in March 2025 carried LunARC’s  (the Lunar University Arts & Culture program) 1st cornerstone to the Moon. Placed by the Blue Ghost lander in the Mare Crisium (the Sea of Crises!), the crater which can be seen with a naked eye by each of the 30,000+ students from marginalised and low-resource communities in 40 countries whose artwork expressing their ideas for the future has turned the Moon into “a canvas where everyone can see themselves reflected in what comes next.” So I am wondering…let’s see if we can send seeds from indigenous communities around the world to the Moon and back - perhaps with the next Artemis landing mission in 2028 - so that Moon Trees can be planted around the world by this generation as a living symbol of the Moon as a common heritage for All of humanity that can be nurtured to flourish for generations to come…",
+        "approved": true
+      }
+    ]
+  },
+  {
     "id": "orpheus-chamber-orchestra",
     "date": "2026-12-13",
     "title": "The orchestra that plays without a conductor",
