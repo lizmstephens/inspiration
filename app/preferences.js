@@ -1,4 +1,4 @@
-import {firebaseConfig} from './firebase-config.js';
+import {firebaseConfig} from './firebase-config.js?v=push1';
 const el=id=>document.getElementById(id);
 const buttons=[...document.querySelectorAll('[role=switch]:not([data-push])')];
 const say=text=>el('status').textContent=text;

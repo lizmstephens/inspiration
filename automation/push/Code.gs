@@ -81,3 +81,20 @@ function deliver_(event,key,props,now){
   }
   if(failures)throw Error('Push delivery failures '+failures);
 }
+
+function enableNotifications(){
+  const props=PropertiesService.getScriptProperties();
+  if(props.getProperty('PUSH_ENABLED')==='yes')throw Error('Already enabled');
+  request_('https://fcm.googleapis.com/v1/projects/'+project+'/messages:send','post',{
+    validate_only:true,message:{topic:'dh-validation-only',data:{kind:'published',event:'validation'}}
+  });
+  Logger.log('Messaging dry run passed');
+  list_('pushDevices');
+  checkPush();
+  if(!props.getProperty('BASELINE'))throw Error('No baseline');
+  if(!ScriptApp.getProjectTriggers().some(t=>t.getHandlerFunction()==='checkPush')){
+    ScriptApp.newTrigger('checkPush').timeBased().everyMinutes(10).create();
+  }
+  props.setProperty('PUSH_ENABLED','yes');
+  Logger.log('Automatic notifications enabled');
+}
