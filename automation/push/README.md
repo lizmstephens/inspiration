@@ -1,0 +1,15 @@
+# Daily Hummingbird web push
+
+Staged only. No production change occurs until both Firebase setup and activation are complete. Use Node 22 or newer to run `node automation/push/test.cjs` from this checkout. The test uses mocks and never sends messages.
+
+## Deployment
+
+1. In the hummingbird-4b053 Firebase project, check that Firebase Cloud Messaging API v1 and FCM Registration API are enabled. In Project settings → Cloud Messaging → Web Push certificates, use the existing public key or generate a pair if none exists. Never put private credentials in the repository.
+2. Merge rules.fragment into the existing Firestore rules inside the database documents block. Preserve all current rules. Review overlapping rules because Firestore grants access if any matching rule allows it. Test that signed-out users, inactive contributors and other users cannot register a token for someone else, read another device or list tokens. Test owner creation, lookup, changes and deletion. Deploy only after those checks.
+3. Create a separate, owner-only standalone Apps Script project. Copy Code.gs and the appsscript.json manifest from this folder. Link it to an authorised Google Cloud project with the required APIs and use an account with Firestore and FCM sending rights. Authorise the project and run checkPush with PUSH_ENABLED unset. Confirm the baseline in Executions. Never add these scopes to the mailer.
+4. Add the public Web Push key as a property named pushPublicKey in app/firebase-config.js. Publish the website changes together, including the service worker at the notebook root. Check the live worker URL returns JavaScript over HTTPS. Test Preferences on Chrome for Android and on a Home Screen installation on iOS 16.4 or later. Each switch starts off. Permission should be requested only after a tap. With both off the registration should disappear. Use an authorised test device for any actual test message. Never send a broadcast as a test.
+5. Only after approval for future notifications, run checkPush again with delivery disabled, set the script property PUSH_ENABLED to yes and add one time-driven trigger for checkPush every 10 minutes. Events come from the public Pages feed and the private preview queue. Exclude the preview or publication event loop in events_ and its matching switch if only one category is approved. The sender looks up active accounts and device preferences only for new events. Disable by removing PUSH_ENABLED. Existing email and publication triggers stay untouched.
+
+## Maintenance
+
+The standalone script reads the public feed and one private preview document per check. Delivery requests count against Apps Script quotas. Monitor Executions as membership grows. Pending sends use a per-event list of token hashes for retries, sized for roughly 200 devices. Larger deployments should use a database-backed delivery ledger. Push delivery is best effort. Remove registrations during account erasure. Device tokens can expire or be cleared by the browser. Re-enable on the device if needed. Removing the app does not automatically remove the server registration until a later send reports it as unregistered.

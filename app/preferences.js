@@ -1,6 +1,6 @@
 import {firebaseConfig} from './firebase-config.js';
 const el=id=>document.getElementById(id);
-const buttons=[...document.querySelectorAll('[role=switch]')];
+const buttons=[...document.querySelectorAll('[role=switch]:not([data-push])')];
 const say=text=>el('status').textContent=text;
 const display=(button,value)=>{
   button.setAttribute('aria-checked',String(value));
@@ -21,6 +21,7 @@ async function start(){
     const token=++generation;
     const current=()=>token===generation&&session.currentUser?.uid===user?.uid;
     el('settings').hidden=true;
+    el('push').hidden=true;
     el('deletion').open=false;
     el('pause').hidden=false;
     const credit=el('credit');
@@ -65,6 +66,11 @@ async function start(){
         };
       });
       el('settings').hidden=false;
+      if(firebaseConfig.pushPublicKey){
+        el('push').hidden=false;
+        import('./push.js').then(({setupPush})=>setupPush({instance,db,store,user,current,vapidKey:firebaseConfig.pushPublicKey}))
+          .catch(()=>{if(current())el('push-status').textContent='Notifications are unavailable. Please reopen Preferences.'});
+      }
       el('pause').hidden=true;
       say('');
     }catch(e){if(current())say(e.code==='permission-denied'?'Use an active contributor account or ask Liz for help.':'Cannot load preferences. Please reload or email Liz.')}

@@ -1,5 +1,5 @@
 <!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
-<link rel="stylesheet" href="app/choices.css?v=byline1"><link rel="icon" href="assets/launcher-round-192.png">
+<link rel="stylesheet" href="app/choices.css?v=push1"><link rel="icon" href="assets/launcher-round-192.png">
 <title>Preferences · Daily Hummingbird</title>
 <main><nav><a href="./">← Daily Hummingbird</a><a href="privacy.html">Privacy</a></nav>
 <h1>Preferences</h1>
@@ -8,6 +8,15 @@
 <div id="settings" hidden>
 <section><button role="switch" id="dailyEmailPreferences" aria-label="Daily emails" aria-checked="false">Off</button><h2>Daily emails</h2>
 <p>Receive the daily inspiration by email. Switch off to pause delivery and keep using the notebook. An email already on its way may still arrive.</p></section>
+<section id="push" hidden>
+<h2>Notifications on this device</h2>
+<p>Choose what you’d like to hear about, even when the notebook is closed. Your email choices stay the same.</p>
+<section><button type="button" role="switch" data-push="published" aria-label="New published inspirations" aria-checked="false" disabled>Off</button><h3>Published inspirations</h3>
+<p>Tap an alert to read the new story.</p></section>
+<section><button type="button" role="switch" data-push="preview" aria-label="New contributor previews" aria-checked="false" disabled>Off</button><h3>Contributor previews</h3>
+<p>Get a reminder when a new preview opens. Its title stays private.</p></section>
+<small role="status" id="push-status">Checking notification support…</small>
+</section>
 <section><button role="switch" id="profilePreferences" aria-label="Allow public profile" aria-checked="false">Off</button><h2>Allow public profile</h2>
 <p>Show your approved card on the Collaborators page once you have a published reflection. Changes appear at the next successful daily publication. Your byline on stories stays the same.</p></section>
 <small>Each switch saves immediately. We check email choices before each scheduled send and profile choices each morning.</small></div>
@@ -29,4 +38,4 @@
 </details></section>
 <footer><a id="pause" href="mailto:dailyhummingbirds@gmail.com?subject=Unsubscribe">Pause emails without signing in</a><a href="mailto:dailyhummingbirds@gmail.com?subject=Change%20details">Ask Liz for help</a></footer>
 <small>Send requests from your registered email address. Include the story title for edits or withdrawals.</small></main>
-<script type="module" src="app/preferences.js?v=byline1"></script></html>
+<script type="module" src="app/preferences.js?v=push1"></script></html>

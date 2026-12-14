@@ -2530,6 +2530,9 @@ Promise.all([fetch('inspiration.json',{cache:'no-store'}).then(r=>{if(!r.ok)thro
  document.querySelector('[data-section="collaborators"]').hidden=!collaboratorData.length;
  all=data.slice().sort((a,b)=>b.date.localeCompare(a.date));
  const param=new URLSearchParams(location.search).get('id');const chosen=all.find(x=>x.id===param)||all[0];render(chosen);
+ const alertKind=new URLSearchParams(location.search).get('alert');
+ if(alertKind==='published'&&param===chosen.id)openSection('today');
+ if(alertKind==='preview')openSection('archive');
 }).catch(err=>{console.error(err);label.textContent='Unable to load discoveries';root.innerHTML='<p class="fallback-message">The discovery data could not be loaded. Please refresh the page.</p>'});
 })();
 </script>
