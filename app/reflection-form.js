@@ -55,7 +55,9 @@ function paintLanding(){
     const get=s=>panel.querySelector(s);
     const firstName=user?.displayName?.trim().split(/\s+/)[0];
     get('[data-dh-greeting]').textContent=firstName?'Welcome '+firstName:'Welcome';
-    get('[data-dh-access]').textContent=!authReady?'Checking sign-in…':!user?'Sign in for your contributor preview.':approval===null?'Checking contributor access…':approval===true?'':approval===false?'Contributions are currently by invitation only.':'Unable to verify contributor access.';
+    get('[data-dh-access]').textContent=!authReady?'Checking sign-in…':!user?'Sign in for your contributor preview.':approval===null?'Checking contributor access…':approval===true?'':approval===false?'Contributor access needs approval.':'Unable to verify contributor access.';
+    const join=get('[data-dh-join]');
+    if(join)join.hidden=approval===true;
     get('[data-dh-login]').hidden=!authReady||!!user;
     get('[data-dh-logout]').hidden=!user;
     get('[data-dh-login]').disabled=landingBusy;
