@@ -203,3 +203,21 @@ dialog.dh-week form button{font:26px Georgia;padding:0 6px}
 dialog.dh-week div button{display:block;width:100%;padding:10px 6px;overflow-wrap:anywhere}
 dialog.dh-week div button:hover,dialog.dh-week div button:focus-visible{background:#b2cfa86b}
 dialog.dh-week small{display:block;font:600 15px/1.5 'DM Sans',sans-serif;color:#486345}
+
+#book .page.dh-welcomepage.dh-front>.page-inner{gap:16px;padding-bottom:18px!important}
+#book .dh-front .dh-masthead{gap:8px;margin-bottom:8px}
+#book .dh-front .dh-welcome .dh-tagline{font:600 22px/1.12 Caveat,cursive!important;margin:0 auto 15px!important;max-width:38ch;text-wrap:balance}
+#book .dh-front .dh-welcome p.dh-invite{font:16px/1.34 Georgia,serif!important;color:#7c604a!important;margin:7px auto 0!important;text-wrap:balance}
+#book .dh-front .dh-welcome .dh-invite :is(button[data-dh-login],a){font:inherit!important;margin:0!important;color:inherit!important;text-decoration:underline;text-underline-offset:3px}
+#book .dh-front footer.dh-privacy{margin-top:auto;flex:none;text-align:center}
+@media(min-width:701px){
+ #book .page.dh-welcomepage.dh-front>.page-inner{padding:20px 22px 14px!important;gap:10px;container-type:size}
+ #book .page.dh-front .dh-welcome{gap:6px;margin:0;flex:1 0 auto}
+ #book .dh-front .dh-masthead{gap:4px;margin:0;flex:1 1 auto;justify-content:space-around}
+ #book .dh-front .dh-masthead .dh-bird{max-width:min(44cqh,330px)}
+ @container (height < 530px){
+  #book .dh-front .dh-masthead .dh-bird{max-width:34cqh}
+  #book .dh-front .dh-welcome .dh-tagline{font-size:20px!important;margin-bottom:10px!important}
+  #book .dh-front .dh-welcome p.dh-invite{font-size:15px!important}
+ }
+}
