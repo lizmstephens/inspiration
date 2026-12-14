@@ -2051,7 +2051,7 @@ body{
 </style>
 <link rel="apple-touch-icon" sizes="192x192" href="assets/launcher-round-192.png">
 <meta name="apple-mobile-web-app-title" content="Hummingbird">
-<link rel="stylesheet" href="app/reflection-form.css?v=welcome2">
+<link rel="stylesheet" href="app/reflection-form.css?v=welcome3">
 <script type="module" src="app/reflection-form.js?v=welcome2"></script>
 
 <style>
@@ -2191,9 +2191,8 @@ function build(x){
  const latest=all[0];
  const count=reflectionVoices(latest).length;
  const welcome='<div class="dh-welcome"><div class="dh-masthead" role="heading" aria-level="1"><span>Daily Hummingbird</span><i class="dh-bird" aria-hidden="true"></i></div>'+
-  '<div class="dh-welcome-account" aria-live="polite"><div class="dh-identity"><p data-dh-greeting>Welcome</p><button type="button" data-dh-logout hidden>Sign Out</button></div>'+
-  '<p class="dh-tagline">Daily inspiration through the cross-pollination of ideas and perspectives. An experiment in human collaboration, facilitated by AI.</p>'+
-  '<p data-dh-access></p><p class="dh-invite" data-dh-invite hidden><button type="button" data-dh-login hidden>Sign In</button> to Preview and Reflect unpublished Inspirations.</p>'+
+  '<div class="dh-welcome-account" aria-live="polite"><p class="dh-tagline">Daily inspiration through the cross-pollination of ideas and perspectives. An experiment in human collaboration, facilitated by AI.</p>'+
+  '<div class="dh-identity"><p data-dh-greeting>Welcome</p><button type="button" data-dh-logout hidden>Sign Out</button></div><p data-dh-access></p><p class="dh-invite" data-dh-invite hidden><button type="button" data-dh-login hidden>Sign In</button> to Preview and Reflect unpublished Inspirations.</p>'+
   '<p class="dh-invite" data-dh-join>Not already a collaborator? <a href="join.html">Request to join Hummingbird</a>.</p><p data-dh-account-status role="status"></p></div></div>';
  const welcomeFooter='<footer class="dh-privacy"><a href="preferences.html">Preferences</a> · <a href="privacy.html">Privacy</a></footer>';
  const daily='<div class="dh-daily"><time datetime="'+esc(latest.date)+'">'+esc(date(latest.date))+'</time>'+
