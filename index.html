@@ -2067,7 +2067,7 @@ body{
 
 
 <main>
- <div class="stage" id="journal-stage"><div class="open-leather" aria-hidden="true"></div><div class="closed-leather" aria-hidden="true"></div><div class="sunlight" aria-hidden="true"></div><div class="journal-tabs"><button type="button" data-section="index">Index</button><button type="button" data-section="about">About</button><button type="button" id="dh-install" hidden>Install the app</button><button type="button" data-section="collaborators">Collaborators</button></div><div id="book" aria-label="Interactive discovery notebook"></div></div>
+ <div class="stage" id="journal-stage"><div class="open-leather" aria-hidden="true"></div><div class="closed-leather" aria-hidden="true"></div><div class="sunlight" aria-hidden="true"></div><div class="journal-tabs"><button type="button" data-section="index">Index</button><button type="button" data-section="about">About</button><button type="button" data-section="collaborators">Collaborators</button></div><div id="book" aria-label="Interactive discovery notebook"></div></div>
  <div class="controls"><button id="prev" aria-label="Previous page" disabled>‹</button><div id="page-label" aria-live="polite">Opening notebook…</div><button id="next" aria-label="Next page" disabled>›</button></div>
 </main>
 <script>
@@ -2194,13 +2194,14 @@ function build(x){
   '<div class="dh-welcome-account" aria-live="polite"><p class="dh-tagline">Daily inspiration through the cross-pollination of ideas and perspectives. An experiment in human collaboration, facilitated by AI.</p>'+
   '<div class="dh-identity"><p data-dh-greeting>Welcome</p><button type="button" data-dh-logout hidden>Sign Out</button></div><p data-dh-access></p><p class="dh-invite" data-dh-invite hidden><button type="button" data-dh-login hidden>Sign In</button> to Preview and Reflect unpublished Inspirations.</p>'+
   '<p class="dh-invite" data-dh-join>Not already a collaborator? <a href="join.html">Request to join Hummingbird</a>.</p><p data-dh-account-status role="status"></p></div></div>';
- const welcomeFooter='<footer class="dh-privacy"><a href="preferences.html">Preferences</a> · <a href="privacy.html">Privacy</a></footer>';
+ const installButton='<button type="button" id="dh-install">Install the app</button>';
+ const welcomeFooter='<footer class="dh-privacy"><a href="preferences.html">Preferences</a> · <a href="privacy.html">Privacy</a>'+(isSinglePage()?'':'<span class="dh-install-slot"> · '+installButton+'</span>')+'</footer>';
  const daily='<div class="dh-daily"><time datetime="'+esc(latest.date)+'">'+esc(date(latest.date))+'</time>'+
   '<section data-dh-preview hidden><div class="dh-caption">Your Preview Inspiration</div><p data-dh-preview-status></p>'+
   '<button type="button" data-dh-preview-open hidden><span data-dh-preview-title></span><small data-dh-preview-contributed hidden>Reflection saved</small></button><button type="button" data-dh-week hidden></button></section>'+
   '<section><div class="dh-caption">Today’s Published Inspiration</div><button type="button" data-entry-id="'+esc(latest.id)+'"><span>'+esc(latest.title)+'</span><small>'+count+(count===1?' reflection':' reflections')+'</small></button></section>'+
   '</div>';
- pieces.push(page(welcome+(isSinglePage()?daily:'')+welcomeFooter,'dh-welcomepage dh-front'));
+ pieces.push(page(welcome+(isSinglePage()?'<div class="dh-install-slot dh-mobile-install">'+installButton+'</div>'+daily:'')+welcomeFooter,'dh-welcomepage dh-front'));
  if(!isSinglePage())pieces.push(page(daily,'dh-front'));
  sectionPages.index=pieces.length;
  const previous=all;
@@ -2539,24 +2540,65 @@ Promise.all([fetch('inspiration.json',{cache:'no-store'}).then(r=>{if(!r.ok)thro
 }).catch(err=>{console.error(err);label.textContent='Unable to load discoveries';root.innerHTML='<p class="fallback-message">The discovery data could not be loaded. Please refresh the page.</p>'});
 })();
 </script>
-<dialog id="dh-install-help" style="max-width:min(340px,85vw);border:1px solid #172942;border-radius:8px;background:#fff8e9;color:#172942;padding:24px;font:16px/1.5 'DM Sans',Arial,sans-serif"><h2 style="font-size:20px;margin-top:0">Install Daily Hummingbird</h2><p id="dh-install-copy"></p><form method="dialog"><button style="font:inherit;padding:6px 16px">Close</button></form></dialog>
-<style>#dh-install[hidden]{display:none!important}#dh-install-help::backdrop{background:#10243d99}</style>
+<dialog id="dh-install-help" aria-labelledby="dh-install-title">
+ <h2 id="dh-install-title">Install Daily Hummingbird</h2>
+ <p id="dh-install-copy"></p>
+ <form method="dialog"><button>Close</button></form>
+</dialog>
+<style>
+.dh-install-slot{display:none}
+html.dh-can-install .dh-install-slot{display:inline;white-space:nowrap}
+html.dh-can-install #book .dh-mobile-install{display:block;text-align:center;font:600 21px Caveat,cursive;color:#365572}
+#book #dh-install{font:inherit;color:inherit;background:none;border:0;padding:0;min-height:24px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#book .dh-mobile-install #dh-install{min-height:44px}
+#dh-install-help{box-sizing:border-box;width:min(360px,90vw);border:1px solid #896546;border-radius:10px;background:#fff4e0;color:#172942;padding:22px;font:17px/1.5 Georgia,serif}
+#dh-install-help h2{font:700 28px/1.1 Caveat,cursive;margin:0}
+#dh-install-help form{text-align:right}
+#dh-install-help button{font:600 22px Caveat,cursive;background:#acd0b4;color:inherit;border:none;border-radius:6px;padding:8px 20px;cursor:pointer}
+#dh-install-help::backdrop{background:#10243d99}
+</style>
 <script>
 (function(){
- const button=document.getElementById('dh-install'),dialog=document.getElementById('dh-install-help');
+ const dialog=document.getElementById('dh-install-help');
  const standalone=window.matchMedia('(display-mode: standalone)');
- let promptEvent=null;
- function refresh(){button.hidden=standalone.matches||navigator.standalone===true;}
+ let promptEvent=null,installed=false;
+ function refresh(){
+  const visible=!installed&&!standalone.matches&&!navigator.standalone;
+  document.documentElement.classList.toggle('dh-can-install',visible);
+  if(!visible&&dialog.open)dialog.close();
+ }
  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;refresh();});
- window.addEventListener('appinstalled',()=>{promptEvent=null;button.hidden=true;});
+ window.addEventListener('appinstalled',()=>{installed=true;promptEvent=null;refresh();});
  standalone.addEventListener?.('change',refresh);
- button.addEventListener('click',async()=>{
- if(promptEvent){const event=promptEvent;promptEvent=null;try{await event.prompt();const result=await event.userChoice;if(result.outcome==='accepted')button.hidden=true;return;}catch(e){}}
- const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
- document.getElementById('dh-install-copy').textContent=ios?'Open this website in Safari, tap Share, then Add to Home Screen. Enable Open as Web App if shown, then tap Add.':'On Android, open this website in Chrome, tap the three-dot menu, then Install app or Add to Home screen. On a computer, look for the install icon in the browser address bar or the browser menu.';
- dialog.showModal();
+ window.addEventListener('pageshow',refresh);
+ // The notebook recreates its pages on navigation and resize.
+ document.getElementById('book').addEventListener('click',async e=>{
+  if(!e.target.closest('#dh-install'))return;
+  e.stopPropagation();
+  if(promptEvent){
+   const event=promptEvent;
+   promptEvent=null;
+   try{
+    await event.prompt();
+    if((await event.userChoice).outcome==='accepted'){installed=true;refresh();}
+    return;
+   }catch(error){ /* An expired prompt can still use the menu instructions. */ }
+  }
+  const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const iphone='On iPhone or iPad, open this page in Safari. Tap Share, then Add to Home Screen. Turn on Open as Web App if shown, then tap Add.';
+  const android='On Android, open this page in Chrome. Tap the three-dot menu, then Install app or Add to Home screen. Confirm when prompted.';
+  const copy=ios?iphone:/Android/i.test(navigator.userAgent)?android:
+   'On a computer, look for Install in the address bar or browser menu. '+iphone+' '+android;
+  document.getElementById('dh-install-copy').textContent=copy;
+  if(dialog.showModal)dialog.showModal();
+  else window.alert(copy);
  });
  refresh();
+ // Share the push worker without requesting notification permission.
+ if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('./hummingbird-push.js',{scope:'./'})
+   .catch(error=>console.warn('Notebook service worker unavailable',error));
+ }
 })();
 </script>
 </body></html>
