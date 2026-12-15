@@ -1,15 +1,11 @@
-// During rollout, only the test URLs and email callbacks offer the new method.
 const url=new URL(location.href);
 let incoming=url.searchParams.get('mode')==='signIn' ? url.href : '';
-export const emailEnabled=!!incoming||url.searchParams.get('emailLogin')==='1';
 const destination=new URL(location.pathname,location.origin);
-if(emailEnabled)destination.searchParams.set('emailLogin','1');
 if(incoming)history.replaceState(null,'',destination.href);
 
 let open;
 export function setupSignIn(auth,session){
   const google=()=>auth.signInWithPopup(session,new auth.GoogleAuthProvider());
-  if(!emailEnabled){open=google;return}
   const panel=document.createElement('dialog');
   panel.id='dh-login-panel';
   panel.setAttribute('aria-labelledby','dh-login-title');

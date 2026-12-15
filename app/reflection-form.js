@@ -1,10 +1,10 @@
-import {setupSignIn,signInOptions,emailEnabled} from './sign-in.js?v=1';
+import {setupSignIn,signInOptions} from './sign-in.js?v=2';
 import { firebaseConfig } from './firebase-config.js';
 const dialog = document.createElement('dialog');
 dialog.className = 'dh-reflection-dialog';
 dialog.innerHTML = `<div class="dh-reflection-header"><h2>Add your reflection</h2><button type="button" class="dh-close" aria-label="Close">×</button></div>
 <p class="dh-story"></p><p class="dh-account"></p>
-<button type="button" class="dh-signin" hidden>Sign in with Google</button>
+<button type="button" class="dh-signin" hidden>Sign in</button>
 <form hidden>
 <div class="dh-disclosure"><span class="dh-byline"></span> <a href="preferences.html#credit" target="_blank" rel="noopener">Change Preferences</a></div>
 <label><span class="dh-field-label">Your Independent Reflection</span> <textarea name="reflection" rows="7" maxlength="12000" required placeholder="What did this story make you think about? Please leave out private details about yourself or others."></textarea></label>
@@ -207,7 +207,6 @@ async function connect(){
     const [app,auth,db]=await Promise.all(['app','auth','firestore'].map(x=>import('https://www.gstatic.com/firebasejs/'+version+'/firebase-'+x+'.js')));
     const a=app.initializeApp(firebaseConfig), authentication=auth.getAuth(a), firestore=db.getFirestore(a);
     setupSignIn(auth,authentication);
-    if(emailEnabled)signIn.textContent='Sign in';
     auth.onAuthStateChanged(authentication,async u=>{
       const generation=++checkGeneration;
       if(user&&user.uid!==u?.uid)form.reset();

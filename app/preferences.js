@@ -1,4 +1,4 @@
-import {setupSignIn,signInOptions,emailEnabled} from './sign-in.js?v=1';
+import {setupSignIn,signInOptions} from './sign-in.js?v=2';
 import {firebaseConfig} from './firebase-config.js?v=push1';
 const el=id=>document.getElementById(id);
 const buttons=[...document.querySelectorAll('[role=switch]:not([data-push])')];
@@ -11,7 +11,6 @@ async function start(){
   const [app,auth,db]=await Promise.all(['app','auth','firestore'].map(x=>import('https://www.gstatic.com/firebasejs/12.0.0/firebase-'+x+'.js')));
   const instance=app.initializeApp(firebaseConfig), session=auth.getAuth(instance), store=db.getFirestore(instance);
   setupSignIn(auth,session);
-  if(emailEnabled)el('login').textContent='Sign in';
   let generation=0;
   el('login').onclick=async()=>{
     try{await signInOptions()}
