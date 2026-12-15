@@ -2063,13 +2063,37 @@ body{
  #book .static-leaf .page.dh-index>.page-inner{padding-inline:max(18px,calc(201px - 50vw))!important}
 }
 </style>
+<style>
+.controls #open-notebook{width:auto!important;flex:1 0 auto!important;height:auto!important;min-height:38px!important;border-radius:22px!important;background:#fff1d8!important;color:#203851!important;padding:4px 18px!important;font:700 22px/1.2 Caveat,cursive!important}
+.controls #open-notebook:focus-visible{outline:3px solid #ffcf80;outline-offset:3px}
+.controls:has(#open-notebook:not([hidden])) :is(#prev,#next,#page-label),.controls #open-notebook[hidden]{display:none!important}
+#book .dh-index-nav{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:0 0 12px;align-items:baseline;flex:none}
+#book .dh-index-nav .dh-home{margin:0}
+#book .dh-index-nav a{font:600 19px/1.2 Caveat,cursive;color:#365572;text-underline-offset:3px}
+#book .voice-story .voice-heading{flex:none;color:#785433;font:700 21px/1.12 Caveat,cursive;margin:4px 0 8px}
+#book .voice-story .published-voices{flex:none;margin-bottom:7px!important}
+#book .dh-inspirations .dh-published button.dh-row{width:100%;padding:5px 0 8px}
+#book .dh-inspirations .dh-published button.dh-row strong{font:700 26px/1.11 Caveat,cursive;margin:7px 0;text-wrap:pretty}
+#book .dh-published .read-today{display:inline-block;font:600 19px/1.2 Caveat,cursive;color:#704b30;text-decoration:underline;text-underline-offset:3px}
+#book .dh-inspirations .dh-daily:not(:has([data-dh-queue] button:nth-child(4))) {gap:26px;padding-top:12px}
+#book .dh-inspirations .dh-daily:has([data-dh-preview][hidden]) .dh-published{margin-top:12%}
+#book .dh-daily:has([data-dh-queue] button:nth-child(5)) .dh-published button.dh-row{padding:0}
+#book .dh-daily:has([data-dh-queue] button:nth-child(5)) .dh-published button.dh-row strong{font-size:21px;margin:2px 0}
+#book .dh-daily:has([data-dh-queue] button:nth-child(5)) .read-today{font-size:17px}
+#book .page.dh-inspirations:has([data-dh-queue] button:nth-child(7))>.page-inner{padding-block:9px!important}
+#book .dh-inspirations .dh-daily:has([data-dh-queue] button:nth-child(7)) .dh-row{padding-block:0}
+#book .dh-inspirations .dh-daily:has([data-dh-queue] button:nth-child(7)){gap:3px}
+@container (height < 510px){
+ #book .dh-inspirations .dh-daily:has([data-dh-queue] button:nth-child(7)){zoom:.86}
+}
+</style>
 </head>
 <body>
 
 
 <main>
  <div class="stage" id="journal-stage"><div class="open-leather" aria-hidden="true"></div><div class="closed-leather" aria-hidden="true"></div><div class="sunlight" aria-hidden="true"></div><div class="journal-tabs"><button type="button" data-section="index">Index</button><button type="button" data-section="about">About</button><button type="button" data-section="collaborators">Collaborators</button></div><div id="book" aria-label="Interactive discovery notebook"></div></div>
- <div class="controls"><button id="prev" aria-label="Previous page" disabled>‹</button><div id="page-label" aria-live="polite">Opening notebook…</div><button id="next" aria-label="Next page" disabled>›</button></div>
+ <div class="controls"><button id="prev" aria-label="Previous page" disabled>‹</button><button id="open-notebook" type="button" disabled>Open the notebook →</button><div id="page-label" hidden aria-live="polite">Opening notebook…</div><button id="next" aria-label="Next page" disabled>›</button></div>
 </main>
 <script>
 (function(){
@@ -2087,6 +2111,7 @@ function date(value){
 }
 window.dhJournalDate=date;
 const root=document.getElementById('book');
+const opener=document.getElementById('open-notebook');
 const label=document.getElementById('page-label'),prev=document.getElementById('prev'),next=document.getElementById('next');
 let flip=null,pages=[],all=[],current=0,sectionPages={};
 let collaboratorData=[];
@@ -2122,7 +2147,7 @@ function paginateVoice(textContent, makeMarkup,moveLinks){
   probe.className='static-leaf '+(left?'static-left':'static-right');
   probe.innerHTML=makeMarkup(text,index,last,finalPage&&index===0?1:999);
   // Opening a disclosure must not push the button onto another page.
-  probe.querySelectorAll('.voice-menu,.dh-inline').forEach(panel=>panel.remove());
+  probe.querySelectorAll('.voice-menu:not(.published-voices),.dh-inline').forEach(panel=>panel.remove());
   const copy=probe.querySelector('.voice-copy');
   const paragraph=copy.lastElementChild;
   if(!paragraph)return false;
@@ -2199,7 +2224,7 @@ function build(x){
  const installButton='<button type="button" id="dh-install">Install the app</button>';
  const welcomeFooter='<footer class="dh-privacy"><a href="preferences.html">Preferences</a> · <a href="privacy.html">Privacy</a>'+(isSinglePage()?'':'<span class="dh-install-slot"> · '+installButton+'</span>')+'</footer>';
  const daily='<div class="dh-daily">'+
-  '<section class="dh-published"><h2>'+(latest.date===new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London'}).format(new Date())?'Today’s':'Latest')+' Published Inspiration</h2><button type="button" class="dh-row" data-entry-id="'+esc(latest.id)+'"><time datetime="'+esc(latest.date)+'">'+esc(date(latest.date))+'</time><small> · '+count+(count===1?' reflection':' reflections')+'</small><strong>'+esc(latest.title)+'</strong></button></section>'+
+  '<section class="dh-published"><h2>'+(latest.date===new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London'}).format(new Date())?'Today’s':'Latest')+' Published Inspiration</h2><button type="button" class="dh-row" data-entry-id="'+esc(latest.id)+'"><time datetime="'+esc(latest.date)+'">'+esc(date(latest.date))+'</time><small> · '+count+(count===1?' reflection':' reflections')+'</small><strong>'+esc(latest.title)+'</strong><span class="read-today">Read today’s story →</span></button></section>'+
   '<section data-dh-preview hidden><h2>Your Preview Inspirations</h2><p data-dh-preview-status></p><div data-dh-queue></div></section>'+
   '</div>';
  pieces.push(page(welcome+(isSinglePage()?'<div class="dh-install-slot dh-mobile-install">'+installButton+'</div>':'')+welcomeFooter,'dh-welcomepage dh-front'));
@@ -2207,7 +2232,7 @@ function build(x){
  sectionPages.index=pieces.length;
  const previous=all;
  const indexEntry=item=>'<button type="button" class="archive-entry" data-entry-id="'+esc(item.id)+'"><span>'+esc(date(item.date))+'</span><strong>'+esc(item.title)+'</strong></button>';
- const intro='<button type="button" class="dh-home">← Daily Hummingbird</button>';
+ const intro='<div class="dh-index-nav"><button type="button" class="dh-home">← Daily Hummingbird</button><a href="archive.html">Browse by topic</a></div>';
  // Measure each title and date on its actual side of the open notebook.
  const indexStage=document.getElementById('journal-stage');
  const alreadyOpen=indexStage.classList.contains('open-book');
@@ -2246,19 +2271,24 @@ function build(x){
  const voiceButtons=voices.map((v,i)=>'<button type="button" class="voice-choice'+(i===selected?' selected':'')+'" data-voice="'+i+'" aria-pressed="'+(i===selected?'true':'false')+'">'+esc(v.label)+'</button>').join('');
  const countLabel='Reflections ('+(voices.length-1)+')';
  const toggle='<button type="button" class="reflection-toggle'+(selected>0?' active-reflection':'')+'" aria-expanded="'+(voiceMenuExpanded?'true':'false')+'" aria-label="Show or hide '+esc(countLabel)+'">'+esc(countLabel)+'&nbsp;<span aria-hidden="true">'+(voiceMenuExpanded?'▴':'▾')+'</span></button>';
- const voiceMenu='<nav class="voice-menu'+(voiceMenuExpanded?' expanded':'')+'" '+(voiceMenuExpanded?'':'hidden ')+'aria-label="Choose a perspective"><div class="voice-buttons">'+voiceButtons+'</div></nav>';
+ const showVoices=!x.privatePreview||voiceMenuExpanded;
+ const voiceMenu='<nav class="voice-menu'+(showVoices?' expanded':'')+(x.privatePreview?'':' published-voices')+'" '+(showVoices?'':'hidden ')+'aria-label="Choose a voice"><div class="voice-buttons">'+voiceButtons+'</div></nav>';
  const further=selected===0&&sources.length?'<div class="dh-further"><strong>Explore Further</strong>'+sources.map((z,i)=>'<a href="'+link(z.url)+'" target="_blank" rel="noopener noreferrer">'+esc(z.label||z.title||(i===0?'Original source':'Further reading'))+'</a>').join('')+'</div>':'';
  const selectedText=voices[selected].text;
  const selectedImage=voices[selected].image||'';
  const imageHtml=selectedImage?'<figure class="reflection-illustration"><img src="'+esc(selectedImage)+'" alt="Illustration contributed by '+esc(voices[selected].label)+'" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><figcaption hidden>Illustration temporarily unavailable.</figcaption></figure>':'';
  // Selected voices replace one another; only their own continuation pages are made.
- const actions='<div class="dh-actions">'+(x.privatePreview?'<button type="button" class="dh-reflect-button">'+(x.responded?'Read or revise your reflection':'Write your Independent Reflection')+'</button>'+(x.responded&&voices.length>1?toggle+voiceMenu:''):toggle+voiceMenu)+'</div>';
- const continued='<div class="eyebrow story-continuation-title"><span class="ink-highlight">'+esc(x.title)+' · continued</span></div>';
+ const actions=x.privatePreview?'<div class="dh-actions"><button type="button" class="dh-reflect-button">'+(x.responded?'Read or revise your reflection':'Write your Independent Reflection')+'</button>'+(x.responded&&voices.length>1?toggle+voiceMenu :'')+'</div>':'';
+ const speaker=voices[selected].label;
+ const perspective=selected?esc(speaker)+(/s$/i.test(speaker)?'’':'’s')+' reflection':'Original Story';
+ const selector=!x.privatePreview&&voices.length>1?voiceMenu:'';
+ const byline=selected?'<div class="voice-heading" role="heading" aria-level="3">'+perspective+'</div>':'';
+ const continued='<div class="eyebrow story-continuation-title"><span class="ink-highlight">'+esc(x.title)+(selected?' · '+perspective:'')+' · continued</span></div>';
  const voicePageHtml=(part,i,isLast,pageTotal)=>{
   const heading=i===0?'<div class="story-intro"><div class="story-intro-text"><h2><span class="ink-highlight">'+esc(x.title)+'</span></h2><div class="eyebrow story-date">'+esc(date(x.date))+'</div></div>'+img+'</div>':continued;
   const links=isLast?further+actions:'';
   const continuation=pageTotal>1?'<span class="voice-part-count">'+(i+1)+' / '+pageTotal+'</span>':'';
-  return page(heading+'<div class="copy voice-copy">'+(imageHtml&&i===0?imageHtml:'')+(part?'<p>'+esc(part)+'</p>':'')+links+'</div>'+continuation,'story voice-story');
+  return page(heading+(i===0?selector+byline:'')+'<div class="copy voice-copy">'+(imageHtml&&i===0?imageHtml:'')+(part?'<p>'+esc(part)+'</p>':'')+links+'</div>'+continuation,'story voice-story');
  };
  let separateFooter=false;
  const storyParts=selectedImage?['']:paginateVoice(selectedText,voicePageHtml,()=>{separateFooter=true});
@@ -2370,10 +2400,18 @@ function stepPage(direction){
  if(currentSection==='collaborators'&&direction>0&&sheetIndex< sectionPages.closing&&target>sectionPages.closing){
   target=sectionPages.closing;
  }
- if(target!==sheetIndex)turnTo(target,direction>0?'next':'prev');
+ if(target!==sheetIndex){
+  if(currentSection==='archive'&&sheetIndex>=sectionPages.today&&target<sectionPages.today&&new URLSearchParams(location.search).has('id')){
+   history.pushState({journal:true,offset:target-sectionPages.archive},'',location.pathname);
+  }
+  turnTo(target,direction>0?'next':'prev');
+ }
 }
 function openSection(name){
  if(!sectionPages[name]||!sheets.length)return;
+ if(name!=='today'&&new URLSearchParams(location.search).has('id')){
+  history.pushState({journal:true,section:name},'',location.pathname);
+ }
  currentSection=(name==='today'||name==='index'?'archive':name);
  const requested=sectionPages[name];
  const bounds=sectionBounds();
@@ -2421,8 +2459,11 @@ function showSheet(){
    flip.flipNext();
   });
  }
+ const onStory=currentSection==='archive'&&sheetIndex>=sectionPages.today;
+ document.title=onStory&&!activeInspiration.privatePreview?activeInspiration.title+' · Daily Hummingbird':'Daily Hummingbird';
  const length=bounds.last-bounds.first+1;
- if(!opened)label.textContent='Cover · Open the notebook';
+ opener.hidden=opened;opener.disabled=opened;label.hidden=!opened;
+ if(!opened)label.textContent='Cover';
  else{
   const sectionName={archive:'Journal',today:'Journal',about:'About',collaborators:'Collaborators'}[currentSection];
   const leftNo=sheetIndex-bounds.first;
@@ -2458,13 +2499,15 @@ function showSheet(){
   root.querySelector('.reflection-toggle')?.focus({preventScroll:true});
   revealActions();
  }));
- root.querySelectorAll('.voice-choice').forEach(el=>el.addEventListener('click',e=>{e.stopPropagation();chooseVoice(el.dataset.voice)}));
+ root.querySelectorAll('.voice-choice').forEach(el=>el.addEventListener('click',e=>{e.stopPropagation();chooseVoice(el.dataset.voice);root.querySelector('.published-voices .selected')?.focus({preventScroll:true})}));
  document.dispatchEvent(new CustomEvent('dh:landing-rendered',{detail:{publishedId:all[0]?.id}}));
+ root.querySelector('.dh-index-nav a')?.addEventListener('click',()=>rememberPage());
  root.querySelectorAll('.dh-home').forEach(el=>el.addEventListener('click',e=>{e.stopPropagation();openSection('archive')}));
  root.querySelectorAll('[data-entry-id]').forEach(el=>el.addEventListener('click',()=>{
   const item=all.find(y=>y.id===el.dataset.entryId);
   if(item){
-   history.replaceState(null,'','?id='+encodeURIComponent(item.id));
+   rememberPage(item.id);
+   history.pushState({journal:true},'','?id='+encodeURIComponent(item.id));
    render(item);openSection('today');
   }
  }));
@@ -2480,6 +2523,28 @@ function turnTo(target,direction){
  if(turning||target<0||target===sheetIndex&&sheetIndex!==0)return;
  sheetIndex=target;showSheet();
 }
+// Preserve a public return point without storing private preview data in history.
+function rememberPage(entryId){
+ const front=sheetIndex<sectionPages.index;
+ history.replaceState({journal:true,front,entryId,offset:sheetIndex-sectionPages.archive},'',location.pathname);
+}
+function restoreLocation(){
+ const params=new URLSearchParams(location.search);
+ const item=all.find(x=>x.id===params.get('id'));
+ render(item||all[0]);
+ if(item){openSection('today');return}
+ if(params.get('alert')==='preview'){turnTo(sectionPages.archive+1,'next');return}
+ const state=history.state;
+ if(!state?.journal)return;
+ if(state.section){openSection(state.section);return}
+ if(state.offset===undefined)return;
+ const entry=state.entryId&&'data-entry-id="'+esc(state.entryId)+'"';
+ const leaf=entry&&!state.front?sheets.findIndex((html,i)=>i>=sectionPages.index&&i<sectionPages.today&&html.includes(entry)):-1;
+ const target=leaf>=0?leaf:state.front?sectionPages.archive+(isSinglePage()?1:0):sectionPages.archive+state.offset;
+ turnTo(spreadFor(target),'prev');
+ Array.from(root.querySelectorAll('[data-entry-id]')).find(el=>el.dataset.entryId===state.entryId)?.focus({preventScroll:true});
+}
+window.addEventListener('popstate',()=>{if(all.length)restoreLocation()});
 function render(x){activeInspiration=x;activeVoice=0;voiceMenuExpanded=false;sheets=build(x);sheetIndex=0;currentSection='archive';turning=false;showSheet()}
 document.addEventListener('dh:open-private-preview',e=>{
  if(!all.length||!e.detail||!e.detail.id)return;
@@ -2507,7 +2572,8 @@ function chooseVoice(index){
  turning=false;
  showSheet();
 }
-document.querySelectorAll('.journal-tabs button').forEach(btn=>btn.addEventListener('click',()=>{if(!flip)return;const section=btn.dataset.section;if(sectionPages[section]===undefined)return;openSection(section)}));
+document.querySelectorAll('.journal-tabs button').forEach(btn=>btn.addEventListener('click',e=>{e.stopPropagation();if(!flip)return;const section=btn.dataset.section;if(sectionPages[section]===undefined)return;openSection(section)}));
+opener.addEventListener('click',()=>{flip.flipNext();next.focus({preventScroll:true})});
 prev.addEventListener('click',e=>{e.stopPropagation();if(flip)flip.flipPrev()});
 next.addEventListener('click',e=>{e.stopPropagation();if(flip)flip.flipNext()});
 document.addEventListener('keydown',e=>{if(!flip||document.querySelector('dialog[open]')||e.target.matches('input,textarea,select,button'))return;if(e.key==='ArrowRight')flip.flipNext();if(e.key==='ArrowLeft')flip.flipPrev()});
@@ -2538,14 +2604,13 @@ function refit(){
 window.addEventListener('resize',refit);
 document.fonts?.addEventListener('loadingdone',refit);
 
-Promise.all([fetch('inspiration.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Could not load discoveries');return r.json()}),fetch('collaborators.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Could not load collaborators');return r.json()})]).then(([data,collaborators])=>{
+// Wait for the sign-in module to register its landing listener before opening a deep link.
+const notebookReady=new Promise(resolve=>document.addEventListener('DOMContentLoaded',resolve,{once:true}));
+Promise.all([fetch('inspiration.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Could not load discoveries');return r.json()}),fetch('collaborators.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Could not load collaborators');return r.json()}),notebookReady]).then(([data,collaborators])=>{
  collaboratorData=publishedCollaborators(collaborators,data);
  document.querySelector('[data-section="collaborators"]').hidden=!collaboratorData.length;
  all=data.slice().sort((a,b)=>b.date.localeCompare(a.date));
- const param=new URLSearchParams(location.search).get('id');const chosen=all.find(x=>x.id===param)||all[0];render(chosen);
- const alertKind=new URLSearchParams(location.search).get('alert');
- if(alertKind==='published'&&param===chosen.id)openSection('today');
- if(alertKind==='preview')turnTo(sectionPages.archive+1,'next');
+ restoreLocation();
 }).catch(err=>{console.error(err);label.textContent='Unable to load discoveries';root.innerHTML='<p class="fallback-message">The discovery data could not be loaded. Please refresh the page.</p>'});
 })();
 </script>
