@@ -1,5 +1,63 @@
 [
   {
+    "id": "ned-kahn-wind-veil",
+    "date": "2026-12-15",
+    "title": "The artwork that became a scientific instrument",
+    "summary": "In 2000, environmental artist Ned Kahn transformed the exterior of a six-storey car park in Charlotte, North Carolina, using 80,000 independently hinged aluminium panels. His installation, Wind Veil, makes passing gusts visible as shimmering waves across the building. In 2024, physicists Jishen Zhang and Stéphane Perrard investigated the mechanisms behind Kahn's kinetic artworks using video analysis and wind tunnel experiments. They demonstrated that the movement of the panels could reveal the propagation of turbulent pressure fluctuations. Researchers at the University of Pennsylvania are now investigating whether another of Kahn's installations can be used to study urban airflow.",
+    "thoughts": "I love that this artwork makes visible the waves in the atmosphere, and I wonder how it has inspired curiosity and science communication activities. It's interesting to see the resulting academic paper - we often think of science inspiring art but this is art inspiring science. In the Department of Meteorology at the University of Reading we have an installation in our stairwell that represents wind direction, I wonder whether it would be possible to implement something like this too.",
+    "tags": [
+      "science",
+      "art",
+      "design",
+      "observation",
+      "collaboration"
+    ],
+    "source": "https://nedkahn.com/portfolio/wind-veil",
+    "image": "",
+    "image_credit": "",
+    "image_credit_url": "",
+    "image_license_url": "",
+    "image_status": "placeholder",
+    "discovery": "What fascinates me about Ned Kahn's work is that an artist developed a way of observing the atmosphere that subsequently became of interest to atmospheric scientists.\n\nScientists typically design instruments to measure quantities they already know they want to investigate. Artists have rather different motivations: they might seek to reveal something invisible, provoke curiosity or change how people experience their surroundings. In doing so, they might inadvertently create new ways of observing the world.\n\nThere is also something interesting about the difference between communicating scientific knowledge and enabling people to make their own observations. Rather than explaining atmospheric turbulence through a diagram or an animation, Kahn creates an opportunity for people to experience its complexity in real time.\n\nCould we design public spaces that make environmental processes more visible? Buildings that reveal how heat accumulates in cities, landscapes that expose the movement of water through catchments, or installations that make changes in our climate perceptible over time?\n\nPerhaps some of our most interesting scientific instruments are yet to be invented by people who have no intention of creating one.",
+    "sources": [
+      {
+        "label": "Wind Veil — Ned Kahn's original artwork",
+        "url": "https://nedkahn.com/portfolio/wind-veil"
+      },
+      {
+        "label": "Large-scale turbulent pressure fluctuations revealed by Ned Kahn's artwork — scientific paper",
+        "url": "https://doi.org/10.1103/PhysRevFluids.9.114604"
+      },
+      {
+        "label": "Experiments and videos reveal how winds create intricate patterns in Ned Kahn's works — ESPCI Paris",
+        "url": "https://www.espci.psl.eu/en/news/experiments-and-videos-reveal-how-winds-create-intricate-patterns-in-ned-kahns-works/"
+      },
+      {
+        "label": "Art and science in urban street canyons — University of Pennsylvania",
+        "url": "https://www.njweilab.com/research"
+      },
+      {
+        "label": "The Architecture of the Invisible — Bolinas Museum",
+        "url": "https://bolinasmuseum.org/exhibitions/ned-kahn-the-architecture-of-the-invisible/"
+      },
+      {
+        "label": "Watch These Buildings Ripple Gently in the Wind — Atlas Obscura videos",
+        "url": "https://www.atlasobscura.com/articles/watch-these-buildings-ripple-gently-in-the-wind"
+      },
+      {
+        "label": "Ned Kahn's artist statement",
+        "url": "https://nedkahn.com/statement"
+      }
+    ],
+    "reflections": [
+      {
+        "name": "Erin",
+        "text": "Cool! I know people have also used artwork to learn about preindustrial\nclimates.",
+        "approved": true
+      }
+    ]
+  },
+  {
     "id": "moon-trees",
     "date": "2026-12-14",
     "title": "The seeds that travelled around the Moon",
@@ -78,6 +136,11 @@
       {
         "name": "Sayanti",
         "text": "How interesting. Challenges the notion that we always need a leader/someone\nto lead. Maybe it's in the absence of a lead that others can develop to\ntheir full potential in the face of adversity. But then again, there is\nmerit in experience and having someone with experience guide processes. I\nguess its about finding the balance.",
+        "approved": true
+      },
+      {
+        "name": "Liz",
+        "text": "Test reflection!",
         "approved": true
       }
     ]
@@ -356,7 +419,13 @@
         "url": "https://www.libraryofthings.co.uk/"
       }
     ],
-    "reflections": []
+    "reflections": [
+      {
+        "name": "Janot",
+        "text": "With the addition of a “things” section to its stacks, I vaguely thought how *nice* that our local library - one of the first free public libraries in the United States - is enlarging our concept of the role of libraries in the community.  But West Norwood’s distributed democratisation of borrowing stirs up all sorts of community-building potentialities that really get me excited. It aligns with the big takeaway from a meeting of science museum & aquaria outreach staff about a decade ago asking how to build public understanding of climate change. Organised by Boston’s Museum of Science, I was invited to lead a serious game as an applied system dynamics method of enquiry. Playing the game enabled us to first identify a shared meta mandate across the generality of these institutions as democratisers of science, triggering the realisation that traditional “outreach” - basically predicated on devising means of bringing the public into the museum - had plateaued...revealing many untouched, and uncomfortable, barriers: ranging from entry fees to elitism to structural racism. The “Aha” that broke the mold & got the the room humming with new ideas was to take the museum out into the community, to meet people where they are, and to design experiences for connecting with climate knowledge that is meaningful to people both in their own context and in seeing themselves explicitly included in a wider context of who is the constituency of these public purveyors of science. So thank you to West Norwood for similarly inverting the programming model! By integrating the library into the community as a manner of sharing economy, the community also becomes integrated into the library, as both borrowers in the individual sense and contributors to a larger more connected and more sustainable community system dynamic - wow!",
+        "approved": true
+      }
+    ]
   },
   {
     "id": "night-watch-ultra-high-resolution",
@@ -649,7 +718,13 @@
         "url": "https://www.sciencedirect.com/science/article/pii/S2212420921004313"
       }
     ],
-    "reflections": []
+    "reflections": [
+      {
+        "name": "Janot",
+        "text": "The military, public safety (police & fire) and humanitarians are all trained to act with assurance under uncertain conditions, in which SOPs, or standard operating procedures, enable rapid response to a critical situation, based on rigorously proven experience. It is not surprising that these institutions also share a culture that could be described as rigid, rule-bound and slow to change - & to some extent a shared battle - against “too little too late”.  All for good reason: it is safer to follow a procedure that may be inadequate but carries the Assurance of even a suboptimal outcome based on learned experience. So how can we get ahead of conflict to defuse Before it explodes, get ahead of crises so they Don’t turn into disasters? What is hindering our ability to become more proactive than reactive? For 2 decades I’ve been grappling with the conundrum that it takes learning from repeated experiences operating under changing conditions to turn this big ship. I am now convinced that How we learn is perhaps more important than What we learn. When I had a small farm, Lola was my guardian dog & I trained her: 1) she has one boss (me),  2) to live with the flocks, and 3) to patrol the farm perimeter. If I called her to me when performing her patrol Lola might look in my direction but refused to come until the perimeter was complete. This always made me smile - a lesson in agile decision making, economy of effort, and division of duties for an effective partnership. But I also recognised that her utility as a guardian was far more than training, most of it was hard-wired through hundreds of years of selective breeding for enhanced protective instincts. I discovered that Lola would only walk a perimeter when worthwhile to avoid a threat (when I could hear bears moving unseen through the woods beyond the fields) that she would bark in a slow, booming, round every day at dusk, to prevent the advance of predators waiting for nightfall to approach.  By choosing to trust in this canine black box, I allowed her to work to her full protective, creative, and effective potential, making her own decisions as to when, where and how to act. To achieve this same effective agility in decision making that operating in a VUCA world requires, we can design creative training methods that cultivate coordination, cooperation & collaboration in collectively distributed decision making. Here’s to unleashing the power of proactive protective discernment in the individual as well as in Our species.",
+        "approved": true
+      }
+    ]
   },
   {
     "id": "positive-deviance-vietnam",
@@ -743,6 +818,11 @@
       {
         "name": "Erin",
         "text": "That's beautiful. What if we made 10% more direct requests? People would\nneed to learn the art of saying no, but it would be lovely to have lots of\nsupportive moments when you can say yes. The way to make a \"direct\" request\nwould likely need to vary by culture.",
+        "approved": true
+      },
+      {
+        "name": "Janot",
+        "text": "The “uncomfortableness” of refusing a direct request may actually be a fascinating counterfactual. A request for help from a stranger may be momentarily startling, but this feeling is not so much *discomfort* as the sudden awareness of being able to step outside of one’s comfort zone. Working as a student volunteer in an equestrian therapy program at a residential state “school” for the mentally retarded (it was the 70s;), I observed astonishing developments in a group of lifelong institutionalised adults. As fear & thrill became indistinguishable balancing on a moving horse’s back, a non-verbal woman began to say “trot\", another delightedly learned to purse her lips - trying to control otherwise uncontrollable drooling (I used to be ashamed to have told her to do this because “the horse doesn’t like to get wet” when actually I was terrified that the strings of drool stimulated by the excitement of getting on the horse might land on me..). When I asked the staff what else these people enjoyed, the answer was “the only things they get excited about are the horses, and swimming. This inspired me to do a human psychology research paper positing the human need for risk-taking, and the stultifying consequences of its deprivation. We are not only wired for stepping out of our comfort zone, if we don’t, we cannot develop our full potential. As my equestrian therapy group showed me, becoming accustomed to taking that step can turn a vicious cycle (of avoidance; e.g. the people who refuse to help the stranger) into a virtuous cycle. What I learned from an institutionally warehoused group of middle-aged people categorised all their lives as too “feeble-minded” to learn any new life skills is that twhen nothing bad happens taking that first step we can’t wait to do it again. And again. So I wonder about a follow-up study…how did the people who said yes and helped the stranger feel about it in the moment and over time…did they become more likely to offer help without reward, to intervene on behalf of others, to speak up or act for equity, justice or simply to improve someone else’s wellbeing?",
         "approved": true
       }
     ]
