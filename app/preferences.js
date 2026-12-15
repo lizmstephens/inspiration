@@ -1,3 +1,4 @@
+import {setupSignIn,signInOptions,emailEnabled} from './sign-in.js?v=1';
 import {firebaseConfig} from './firebase-config.js?v=push1';
 const el=id=>document.getElementById(id);
 const buttons=[...document.querySelectorAll('[role=switch]:not([data-push])')];
@@ -9,9 +10,11 @@ const display=(button,value)=>{
 async function start(){
   const [app,auth,db]=await Promise.all(['app','auth','firestore'].map(x=>import('https://www.gstatic.com/firebasejs/12.0.0/firebase-'+x+'.js')));
   const instance=app.initializeApp(firebaseConfig), session=auth.getAuth(instance), store=db.getFirestore(instance);
+  setupSignIn(auth,session);
+  if(emailEnabled)el('login').textContent='Sign in';
   let generation=0;
   el('login').onclick=async()=>{
-    try{await auth.signInWithPopup(session,new auth.GoogleAuthProvider())}
+    try{await signInOptions()}
     catch{say('Sign-in did not complete. Try again or email Liz below.')}
   };
   el('logout').onclick=async()=>{
@@ -41,7 +44,7 @@ async function start(){
     }
     el('login').hidden=!!user;
     el('logout').hidden=!user;
-    el('account').textContent=user?'Signed in as '+user.email:'Sign in with your registered Google account to manage your choices.';
+    el('account').textContent=user?'Signed in as '+user.email:'Sign in with your registered email address to manage your choices.';
     if(!user){say('');return}
     say('Loading preferences…');
     try{

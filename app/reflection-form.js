@@ -1,3 +1,4 @@
+import {setupSignIn,signInOptions,emailEnabled} from './sign-in.js?v=1';
 import { firebaseConfig } from './firebase-config.js';
 const dialog = document.createElement('dialog');
 dialog.className = 'dh-reflection-dialog';
@@ -187,14 +188,14 @@ document.addEventListener('click',async e=>{
   landingBusy=true;landingStatus='';paintLanding();
   try{
     const b=await connect();
-    if(btn.hasAttribute('data-dh-login'))await b.auth.signInWithPopup(b.authentication,new b.auth.GoogleAuthProvider());
+    if(btn.hasAttribute('data-dh-login'))await signInOptions();
     else {await b.auth.signOut(b.authentication);form.reset();landingStatus='Signed out.';}
   }catch(e){landingStatus='Google sign-in or sign-out did not complete. Please try again in your browser.';}
   finally{landingBusy=false;paintLanding();}
 });
 function showAccount(){
   updateSuggestAccess();
-  $('.dh-account').textContent=!authReady?'Checking sign-in…':!user?'Sign in with Google to contribute.':approval===null?'Checking contributor access…':approval===true?'':approval===false?'Daily Hummingbird is currently an invitation-only contributor community. You are welcome to explore the published journal.':'Unable to verify contributor access. Please try signing in again.';
+  $('.dh-account').textContent=!authReady?'Checking sign-in…':!user?'Sign in to contribute.':approval===null?'Checking contributor access…':approval===true?'':approval===false?'Daily Hummingbird is currently an invitation-only contributor community. You are welcome to explore the published journal.':'Unable to verify contributor access. Please try signing in again.';
   $('.dh-byline').textContent=byline?'Your byline is '+byline+'.':'Your byline is unavailable. Please check your preferences before submitting.';
   signIn.hidden=!authReady||!!user;form.hidden=!user||approval!==true||!checkedContribution||checkedContribution.uid!==user.uid||checkedContribution.id!==story?.id||checkedContribution.mode!==story?.mode;
   paintLanding();
@@ -205,6 +206,8 @@ async function connect(){
     const version='12.0.0';
     const [app,auth,db]=await Promise.all(['app','auth','firestore'].map(x=>import('https://www.gstatic.com/firebasejs/'+version+'/firebase-'+x+'.js')));
     const a=app.initializeApp(firebaseConfig), authentication=auth.getAuth(a), firestore=db.getFirestore(a);
+    setupSignIn(auth,authentication);
+    if(emailEnabled)signIn.textContent='Sign in';
     auth.onAuthStateChanged(authentication,async u=>{
       const generation=++checkGeneration;
       if(user&&user.uid!==u?.uid)form.reset();
@@ -295,7 +298,7 @@ $('.dh-close').addEventListener('click',()=>{if(!busy)dialog.close()});
 dialog.addEventListener('cancel',e=>{if(busy)e.preventDefault()});
 signIn.addEventListener('click',async()=>{
   signIn.disabled=true;setStatus('');
-  try{const b=await connect();await b.auth.signInWithPopup(b.authentication,new b.auth.GoogleAuthProvider())}
+  try{const b=await connect();await signInOptions()}
   catch(e){setStatus('Google sign-in did not complete. Please try again or open the journal in your browser.')}
   finally{signIn.disabled=false}
 });
