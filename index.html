@@ -2051,8 +2051,8 @@ body{
 </style>
 <link rel="apple-touch-icon" sizes="192x192" href="assets/launcher-round-192.png">
 <meta name="apple-mobile-web-app-title" content="Hummingbird">
-<link rel="stylesheet" href="app/reflection-form.css?v=journal4">
-<script type="module" src="app/reflection-form.js?v=byline1"></script>
+<link rel="stylesheet" href="app/reflection-form.css?v=voices1">
+<script type="module" src="app/reflection-form.js?v=voices1"></script>
 
 <style>
 #book .static-leaf .page.dh-index .archive-list{flex:1 1 0!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important}
@@ -2084,6 +2084,7 @@ function date(value){
   return value+((n>=11&&n<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));
  }).join(' ');
 }
+window.dhJournalDate=date;
 const root=document.getElementById('book');
 const label=document.getElementById('page-label'),prev=document.getElementById('prev'),next=document.getElementById('next');
 let flip=null,pages=[],all=[],current=0,sectionPages={};
@@ -2197,8 +2198,8 @@ function build(x){
  const installButton='<button type="button" id="dh-install">Install the app</button>';
  const welcomeFooter='<footer class="dh-privacy"><a href="preferences.html">Preferences</a> · <a href="privacy.html">Privacy</a>'+(isSinglePage()?'':'<span class="dh-install-slot"> · '+installButton+'</span>')+'</footer>';
  const daily='<div class="dh-daily">'+
+  '<section class="dh-published"><h2>'+(latest.date===new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London'}).format(new Date())?'Today’s':'Latest')+' Published Inspiration</h2><button type="button" class="dh-row" data-entry-id="'+esc(latest.id)+'"><time datetime="'+esc(latest.date)+'">'+esc(date(latest.date))+'</time><small> · '+count+(count===1?' reflection':' reflections')+'</small><strong>'+esc(latest.title)+'</strong></button></section>'+
   '<section data-dh-preview hidden><h2>Your Preview Inspirations</h2><p data-dh-preview-status></p><div data-dh-queue></div></section>'+
-  '<section class="dh-published"><h2>Latest Published Inspiration</h2><button type="button" class="dh-row" data-entry-id="'+esc(latest.id)+'"><time datetime="'+esc(latest.date)+'">'+esc(date(latest.date))+'</time><strong>'+esc(latest.title)+'</strong></button><small>'+count+(count===1?' reflection':' reflections')+'</small></section>'+
   '</div>';
  pieces.push(page(welcome+(isSinglePage()?'<div class="dh-install-slot dh-mobile-install">'+installButton+'</div>':'')+welcomeFooter,'dh-welcomepage dh-front'));
  pieces.push(page(daily,'dh-front dh-inspirations'));
@@ -2250,7 +2251,7 @@ function build(x){
  const selectedImage=voices[selected].image||'';
  const imageHtml=selectedImage?'<figure class="reflection-illustration"><img src="'+esc(selectedImage)+'" alt="Illustration contributed by '+esc(voices[selected].label)+'" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><figcaption hidden>Illustration temporarily unavailable.</figcaption></figure>':'';
  // Selected voices replace one another; only their own continuation pages are made.
- const actions='<div class="dh-actions">'+(x.privatePreview?'<button type="button" class="dh-reflect-button">Write your Independent Reflection</button>':toggle+voiceMenu)+'</div>';
+ const actions='<div class="dh-actions">'+(x.privatePreview?'<button type="button" class="dh-reflect-button">'+(x.responded?'Read or revise your reflection':'Write your Independent Reflection')+'</button>'+(x.responded&&voices.length>1?toggle+voiceMenu:''):toggle+voiceMenu)+'</div>';
  const continued='<div class="eyebrow story-continuation-title"><span class="ink-highlight">'+esc(x.title)+' · continued</span></div>';
  const voicePageHtml=(part,i,isLast,pageTotal)=>{
   const heading=i===0?'<div class="story-intro"><div class="story-intro-text"><h2><span class="ink-highlight">'+esc(x.title)+'</span></h2><div class="eyebrow story-date">'+esc(date(x.date))+'</div></div>'+img+'</div>':continued;
@@ -2481,7 +2482,14 @@ function turnTo(target,direction){
 function render(x){activeInspiration=x;activeVoice=0;voiceMenuExpanded=false;sheets=build(x);sheetIndex=0;currentSection='archive';turning=false;showSheet()}
 document.addEventListener('dh:open-private-preview',e=>{
  if(!all.length||!e.detail||!e.detail.id)return;
- render({...e.detail,privatePreview:true});openSection('today');
+ render({...e.detail,discovery:'',thoughts:'',reflections:[],privatePreview:true});openSection('today');
+});
+document.addEventListener('dh:read-response',e=>{
+ const {id,discovery,thoughts,voice}=e.detail;
+ if(!activeInspiration?.privatePreview||activeInspiration.id!==id||activeInspiration.expiresAt<=Date.now())return;
+ Object.assign(activeInspiration,{responded:true,discovery,thoughts});
+ voiceMenuExpanded=true;
+ chooseVoice(voice==='Liz'&&discovery?2:1);
 });
 document.addEventListener('dh:clear-private-preview',()=>{
  if(activeInspiration?.privatePreview&&all.length){render(all[0]);openSection('archive');}

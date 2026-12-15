@@ -9,7 +9,7 @@ dialog.innerHTML = `<div class="dh-reflection-header"><h2>Add your reflection</h
 <label><span class="dh-field-label">Your Independent Reflection</span> <textarea name="reflection" rows="7" maxlength="12000" required placeholder="What did this story make you think about? Please leave out private details about yourself or others."></textarea></label>
 <label class="dh-consent"><input type="checkbox" name="consent" required> <span class="dh-consent-copy">I agree to publication of this reflection with my contributor byline on the public Daily Hummingbird website. My sign-in email stays private. I can withdraw permission by contacting Liz.</span></label>
 <button type="submit">Submit independent reflection</button>
-</form><p class="dh-status" role="status" aria-live="polite"></p>`;
+</form><div class="dh-responses" hidden></div><p class="dh-status" role="status" aria-live="polite"></p>`;
 document.body.append(dialog);
 const $ = (s) => dialog.querySelector(s);
 const form = $('form'), signIn = $('.dh-signin'), status = $('.dh-status');
@@ -19,12 +19,49 @@ let landingStatus='', landingBusy=false, preview=null, previewStatus='Checking f
 let previewContributed=false, contributionGeneration=0, checkedContribution=null;
 let previews=[];
 const savedChecks=new WeakMap();
-function publicationDay(iso){
-  const d=new Date(iso+'T12:00:00Z'),day=d.getUTCDate();
-  const suffix=day>=11&&day<=13?'th':({1:'st',2:'nd',3:'rd'}[day%10]||'th');
-  return day+suffix+' '+d.toLocaleDateString('en-GB',{month:'short',timeZone:'UTC'});
+const publicationDay=window.dhJournalDate;
+const responses=$('.dh-responses');
+function clearResponses(){
+  responses.hidden=true;
+  responses.replaceChildren();
 }
-function clearPreview(){previews=[];++previewGeneration;clearTimeout(previewExpiresTimer);preview=null;previewContributed=false;previewStatus='Checking for your preview…';document.dispatchEvent(new Event('dh:clear-private-preview'));}
+// Called only after the server confirms an existing reflection or accepts a write.
+// Firestore separately checks ownership and the publication deadline.
+async function offerResponses(b,current,uid,generation){
+  try{
+    const snapshot=await b.db.getDocFromServer(b.db.doc(b.firestore,'previewResponses',current.id));
+    if(!snapshot.exists()||generation!==contributionGeneration||user?.uid!==uid||
+       !dialog.open||current!==story||approval!==true||current.expiresAt<=Date.now())return;
+    const {discovery='',thoughts=''}=snapshot.data();
+    clearResponses();
+    for(const [voice,text] of [['AI',discovery],['Liz',thoughts]]){
+      if(!text.trim())continue;
+      const button=document.createElement('button');
+      button.type='button';
+      button.textContent='Read '+voice+'’s reflection';
+      button.onclick=()=>{
+        if(user?.uid!==uid||current!==story||current.expiresAt<=Date.now())return;
+        dialog.close();
+        document.dispatchEvent(new CustomEvent('dh:read-response',{detail:{id:current.id,discovery,thoughts,voice}}));
+      };
+      responses.append(button);
+      responses.hidden=false;
+    }
+  }catch{ /* The reader is optional and must never block submissions. */ }
+}
+async function loadCounts(b,generation){
+  try{
+    const snapshot=await b.db.getDocFromServer(b.db.doc(b.firestore,'previewStats','current'));
+    if(generation!==previewGeneration||!snapshot.exists())return;
+    const counts=snapshot.data().counts;
+    for(const item of previews){
+      const n=counts?.[item.id];
+      if(Number.isSafeInteger(n)&&n>=0)item.reflectionCount=n;
+    }
+    paintLanding();
+  }catch{ /* Omit unknown counts, never report a false zero. */ }
+}
+function clearPreview(){clearResponses();previews=[];++previewGeneration;clearTimeout(previewExpiresTimer);preview=null;previewContributed=false;previewStatus='Checking for your preview…';document.dispatchEvent(new Event('dh:clear-private-preview'));}
 function setStatus(s){status.textContent=s}
 function paintLanding(){
   document.querySelectorAll('.dh-welcome-account').forEach(panel=>{
@@ -61,7 +98,14 @@ function paintLanding(){
       date.textContent=publicationDay(item.date);
       date.setAttribute('aria-label','Scheduled for '+date.textContent);
       title.textContent=item.title;
-      button.append(date,title);
+      button.append(date);
+      const n=item.reflectionCount;
+      if(Number.isSafeInteger(n)&&n>=0){
+        const total=document.createElement('small');
+        total.textContent=' · '+n+(n===1?' reflection':' reflections');
+        button.append(total);
+      }
+      button.append(title);
       queue.append(button);
       const saved=()=>{
         if(!button.isConnected)return;
@@ -105,11 +149,17 @@ async function loadPreview(selectedId){
     if(!previews.length){clearPreview();paintLanding();return null}
     if(preview?.id!==previews[0].id)previewContributed=false;
     preview=previews[0];
+    loadCounts(b,generation);
     clearTimeout(previewExpiresTimer);
     previewExpiresTimer=setTimeout(()=>{clearPreview();previewStatus='No unpublished discovery is available just now.';paintLanding()},Math.max(0,expiresAt-Date.now()));
     paintLanding();
     try{const own=await readOwnReflection(b,uid,user.email,preview.id);if(generation===previewGeneration&&user?.uid===uid){previewContributed=!!own;paintLanding()}}catch(_){}
-    return generation===previewGeneration?(selectedId?previews.find(x=>x.id===selectedId):preview):null;
+    if(generation!==previewGeneration)return null;
+    if(!selectedId)return preview;
+    const item=previews.find(x=>x.id===selectedId);
+    if(!item)return null;
+    const responded=item===preview?previewContributed:await savedChecks.get(item);
+    return generation===previewGeneration?{...item,responded:!!responded}:null;
   }catch(e){
     if(generation!==previewGeneration)return null;
     clearPreview();previewStatus='The private preview is not available yet.';paintLanding();return null;
@@ -144,7 +194,7 @@ document.addEventListener('click',async e=>{
 });
 function showAccount(){
   updateSuggestAccess();
-  $('.dh-account').textContent=!authReady?'Checking sign-in…':!user?'Sign in with Google to contribute.':approval===null?'Checking contributor access…':approval===true?'Signed in as '+user.email:approval===false?'Daily Hummingbird is currently an invitation-only contributor community. You are welcome to explore the published journal.':'Unable to verify contributor access. Please try signing in again.';
+  $('.dh-account').textContent=!authReady?'Checking sign-in…':!user?'Sign in with Google to contribute.':approval===null?'Checking contributor access…':approval===true?'':approval===false?'Daily Hummingbird is currently an invitation-only contributor community. You are welcome to explore the published journal.':'Unable to verify contributor access. Please try signing in again.';
   $('.dh-byline').textContent=byline?'Your byline is '+byline+'.':'Your byline is unavailable. Please check your preferences before submitting.';
   signIn.hidden=!authReady||!!user;form.hidden=!user||approval!==true||!checkedContribution||checkedContribution.uid!==user.uid||checkedContribution.id!==story?.id||checkedContribution.mode!==story?.mode;
   paintLanding();
@@ -191,6 +241,7 @@ async function readOwnReflection(b,uid,email,id){
 }
 async function prepareContribution(){
   if(!story||!dialog.open)return;
+  clearResponses();
   const generation=++contributionGeneration;
   const current=story, uid=user?.uid, email=user?.email;
   checkedContribution=null;form.hidden=true;
@@ -211,6 +262,7 @@ async function prepareContribution(){
     const existing=await readOwnReflection(b,uid,email,current.id);
     if(generation!==contributionGeneration||user?.uid!==uid||approval!==true)return;
     if(existing){
+      offerResponses(b,current,uid,generation);
       form.elements.reflection.value=existing.reflection||'';
       form.querySelector('button[type=submit]').textContent='Save revised reflection';
       setStatus('You have already contributed. '+(existing.pending?'Your latest version is awaiting synchronisation.':'Status: '+(existing.status||'Received')+'.')+' You can revise it until publication.');
@@ -255,9 +307,12 @@ form.addEventListener('submit',async e=>{
   busy=true;form.querySelector('button[type=submit]').disabled=true;setStatus('Submitting…');
   try{
     const b=await connect();
+    const submittedStory=story,submittedUser=user.uid;
     const data={uid:user.uid,email:user.email,name,storyId:String(story.id),consent:true,submittedAt:b.db.serverTimestamp()};
     if(!story.expiresAt||Date.now()>=story.expiresAt)throw new Error('Reflection period closed');
     await b.db.setDoc(b.db.doc(b.firestore,'blindReflectionRequests',user.email,'entries',String(story.id)),{...data,reflection});
+    if(user?.uid!==submittedUser||story!==submittedStory||approval!==true)return;
+    offerResponses(b,story,submittedUser,contributionGeneration);
     form.elements.consent.checked=false;
     form.querySelector('button[type=submit]').textContent='Save revised reflection';
     const savedItem=previews.find(item=>item.id===story.id);

@@ -257,3 +257,21 @@
  #book .dh-inspirations .dh-daily [data-dh-queue] button{display:block;padding:1px 0}
  #book .dh-inspirations .dh-row time{display:inline;margin-right:8px}
 }
+.dh-reflection-dialog .dh-account:empty{display:none}
+.dh-reflection-dialog .dh-responses{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#book .dh-inspirations .dh-daily{display:flex;flex-direction:column;flex:1 0 auto}
+#book .dh-inspirations .dh-daily .dh-suggest-button{margin-top:auto;align-self:center;text-align:center}
+#book .dh-inspirations .dh-daily [data-dh-queue] button,
+#book .dh-inspirations .dh-daily .dh-row{display:block;padding:2px 0}
+#book .dh-inspirations .dh-daily .dh-row strong{display:block}
+#book .dh-inspirations .dh-daily .dh-row :is(time,small){display:inline;margin:0;font:600 16px/1.05 Caveat,cursive;color:inherit}
+#book .dh-inspirations .dh-daily .dh-row{line-height:1.03}
+#book .dh-inspirations .dh-daily:has([data-dh-queue] button:nth-child(7)){gap:5px}
+#book .dh-inspirations .dh-daily:has([data-dh-queue] button:nth-child(7)) h2{font-size:22px;margin:0}
+#book .dh-inspirations .dh-daily:has([data-dh-queue] button:nth-child(7)) .dh-row{padding:1px 0;line-height:1;font-size:15px}
+#book .dh-inspirations .dh-daily .dh-row strong{font-size:18px;line-height:1.01}
+#book .dh-inspirations .dh-daily .dh-row :is(time,small){font-size:15px;line-height:1}
+
+@container (height < 510px){
+ #book .dh-inspirations .dh-daily:has([data-dh-queue] button:nth-child(7)){zoom:.89}
+}

@@ -1,0 +1,16 @@
+// Insert inside match /databases/{database}/documents, alongside the other match blocks.
+function dhPreviewMember() {
+  return request.auth != null && request.auth.token.email_verified == true
+    && get(/databases/$(database)/documents/approvedContributors/$(request.auth.token.email)).data.active == true
+    && resource.data.expiresAt > request.time;
+}
+match /previewStats/current {
+  allow get: if dhPreviewMember();
+}
+match /previewResponses/{storyId} {
+  allow get: if dhPreviewMember()
+    && get(/databases/$(database)/documents/contributionStories/$(storyId)).data.published == false
+    && get(/databases/$(database)/documents/contributionStories/$(storyId)).data.reflectionUntil > request.time
+    && (exists(/databases/$(database)/documents/blindReflectionRequests/$(request.auth.token.email)/entries/$(storyId))
+      || exists(/databases/$(database)/documents/myReflections/$(request.auth.token.email)/stories/$(storyId)));
+}
