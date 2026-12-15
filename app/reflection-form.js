@@ -4,18 +4,17 @@ dialog.className = 'dh-reflection-dialog';
 dialog.innerHTML = `<div class="dh-reflection-header"><h2>Add your reflection</h2><button type="button" class="dh-close" aria-label="Close">×</button></div>
 <p class="dh-story"></p><p class="dh-account"></p>
 <button type="button" class="dh-signin" hidden>Sign in with Google</button>
-<button type="button" class="dh-signout" hidden>Sign out</button>
 <form hidden>
-<div class="dh-disclosure">Your byline comes from your contributor record. <a href="privacy.html#choices" target="_blank" rel="noopener">Check your choices or request a different byline</a> before submitting. Please leave out private details about yourself or others.</div>
-<label>Name for the editor <input name="displayName" maxlength="100" required autocomplete="name"></label>
-<label><span class="dh-field-label">Your Independent Reflection</span> <textarea name="reflection" rows="7" maxlength="12000" required placeholder="What did this story make you think about?"></textarea></label>
+<div class="dh-disclosure"><span class="dh-byline"></span> <a href="preferences.html#credit" target="_blank" rel="noopener">Change Preferences</a></div>
+<label><span class="dh-field-label">Your Independent Reflection</span> <textarea name="reflection" rows="7" maxlength="12000" required placeholder="What did this story make you think about? Please leave out private details about yourself or others."></textarea></label>
 <label class="dh-consent"><input type="checkbox" name="consent" required> <span class="dh-consent-copy">I agree to publication of this reflection with my contributor byline on the public Daily Hummingbird website. My sign-in email stays private. I can withdraw permission by contacting Liz.</span></label>
 <button type="submit">Submit independent reflection</button>
 </form><p class="dh-status" role="status" aria-live="polite"></p>`;
 document.body.append(dialog);
 const $ = (s) => dialog.querySelector(s);
-const form = $('form'), signIn = $('.dh-signin'), signOut = $('.dh-signout'), status = $('.dh-status');
+const form = $('form'), signIn = $('.dh-signin'), status = $('.dh-status');
 let story = null, user = null, backendPromise = null, busy = false, approval = null, authReady = false, checkGeneration = 0;
+let byline='';
 let landingStatus='', landingBusy=false, preview=null, previewStatus='Checking for your preview…', previewGeneration=0, previewExpiresTimer=null;
 let previewContributed=false, contributionGeneration=0, checkedContribution=null;
 let previews=[];
@@ -146,8 +145,8 @@ document.addEventListener('click',async e=>{
 function showAccount(){
   updateSuggestAccess();
   $('.dh-account').textContent=!authReady?'Checking sign-in…':!user?'Sign in with Google to contribute.':approval===null?'Checking contributor access…':approval===true?'Signed in as '+user.email:approval===false?'Daily Hummingbird is currently an invitation-only contributor community. You are welcome to explore the published journal.':'Unable to verify contributor access. Please try signing in again.';
-  signIn.hidden=!authReady||!!user;signOut.hidden=!user;form.hidden=!user||approval!==true||!checkedContribution||checkedContribution.uid!==user.uid||checkedContribution.id!==story?.id||checkedContribution.mode!==story?.mode;
-  if(user&&!form.elements.displayName.value)form.elements.displayName.value=user.displayName||'';
+  $('.dh-byline').textContent=byline?'Your byline is '+byline+'.':'Your byline is unavailable. Please check your preferences before submitting.';
+  signIn.hidden=!authReady||!!user;form.hidden=!user||approval!==true||!checkedContribution||checkedContribution.uid!==user.uid||checkedContribution.id!==story?.id||checkedContribution.mode!==story?.mode;
   paintLanding();
 }
 async function connect(){
@@ -159,12 +158,14 @@ async function connect(){
     auth.onAuthStateChanged(authentication,async u=>{
       const generation=++checkGeneration;
       if(user&&user.uid!==u?.uid)form.reset();
-      user=u;approval=null;authReady=true;checkedContribution=null;++contributionGeneration;clearPreview();showAccount();
+      user=u;byline='';approval=null;authReady=true;checkedContribution=null;++contributionGeneration;clearPreview();showAccount();
       if(!u)return;
       try{
         const invitation=await db.getDocFromServer(db.doc(firestore,'approvedContributors',u.email));
         if(generation!==checkGeneration)return;
-        approval=invitation.exists()&&invitation.data().active===true;
+        const record=invitation.exists()?invitation.data():null;
+        approval=record?.active===true;
+        if(approval&&typeof record.byline==='string')byline=record.byline.trim();
       }catch(e){if(generation!==checkGeneration)return;approval='error'}
       showAccount();
       if(approval===true&&document.querySelector('[data-dh-preview]'))loadPreview();
@@ -195,7 +196,6 @@ async function prepareContribution(){
   checkedContribution=null;form.hidden=true;
   $('.dh-reflection-header h2').textContent='Your Independent Reflection';
   $('.dh-field-label').textContent='Your Independent Reflection';
-  form.elements.reflection.placeholder='What did this story make you think about?';
   form.querySelector('button[type=submit]').textContent='Submit independent reflection';
   setStatus('');
   let stage='Connecting to Firebase';
@@ -212,7 +212,6 @@ async function prepareContribution(){
     if(generation!==contributionGeneration||user?.uid!==uid||approval!==true)return;
     if(existing){
       form.elements.reflection.value=existing.reflection||'';
-      if(existing.name)form.elements.displayName.value=existing.name;
       form.querySelector('button[type=submit]').textContent='Save revised reflection';
       setStatus('You have already contributed. '+(existing.pending?'Your latest version is awaiting synchronisation.':'Status: '+(existing.status||'Received')+'.')+' You can revise it until publication.');
       if(preview?.id===current.id){previewContributed=true;paintLanding();}
@@ -248,16 +247,12 @@ signIn.addEventListener('click',async()=>{
   catch(e){setStatus('Google sign-in did not complete. Please try again or open the journal in your browser.')}
   finally{signIn.disabled=false}
 });
-signOut.addEventListener('click',async()=>{
-  if(busy)return;
-  try{const b=await connect();await b.auth.signOut(b.authentication);form.reset();setStatus('Signed out.');}
-  catch(e){setStatus('Unable to sign out. Please try again.')}
-});
 form.addEventListener('submit',async e=>{
   e.preventDefault();if(busy||!story||!user||approval!==true||!checkedContribution||checkedContribution.uid!==user.uid||checkedContribution.id!==story.id||checkedContribution.mode!==story.mode)return;
-  const name=form.elements.displayName.value.trim(), reflection=form.elements.reflection.value.trim();
-  if(!name||!reflection){setStatus('Please enter your name and contribution.');return}
-  busy=true;form.querySelector('button[type=submit]').disabled=true;signOut.disabled=true;setStatus('Submitting…');
+  const name=byline, reflection=form.elements.reflection.value.trim();
+  if(!name||name.length>100){setStatus('Please ask Liz to check your byline before submitting.');return}
+  if(!reflection){setStatus('Please enter your reflection.');return}
+  busy=true;form.querySelector('button[type=submit]').disabled=true;setStatus('Submitting…');
   try{
     const b=await connect();
     const data={uid:user.uid,email:user.email,name,storyId:String(story.id),consent:true,submittedAt:b.db.serverTimestamp()};
@@ -270,7 +265,7 @@ form.addEventListener('submit',async e=>{
     if(preview?.id===story.id){previewContributed=true;paintLanding()}
     setStatus('Thank you! Your Independent Reflection is saved for review. You can revise it until publication.');
   }catch(e){setStatus('Your contribution could not be submitted. Your text is still here; please try again.')}
-  finally{busy=false;form.querySelector('button[type=submit]').disabled=false;signOut.disabled=false}
+  finally{busy=false;form.querySelector('button[type=submit]').disabled=false}
 });
 
 // Only the link is shown in the Suggestions sheet.
