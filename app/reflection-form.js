@@ -19,36 +19,13 @@ let story = null, user = null, backendPromise = null, busy = false, approval = n
 let landingStatus='', landingBusy=false, preview=null, previewStatus='Checking for your preview…', previewGeneration=0, previewExpiresTimer=null;
 let previewContributed=false, contributionGeneration=0, checkedContribution=null;
 let previews=[];
-const week=document.createElement('dialog');
-week.className='dh-reflection-dialog dh-week';
-week.setAttribute('aria-labelledby','week-heading');
-week.innerHTML='<form method="dialog"><button aria-label="Close previews">×</button></form><h2 id="week-heading">Your Preview Inspirations</h2><div></div><p role="status"></p>';
-document.body.append(week);
-const weekList=week.querySelector('div');
+const savedChecks=new WeakMap();
 function publicationDay(iso){
   const d=new Date(iso+'T12:00:00Z'),day=d.getUTCDate();
   const suffix=day>=11&&day<=13?'th':({1:'st',2:'nd',3:'rd'}[day%10]||'th');
-  return day+suffix+' '+d.toLocaleDateString('en-GB',{month:'long',timeZone:'UTC'});
+  return day+suffix+' '+d.toLocaleDateString('en-GB',{month:'short',timeZone:'UTC'});
 }
-function showWeek(){
-  weekList.replaceChildren();
-  week.querySelector('p').textContent='';
-  const uid=user.uid,email=user.email;
-  for(const item of previews){
-    const button=document.createElement('button'),label=document.createElement('small');
-    button.type='button';
-    button.dataset.previewId=item.id;
-    label.textContent='Publishes '+publicationDay(item.date);
-    button.append(label,document.createTextNode(item.title));
-    weekList.append(button);
-    connect().then(b=>readOwnReflection(b,uid,email,item.id)).then(own=>{
-      if(own&&user?.uid===uid&&button.isConnected)label.textContent+=' · Reflection saved';
-    }).catch(()=>{});
-  }
-  week.showModal();
-  week.scrollTop=0;
-}
-function clearPreview(){previews=[];week.close();weekList.replaceChildren();++previewGeneration;clearTimeout(previewExpiresTimer);preview=null;previewContributed=false;previewStatus='Checking for your preview…';document.dispatchEvent(new Event('dh:clear-private-preview'));}
+function clearPreview(){previews=[];++previewGeneration;clearTimeout(previewExpiresTimer);preview=null;previewContributed=false;previewStatus='Checking for your preview…';document.dispatchEvent(new Event('dh:clear-private-preview'));}
 function setStatus(s){status.textContent=s}
 function paintLanding(){
   document.querySelectorAll('.dh-welcome-account').forEach(panel=>{
@@ -68,20 +45,38 @@ function paintLanding(){
   });
   document.querySelectorAll('[data-dh-preview]').forEach(section=>{
     section.hidden=approval!==true;
-    const button=section.querySelector('[data-dh-preview-open]');
-    const valid=approval===true&&preview&&Date.now()<preview.expiresAt;
-    button.hidden=!valid;
-    const more=section.querySelector('[data-dh-week]');
-    if(more){
-      more.hidden=!valid||previews.length<2;
-      more.textContent=valid?'View all '+previews.length+' previews →':'';
-    }
-    section.querySelector('.dh-caption').textContent=valid&&previews.length>1?'Next to be published':'Your Preview Inspiration';
-    section.querySelector('[data-dh-preview-title]').textContent=valid?preview.title:'';
+    const queue=section.querySelector('[data-dh-queue]');
     const message=section.querySelector('[data-dh-preview-status]');
+    const valid=approval===true&&preview&&Date.now()<preview.expiresAt;
     message.hidden=!!valid;
     message.textContent=previewStatus;
-    section.querySelector('[data-dh-preview-contributed]').hidden=!valid||!previewContributed;
+    queue.replaceChildren();
+    if(!valid)return;
+    for(const item of previews){
+      const button=document.createElement('button');
+      button.type='button';
+      button.className='dh-row';
+      button.dataset.previewId=item.id;
+      const date=document.createElement('time'),title=document.createElement('strong');
+      date.dateTime=item.date;
+      date.textContent=publicationDay(item.date);
+      date.setAttribute('aria-label','Scheduled for '+date.textContent);
+      title.textContent=item.title;
+      button.append(date,title);
+      queue.append(button);
+      const saved=()=>{
+        if(!button.isConnected)return;
+        date.textContent+=' ✓';
+        date.setAttribute('aria-label','Scheduled for '+publicationDay(item.date)+', reflection saved');
+        button.title='Reflection saved';
+      };
+      if(item===preview){if(previewContributed)saved()}
+      else{
+        const {uid,email}=user;
+        if(!savedChecks.has(item))savedChecks.set(item,connect().then(b=>readOwnReflection(b,uid,email,item.id)).then(Boolean).catch(()=>false));
+        savedChecks.get(item).then(own=>{if(own&&user?.uid===uid)saved()});
+      }
+    }
   });
 }
 let publishedId;
@@ -90,7 +85,7 @@ document.addEventListener('dh:landing-rendered',event=>{
   updateSuggestAccess();
   if(!document.querySelector('.dh-welcome-account,[data-dh-preview]'))return;
   paintLanding();
-  if(approval===true&&!preview)loadPreview();
+  if(approval===true&&!preview&&document.querySelector('[data-dh-preview]'))loadPreview();
   connect().catch(()=>{landingStatus='Sign-in is temporarily unavailable. Please reload to try again.';paintLanding()});
 });
 async function loadPreview(selectedId){
@@ -122,23 +117,18 @@ async function loadPreview(selectedId){
   }
 }
 document.addEventListener('click',async e=>{
-  const browse=e.target.closest('[data-dh-week]');
-  const open=e.target.closest('[data-dh-preview-open],[data-preview-id]');
-  if(browse){
-    e.preventDefault();
-    if(landingBusy||approval!==true)return;
-    landingBusy=true;
-    try{if(await loadPreview())showWeek()}finally{landingBusy=false}
-    return;
-  }
+  const open=e.target.closest('[data-preview-id]');
   if(open){
     e.preventDefault();
     if(landingBusy||approval!==true)return;
     landingBusy=true;open.disabled=true;
     try{
       const d=await loadPreview(open.dataset.previewId||preview?.id);
-      if(d){week.close();document.dispatchEvent(new CustomEvent('dh:open-private-preview',{detail:d}))}
-      else if(week.open)week.querySelector('p').textContent='This preview has closed. Reopen the list to refresh it.';
+      if(d){document.dispatchEvent(new CustomEvent('dh:open-private-preview',{detail:d}))}
+      else{
+        const status=document.querySelector('[data-dh-preview-status]');
+        if(status){status.hidden=false;status.textContent='This preview has closed.'}
+      }
     }
     finally{landingBusy=false;open.disabled=false;}
     return;
@@ -177,7 +167,7 @@ async function connect(){
         approval=invitation.exists()&&invitation.data().active===true;
       }catch(e){if(generation!==checkGeneration)return;approval='error'}
       showAccount();
-      if(approval===true)loadPreview();
+      if(approval===true&&document.querySelector('[data-dh-preview]'))loadPreview();
       if(dialog.open&&story)prepareContribution();
     },()=>{clearPreview();approval='error';showAccount();setStatus('Unable to check sign-in status.');});
     return {auth,db,authentication,firestore};
@@ -275,6 +265,8 @@ form.addEventListener('submit',async e=>{
     await b.db.setDoc(b.db.doc(b.firestore,'blindReflectionRequests',user.email,'entries',String(story.id)),{...data,reflection});
     form.elements.consent.checked=false;
     form.querySelector('button[type=submit]').textContent='Save revised reflection';
+    const savedItem=previews.find(item=>item.id===story.id);
+    if(savedItem)savedChecks.set(savedItem,Promise.resolve(true));
     if(preview?.id===story.id){previewContributed=true;paintLanding()}
     setStatus('Thank you! Your Independent Reflection is saved for review. You can revise it until publication.');
   }catch(e){setStatus('Your contribution could not be submitted. Your text is still here; please try again.')}
