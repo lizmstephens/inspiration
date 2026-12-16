@@ -1,5 +1,47 @@
 [
   {
+    "id": "cultural-probes",
+    "date": "2026-12-16",
+    "title": "The research method that leaves room for imagination",
+    "summary": "In 1997, a group of European designers began a project called Presence, exploring how technology might help older people play a greater role in their communities.\n\nRather than relying on conventional interviews and questionnaires, designers Bill Gaver, Tony Dunne and Elena Pacenti developed a method called Cultural Probes.\n\nThey gave participants in Oslo, Amsterdam and Peccioli, Italy, beautifully designed packages containing postcards, maps, disposable cameras and photo albums, accompanied by unusual creative tasks:\n\n• Photograph something beautiful, something ugly and something boring.\n• Mark places on a map where you feel safe or uncomfortable.\n• Imagine your small Italian village as New York and identify its equivalent landmarks.\n• Tell the story of your life through six to ten photographs.\n\nIn Oslo, participants were also invited to write postcards from an imagined future, ten years ahead.\n\nThe designers received around 600 postcards, maps, photographs and other contributions. Rather than systematically coding every response, they used them as sources of inspiration for developing new ideas.\n\nThe approach deliberately embraced subjectivity and ambiguity. Its purpose was not simply to identify people's existing needs, but to discover possibilities that neither the designers nor the participants might otherwise have imagined.\n\nCultural Probes subsequently became an established method in design research.",
+    "thoughts": "It was fascinating reading something written in 2000 talking about hopes and fears, especially around digital technology. It made me think about climate storylines work, and how when we facilitate conversations around climate futures we should also incorporate storylines about the future more generally - even if they may be unpredictable. I'd love to learn more about the cultural probe packages, not just as they were used here, but also potentially in their value after a disaster, perhaps as a more sensitive and open-ended way of collecting perspectives on what happened.",
+    "tags": [
+      "creativity",
+      "participation",
+      "design",
+      "research methods",
+      "lived experience"
+    ],
+    "source": "https://thackara.com/commoning/design-and-elders-the-presence-project/",
+    "image": "https://www.frontiersin.org/files/Articles/957491/fsoc-07-957491-HTML/image_m/fsoc-07-957491-g001.jpg",
+    "image_credit": "Jacob Sheahan (2022), Cultural probe kit and materials, Figure 1 in Gaining resolution when creating imagery of aging, Frontiers in Sociology 7:957491 · CC BY 4.0 (a later cultural probe study, not the original Presence kit)",
+    "image_credit_url": "https://doi.org/10.3389/fsoc.2022.957491",
+    "image_license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "image_status": "licensed",
+    "discovery": "Cultural Probes challenge the assumption that good research methods should always reduce ambiguity. Here, ambiguity is deliberately introduced because it creates space for interpretation, imagination and discovery.\n\nA conventional questionnaire asks people to respond within a framework established by the researcher. Cultural Probes invite participants to reveal aspects of their lives that the researchers might not have known to ask about. The design of the research method itself shapes what becomes possible to discover.\n\nThere is a tension, however, between creative interpretation and faithfully representing other people's experiences. Inspiration drawn from someone's contribution is not necessarily an accurate representation of their needs.\n\nPerhaps the distinction is between research designed to establish what is true and research designed to discover what is possible. Both have value, but they require very different approaches to gathering and interpreting information.",
+    "sources": [
+      {
+        "label": "Design and elders: The Presence project — John Thackara (2000)",
+        "url": "https://thackara.com/commoning/design-and-elders-the-presence-project/"
+      },
+      {
+        "label": "Cultural Probes — Public Design Atlas",
+        "url": "https://www.designatlas.org/en/practice/cultural-probes/"
+      },
+      {
+        "label": "Design: Cultural probes — Gaver, Dunne and Pacenti (1999)",
+        "url": "https://dl.acm.org/doi/10.1145/291224.291235"
+      }
+    ],
+    "reflections": [
+      {
+        "name": "Janot",
+        "text": "The development of Cultural Probes as a method for design research reminds me of an “AHA!” Moment collaborating with Parson’s School of Design. Pablo sought them out to expand & refine our use of games for instigating climate action processes. But working with faculty & students at Parsons opened our eyes to the power of applying design research methods to almost any problem-in-need-of-solution/s process. Which reminded me of my work w/the GEF building transboundary environmental governance regimes in which so often “the Process is the Product”. Pablo and I were working with many flood-vulnerable communities that lacked a local early warning system, and in a context of widespread need, lack of financial and technical resources, and overstretched government assistance, prospects were dim. So we ran a small experiment. The challenge to a class of Parsons design students was to work in small teams to come up with a flood warning device that could alert people when a river began to rise, using commonly available materials, that could reasonably be maintained by local people, and to spend no more than $100. We gave them a couple wks to work on their solutions, & told them a couple of  hydro engineers would come to assess their presentations. None of the students had any engineering background whatsoever, yet through purely design principles & methods, Each One of the teams came up with a unique and viable solution. The only comments from the engineer evaluators had to do with minor improvements, for example using an alternative part that would be more rust-resistant.",
+        "approved": true
+      }
+    ]
+  },
+  {
     "id": "ned-kahn-wind-veil",
     "date": "2026-12-15",
     "title": "The artwork that became a scientific instrument",
