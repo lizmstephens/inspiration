@@ -44,8 +44,8 @@
   {
     "id": "ned-kahn-wind-veil",
     "date": "2026-12-15",
-    "title": "The artwork that became a scientific instrument",
-    "summary": "In 2000, environmental artist Ned Kahn transformed the exterior of a six-storey car park in Charlotte, North Carolina, using 80,000 independently hinged aluminium panels. His installation, Wind Veil, makes passing gusts visible as shimmering waves across the building. In 2024, physicists Jishen Zhang and Stéphane Perrard investigated the mechanisms behind Kahn's kinetic artworks using video analysis and wind tunnel experiments. They demonstrated that the movement of the panels could reveal the propagation of turbulent pressure fluctuations. Researchers at the University of Pennsylvania are now investigating whether another of Kahn's installations can be used to study urban airflow.",
+    "title": "The art that made wind visible",
+    "summary": "In 2000, environmental artist Ned Kahn transformed the exterior of a six-storey car park in Charlotte, North Carolina, using 80,000 independently hinged aluminium panels. His installation, Wind Veil, makes passing gusts visible as shimmering waves across the building. In a 2024 study, physicists Jishen Zhang and Stéphane Perrard analysed footage of Kahn’s kinetic façades and tested a model in a wind tunnel. Their pressure measurements came from the wind tunnel, where the waves in the model tracked moving pressure fluctuations. Researchers at the University of Pennsylvania are now investigating whether another of Kahn's installations can be used to study urban airflow.",
     "thoughts": "I love that this artwork makes visible the waves in the atmosphere, and I wonder how it has inspired curiosity and science communication activities. It's interesting to see the resulting academic paper - we often think of science inspiring art but this is art inspiring science. In the Department of Meteorology at the University of Reading we have an installation in our stairwell that represents wind direction, I wonder whether it would be possible to implement something like this too.",
     "tags": [
       "science",
