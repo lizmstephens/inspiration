@@ -2051,9 +2051,9 @@ body{
 </style>
 <link rel="apple-touch-icon" sizes="192x192" href="assets/launcher-round-192.png">
 <meta name="apple-mobile-web-app-title" content="Hummingbird">
-<link rel="stylesheet" href="app/reflection-form.css?v=voices1">
+<link rel="stylesheet" href="app/reflection-form.css?v=reflected1">
 <link rel="stylesheet" href="app/sign-in.css?v=1">
-<script type="module" src="app/reflection-form.js?v=login2"></script>
+<script type="module" src="app/reflection-form.js?v=reflected1"></script>
 
 <style>
 #book .static-leaf .page.dh-index .archive-list{flex:1 1 0!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important}
@@ -2075,16 +2075,18 @@ body{
 #book .dh-inspirations .dh-published button.dh-row{width:100%;padding:5px 0 8px}
 #book .dh-inspirations .dh-published button.dh-row strong{font:700 26px/1.11 Caveat,cursive;margin:7px 0;text-wrap:pretty}
 #book .dh-published .read-today{display:inline-block;font:600 19px/1.2 Caveat,cursive;color:#704b30;text-decoration:underline;text-underline-offset:3px}
-#book .dh-inspirations .dh-daily:not(:has([data-dh-queue] button:nth-child(4))) {gap:26px;padding-top:12px}
+#book .dh-inspirations .dh-daily:not(:has([data-dh-queue] button:nth-of-type(4))) {gap:26px;padding-top:12px}
 #book .dh-inspirations .dh-daily:has([data-dh-preview][hidden]) .dh-published{margin-top:12%}
-#book .dh-daily:has([data-dh-queue] button:nth-child(5)) .dh-published button.dh-row{padding:0}
-#book .dh-daily:has([data-dh-queue] button:nth-child(5)) .dh-published button.dh-row strong{font-size:21px;margin:2px 0}
-#book .dh-daily:has([data-dh-queue] button:nth-child(5)) .read-today{font-size:17px}
-#book .page.dh-inspirations:has([data-dh-queue] button:nth-child(7))>.page-inner{padding-block:9px!important}
-#book .dh-inspirations .dh-daily:has([data-dh-queue] button:nth-child(7)) .dh-row{padding-block:0}
-#book .dh-inspirations .dh-daily:has([data-dh-queue] button:nth-child(7)){gap:3px}
+#book .dh-daily:has([data-dh-queue] button:nth-of-type(5)) .dh-published button.dh-row{padding:0}
+#book .dh-daily:has([data-dh-queue] button:nth-of-type(5)) .dh-published button.dh-row strong{font-size:21px;margin:2px 0}
+#book .dh-daily:has([data-dh-queue] button:nth-of-type(5)) .read-today{font-size:17px}
+#book .page.dh-inspirations:has([data-dh-queue] button:nth-of-type(7))>.page-inner{padding-block:9px!important}
+#book .dh-inspirations .dh-daily:has([data-dh-queue] button:nth-of-type(7)) .dh-row{padding-block:0}
+#book .dh-inspirations .dh-daily:has([data-dh-queue] button:nth-of-type(7)){gap:3px}
+#book .dh-inspirations .dh-daily:has([data-dh-queue] button:nth-of-type(7)):has(.dh-reflected:not([hidden])){zoom:.95}
 @container (height < 510px){
- #book .dh-inspirations .dh-daily:has([data-dh-queue] button:nth-child(7)){zoom:.86}
+ #book .dh-inspirations .dh-daily:has([data-dh-queue] button:nth-of-type(7)):has(.dh-reflected:not([hidden])){zoom:.82}
+ #book .dh-inspirations .dh-daily:has([data-dh-queue] button:nth-of-type(7)){zoom:.86}
 }
 </style>
 </head>
@@ -2219,7 +2221,7 @@ function build(x){
  const count=reflectionVoices(latest).length;
  const welcome='<div class="dh-welcome"><div class="dh-masthead" role="heading" aria-level="1"><span>Daily Hummingbird</span><i class="dh-bird" aria-hidden="true"></i></div>'+
   '<div class="dh-welcome-account" aria-live="polite"><p class="dh-tagline">Daily inspiration through the cross-pollination of ideas and perspectives. An experiment in human collaboration, facilitated by AI.</p>'+
-  '<div class="dh-identity"><p data-dh-greeting>Welcome</p><button type="button" data-dh-logout hidden>Sign Out</button></div><p data-dh-access></p><p class="dh-invite" data-dh-invite hidden><button type="button" data-dh-login hidden>Sign In</button> to Preview and Reflect unpublished Inspirations.</p>'+
+  '<div class="dh-identity"><p data-dh-greeting>Welcome</p><button type="button" data-dh-logout hidden>Sign Out</button></div><p data-dh-access></p><p class="dh-invite" data-dh-invite hidden><button type="button" data-dh-login hidden>Sign in</button> to provide reflections before publication, and make suggestions for future inspirations.</p>'+
   '<p class="dh-invite" data-dh-join>Not already a collaborator? <a href="join.html">Request to join Hummingbird</a>.</p><p data-dh-account-status role="status"></p></div></div>';
  const installButton='<button type="button" id="dh-install">Install the app</button>';
  const welcomeFooter='<footer class="dh-privacy"><a href="preferences.html">Preferences</a> · <a href="privacy.html">Privacy</a>'+(isSinglePage()?'':'<span class="dh-install-slot"> · '+installButton+'</span>')+'</footer>';

@@ -266,12 +266,16 @@
 #book .dh-inspirations .dh-daily .dh-row strong{display:block}
 #book .dh-inspirations .dh-daily .dh-row :is(time,small){display:inline;margin:0;font:600 16px/1.05 Caveat,cursive;color:inherit}
 #book .dh-inspirations .dh-daily .dh-row{line-height:1.03}
-#book .dh-inspirations .dh-daily:has([data-dh-queue] button:nth-child(7)){gap:5px}
-#book .dh-inspirations .dh-daily:has([data-dh-queue] button:nth-child(7)) h2{font-size:22px;margin:0}
-#book .dh-inspirations .dh-daily:has([data-dh-queue] button:nth-child(7)) .dh-row{padding:1px 0;line-height:1;font-size:15px}
+#book .dh-inspirations .dh-daily:has([data-dh-queue] button:nth-of-type(7)){gap:5px}
+#book .dh-inspirations .dh-daily:has([data-dh-queue] button:nth-of-type(7)) h2{font-size:22px;margin:0}
+#book .dh-inspirations .dh-daily:has([data-dh-queue] button:nth-of-type(7)) .dh-row{padding:1px 0;line-height:1;font-size:15px}
 #book .dh-inspirations .dh-daily .dh-row strong{font-size:18px;line-height:1.01}
 #book .dh-inspirations .dh-daily .dh-row :is(time,small){font-size:15px;line-height:1}
 
 @container (height < 510px){
- #book .dh-inspirations .dh-daily:has([data-dh-queue] button:nth-child(7)){zoom:.89}
+ #book .dh-inspirations .dh-daily:has([data-dh-queue] button:nth-of-type(7)){zoom:.89}
 }
+
+#book .dh-inspirations .dh-daily [data-dh-queue] .dh-reflected{color:#80405f}
+#book .dh-inspirations .dh-daily [data-dh-queue] h2.dh-reflected{font-size:21px}
+#book .dh-inspirations .dh-daily [data-dh-queue] button+h2.dh-reflected{margin-top:9px}

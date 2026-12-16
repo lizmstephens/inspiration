@@ -88,7 +88,15 @@ function paintLanding(){
     message.hidden=!!valid;
     message.textContent=previewStatus;
     queue.replaceChildren();
+    const heading=section.querySelector('h2');
+    heading.hidden=false;
     if(!valid)return;
+    const reflected=document.createElement('h2');
+    reflected.className='dh-reflected';
+    reflected.textContent='Reflected on · unpublished';
+    reflected.hidden=true;
+    queue.append(reflected);
+    const rows=[];
     for(const item of previews){
       const button=document.createElement('button');
       button.type='button';
@@ -107,12 +115,19 @@ function paintLanding(){
         button.append(total);
       }
       button.append(title);
-      queue.append(button);
+      queue.insertBefore(button,reflected);
+      const position=rows.push(button);
       const saved=()=>{
         if(!button.isConnected)return;
         date.textContent+=' ✓';
         date.setAttribute('aria-label','Scheduled for '+publicationDay(item.date)+', reflection saved');
         button.title='Reflection saved';
+        button.classList.add('dh-reflected');
+        reflected.hidden=false;
+        // Preserve publication order even when the individual checks finish out of order.
+        const next=rows.slice(position).find(row=>row.classList.contains('dh-reflected'));
+        queue.insertBefore(button,next||null);
+        heading.hidden=queue.firstElementChild===reflected;
       };
       if(item===preview){if(previewContributed)saved()}
       else{
@@ -319,7 +334,8 @@ form.addEventListener('submit',async e=>{
     form.querySelector('button[type=submit]').textContent='Save revised reflection';
     const savedItem=previews.find(item=>item.id===story.id);
     if(savedItem)savedChecks.set(savedItem,Promise.resolve(true));
-    if(preview?.id===story.id){previewContributed=true;paintLanding()}
+    if(preview?.id===story.id)previewContributed=true;
+    paintLanding();
     setStatus('Thank you! Your Independent Reflection is saved for review. You can revise it until publication.');
   }catch(e){setStatus('Your contribution could not be submitted. Your text is still here; please try again.')}
   finally{busy=false;form.querySelector('button[type=submit]').disabled=false}
