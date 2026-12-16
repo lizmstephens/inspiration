@@ -1,0 +1,29 @@
+.testList{display:flex;flex-direction:column;justify-content:space-evenly;height:100%;gap:5px;color:#183859}
+.testList h3,#panel h2{font:700 27px/1 Caveat;margin:0}
+.testList h3:nth-of-type(2){color:#30644e;margin-top:6px}
+.testList button,.toolbar button,#panel button,.dh-privacy button[data-list]{background:none;border:none;padding:0;text-align:left;color:inherit;font:650 19px/1.02 Caveat}
+.testList button:hover,.toolbar button:hover,#panel button:hover{text-decoration:underline}
+.testList small{display:block;font:550 12px/1.25 'DM Sans';margin-top:2px}
+.testList .plum{color:#803966}
+.testList .green{color:#286448}
+.testList .amber{color:#934b0a}
+.toolbar{display:flex;justify-content:space-between;gap:8px;margin:0 0 8px;flex-wrap:wrap}
+.toolbar button{font:600 13px 'DM Sans';color:#624026;text-decoration:underline}
+.toolbar button[data-write]{color:#286448}
+#panel{max-width:min(92vw,440px);background:#fff6e6;border:1px solid #aa8963;border-radius:12px;color:#153350;padding:24px;font:15px/1.4 'DM Sans'}
+#panel h2{margin:0 22px 16px 0;font-size:30px}
+#panel .close{float:right;font:22px sans-serif}
+#panel label{display:block;margin:12px 0}
+#panel textarea{width:100%;height:160px;padding:10px;font:16px Georgia}
+#panel .solid{padding:10px 16px;background:#173650;color:white;border-radius:6px;font:600 15px 'DM Sans'}
+#panel::backdrop{background:#10233899}
+@media(max-width:700px){.testList button{font-size:18px}.testList h3{font-size:23px}.testList small{font-size:11px}}
+#lab{position:fixed;right:10px;bottom:10px;z-index:99;background:#38271de8;color:#fff4df;border:1px solid #fff6df66;padding:7px 12px;border-radius:22px;font:500 13px 'DM Sans'}
+#book .dh-welcome p.motto{font:650 22px/1.08 Caveat!important;color:#805333!important;margin:10px auto!important;max-width:330px;text-wrap:balance}
+#book .dh-privacy button,#book .dh-index-nav button[data-view],.profileLink{font:600 18px/1.25 Caveat!important;background:none;border:0;color:#284e70;padding:0;text-decoration:underline;text-underline-offset:3px}
+.initial{display:grid;place-items:center;background:#bcd6bc;color:#284d46;font:700 48px Caveat;width:100%;height:100%;min-height:68px;border-radius:50%}
+#panel .choice{display:block;width:100%;padding:8px 0;border-bottom:1px solid #dbc6a4;color:#274964}
+#panel select,#panel input:not([type=checkbox]){display:block;width:100%;padding:10px;margin:8px 0;border-radius:5px;border:1px solid #a79780;background:#fffcf6;color:inherit;font:16px 'DM Sans'}
+.guest{font:16px/1.35 Georgia;color:#735136}.guest button{text-decoration:underline}
+@media(max-width:700px){#lab{bottom:2px;right:3px;font-size:10px;padding:4px 6px}#book .dh-privacy button{font-size:16px!important}}
+.motto span{white-space:nowrap;display:block}
