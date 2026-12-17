@@ -29,6 +29,8 @@ vm.runInNewContext(fs.readFileSync(__dirname+'/../../hummingbird-push.js','utf8'
  addEventListener:(k,v)=>handlers[k]=v,registration:{showNotification:(title,opts)=>note=opts},clients:{openWindow:v=>url=v}}});
 for(const message of sent){
  handlers.push({data:{json:()=>message},waitUntil(){}});
+ assert.equal(note.badge,'https://example.org/inspiration/assets/hummingbird-badge-96.png');
+ assert.equal(note.icon,'https://example.org/inspiration/assets/launcher-round-192.png');
  handlers.notificationclick({notification:{...note,close(){}},waitUntil(){}});
  assert.equal(new URL(url).searchParams.get('alert'),message.data.kind);
  assert.equal(new URL(url).searchParams.get('id'),message.data.story||null);

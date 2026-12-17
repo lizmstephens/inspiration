@@ -13,6 +13,7 @@ self.addEventListener('push', event => {
       (data.title || 'Today’s inspiration is ready to read.'),
     tag: 'hummingbird-' + data.kind + '-' + String(data.event || ''),
     icon: new URL('assets/launcher-round-192.png', root).href,
+    badge: new URL('assets/hummingbird-badge-96.png', root).href,
     data: {url: target.href}
   }));
 });
