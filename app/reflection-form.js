@@ -20,7 +20,19 @@ let landingStatus='', landingBusy=false, preview=null, previewStatus='Checking f
 let previewContributed=false, contributionGeneration=0, checkedContribution=null;
 let previews=[];
 const savedChecks=new WeakMap();
-const publicationDay=window.dhJournalDate;
+const londonDay=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'});
+function countdown(day,now=new Date()){
+  const remaining=(Date.parse(day)-Date.parse(londonDay.format(now)))/86400000;
+  if(!Number.isInteger(remaining))return 'Date to be confirmed';
+  return remaining<=0?'Ready for publication':remaining===1?'1 day to go':remaining+' days to go';
+}
+function refreshCountdowns(){
+  document.querySelectorAll('[data-dh-queue] time').forEach(time=>{
+    time.textContent=countdown(time.dateTime);
+  });
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshCountdowns()});
+setInterval(refreshCountdowns,60000);
 const responses=$('.dh-responses');
 function clearResponses(){
   responses.hidden=true;
@@ -64,7 +76,22 @@ async function loadCounts(b,generation){
 }
 function clearPreview(){clearResponses();previews=[];++previewGeneration;clearTimeout(previewExpiresTimer);preview=null;previewContributed=false;previewStatus='Checking for your preview…';document.dispatchEvent(new Event('dh:clear-private-preview'));}
 function setStatus(s){status.textContent=s}
+// Fit the actual titles, including after the handwriting font loads.
+const fitDaily=new ResizeObserver(entries=>{
+  for(const {target:page} of entries){
+    const list=page.querySelector('.dh-daily');
+    if(!list||!page.clientHeight)continue;
+    list.style.zoom='';
+    if(!list.querySelector('[data-dh-queue] button'))continue;
+    const initial=parseFloat(getComputedStyle(list).zoom)||1;
+    for(let scale=initial;page.scrollHeight>page.clientHeight+1&&scale>.71;){
+      scale=Math.max(.7,scale-.04);
+      list.style.zoom=scale;
+    }
+  }
+});
 function paintLanding(){
+  fitDaily.disconnect();
   document.querySelectorAll('.dh-welcome-account').forEach(panel=>{
     const get=s=>panel.querySelector(s);
     const firstName=user?.displayName?.trim().split(/\s+/)[0];
@@ -82,6 +109,8 @@ function paintLanding(){
   });
   document.querySelectorAll('[data-dh-preview]').forEach(section=>{
     section.hidden=approval!==true;
+    const page=section.closest('.page-inner');
+    if(page)fitDaily.observe(page);
     const queue=section.querySelector('[data-dh-queue]');
     const message=section.querySelector('[data-dh-preview-status]');
     const valid=approval===true&&preview&&Date.now()<preview.expiresAt;
@@ -91,12 +120,7 @@ function paintLanding(){
     const heading=section.querySelector('h2');
     heading.hidden=false;
     if(!valid)return;
-    const reflected=document.createElement('h2');
-    reflected.className='dh-reflected';
-    reflected.textContent='Reflected on · unpublished';
-    reflected.hidden=true;
-    queue.append(reflected);
-    const rows=[];
+    heading.textContent="Collective Explorations";
     for(const item of previews){
       const button=document.createElement('button');
       button.type='button';
@@ -104,30 +128,17 @@ function paintLanding(){
       button.dataset.previewId=item.id;
       const date=document.createElement('time'),title=document.createElement('strong');
       date.dateTime=item.date;
-      date.textContent=publicationDay(item.date);
-      date.setAttribute('aria-label','Scheduled for '+date.textContent);
+      date.textContent=countdown(item.date);
       title.textContent=item.title;
-      button.append(date);
+      const total=document.createElement('small');
       const n=item.reflectionCount;
-      if(Number.isSafeInteger(n)&&n>=0){
-        const total=document.createElement('small');
-        total.textContent=' · '+n+(n===1?' reflection':' reflections');
-        button.append(total);
-      }
-      button.append(title);
-      queue.insertBefore(button,reflected);
-      const position=rows.push(button);
+      const known=Number.isSafeInteger(n)&&n>=0;
+      total.textContent=!known?'':n===0?'No reflections yet':n===1?'1 reflection':n+' reflections';
+      button.append(title,total,date);
+      queue.append(button);
       const saved=()=>{
         if(!button.isConnected)return;
-        date.textContent+=' ✓';
-        date.setAttribute('aria-label','Scheduled for '+publicationDay(item.date)+', reflection saved');
-        button.title='Reflection saved';
-        button.classList.add('dh-reflected');
-        reflected.hidden=false;
-        // Preserve publication order even when the individual checks finish out of order.
-        const next=rows.slice(position).find(row=>row.classList.contains('dh-reflected'));
-        queue.insertBefore(button,next||null);
-        heading.hidden=queue.firstElementChild===reflected;
+        total.textContent=!known||n===0?'Your reflection saved':n===1?'1 reflection – just yours':n+' reflections – including yours';
       };
       if(item===preview){if(previewContributed)saved()}
       else{
@@ -138,6 +149,7 @@ function paintLanding(){
     }
   });
 }
+document.fonts.ready.then(()=>{if(document.querySelector('[data-dh-queue] button'))paintLanding()});
 let publishedId;
 document.addEventListener('dh:landing-rendered',event=>{
   publishedId=event.detail?.publishedId;
