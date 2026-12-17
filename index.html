@@ -2053,7 +2053,7 @@ body{
 <meta name="apple-mobile-web-app-title" content="Hummingbird">
 <link rel="stylesheet" href="app/reflection-form.css?v=reflected1">
 <link rel="stylesheet" href="app/sign-in.css?v=1">
-<script type="module" src="app/reflection-form.js?v=reflected1"></script>
+<script type="module" src="app/reflection-form.js?v=collective2"></script>
 
 <style>
 #book .static-leaf .page.dh-index .archive-list{flex:1 1 0!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important}
@@ -2072,6 +2072,14 @@ body{
 #book .dh-index-nav a{font:600 19px/1.2 Caveat,cursive;color:#365572;text-underline-offset:3px}
 #book .voice-story .voice-heading{flex:none;color:#785433;font:700 21px/1.12 Caveat,cursive;margin:4px 0 8px}
 #book .voice-story .published-voices{flex:none;margin-bottom:7px!important}
+#book .dh-inspirations .dh-daily [data-dh-queue] button.dh-row{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:6px;
+ text-align:left;align-items:baseline;padding:3px 0;white-space:normal
+}
+#book .dh-inspirations .dh-daily [data-dh-queue] strong{grid-column:1/-1;overflow-wrap:anywhere}
+#book .dh-inspirations .dh-daily [data-dh-queue] time{text-align:right;color:#805937}
+#book .dh-inspirations .dh-daily [data-dh-queue] small{color:#396448}
+#book .dh-inspirations .dh-daily:has([data-dh-queue] button:nth-child(6)) [data-dh-queue] button.dh-row{padding:1px 0}
 #book .dh-inspirations .dh-published button.dh-row{width:100%;padding:5px 0 8px}
 #book .dh-inspirations .dh-published button.dh-row strong{font:700 26px/1.11 Caveat,cursive;margin:7px 0;text-wrap:pretty}
 #book .dh-published .read-today{display:inline-block;font:600 19px/1.2 Caveat,cursive;color:#704b30;text-decoration:underline;text-underline-offset:3px}
@@ -2083,9 +2091,9 @@ body{
 #book .page.dh-inspirations:has([data-dh-queue] button:nth-of-type(7))>.page-inner{padding-block:9px!important}
 #book .dh-inspirations .dh-daily:has([data-dh-queue] button:nth-of-type(7)) .dh-row{padding-block:0}
 #book .dh-inspirations .dh-daily:has([data-dh-queue] button:nth-of-type(7)){gap:3px}
-#book .dh-inspirations .dh-daily:has([data-dh-queue] button:nth-of-type(7)):has(.dh-reflected:not([hidden])){zoom:.95}
+
 @container (height < 510px){
- #book .dh-inspirations .dh-daily:has([data-dh-queue] button:nth-of-type(7)):has(.dh-reflected:not([hidden])){zoom:.82}
+
  #book .dh-inspirations .dh-daily:has([data-dh-queue] button:nth-of-type(7)){zoom:.86}
 }
 </style>
@@ -2264,7 +2272,7 @@ function build(x){
  const welcomeFooter='<footer class="dh-privacy"><a href="preferences.html">Preferences</a> · <a href="privacy.html">Privacy</a>'+(isSinglePage()?'':'<span class="dh-install-slot"> · '+installButton+'</span>')+'</footer>';
  const daily='<div class="dh-daily">'+
   '<section class="dh-published"><h2>'+(latest.date===new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London'}).format(new Date())?'Today’s':'Latest')+' Published Inspiration</h2><button type="button" class="dh-row" data-entry-id="'+esc(latest.id)+'"><time datetime="'+esc(latest.date)+'">'+esc(date(latest.date))+'</time><small> · '+count+(count===1?' reflection':' reflections')+'</small><strong>'+esc(latest.title)+'</strong><span class="read-today">Read today’s story →</span></button></section>'+
-  '<section data-dh-preview hidden><h2>Your Preview Inspirations</h2><p data-dh-preview-status></p><div data-dh-queue></div></section>'+
+  '<section data-dh-preview hidden><h2>Collective Explorations</h2><p data-dh-preview-status></p><div data-dh-queue></div></section>'+
   '</div>';
  pieces.push(page(welcome+(isSinglePage()?'<div class="dh-install-slot dh-mobile-install">'+installButton+'</div>':'')+welcomeFooter,'dh-welcomepage dh-front'));
  pieces.push(page(daily,'dh-front dh-inspirations'));
