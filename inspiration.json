@@ -1,5 +1,46 @@
 [
   {
+    "id": "parking-day",
+    "date": "2026-12-17",
+    "title": "The two-hour park that started a global movement",
+    "summary": "On 16 November 2005, a San Francisco art and design collective called Rebar paid for two hours at an ordinary parking meter. But instead of parking a car, they laid down some grass, installed a bench and brought along a tree.\n\nThey then stepped back to observe what happened. For two hours, a small piece of the city became a public park.\n\nThe experiment was inspired by the idea that paying a parking meter effectively rents a piece of public land. Why should its use be restricted to storing a vehicle?\n\nPhotographs of the installation circulated online, and people began asking Rebar to recreate it in their own cities. Rather than doing so themselves, the collective produced an open-source manual explaining how anyone could create their own temporary park.\n\nThe result was PARK(ing) Day, an international annual event in which people transform parking spaces into gardens, outdoor libraries, miniature golf courses, performance spaces and places for strangers to meet.\n\nBut the experiment also influenced permanent urban design. In 2009, San Francisco commissioned designers to develop longer-lasting versions of the installations. These became known as parklets, subsequently adopted by cities around the world.\n\nA two-hour artistic intervention had become a prototype for a new type of public infrastructure.",
+    "thoughts": "I love how this small subversive act started a global movement - and permanent changes. It's great how it encourages a very open conversation about how we value public land.",
+    "tags": [
+      "experimentation",
+      "public space",
+      "innovation",
+      "design",
+      "participation",
+      "social change"
+    ],
+    "source": "https://www.smithsonianmag.com/arts-culture/parking-days-roadside-attraction-78730864/",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Parking_Day_%2815104138880%29.jpg/1280px-Parking_Day_%2815104138880%29.jpg",
+    "image_credit": "Sara Cole / University of Michigan School for Environment and Sustainability · PARK(ing) Day, 19 September 2014 · Wikimedia Commons · CC BY 2.0 (later event, not the original 2005 installation)",
+    "image_credit_url": "https://commons.wikimedia.org/wiki/File:Parking_Day_(15104138880).jpg",
+    "image_license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "image_status": "licensed",
+    "discovery": "What is particularly interesting about PARK(ing) Day is that it challenges an established convention not by arguing against it, but by temporarily demonstrating an alternative.\n\nA proposal to remove parking spaces might provoke resistance because people can easily imagine what they would lose, but struggle to imagine what they might gain. Creating a miniature park changes that conversation by giving people something tangible to experience.\n\nThe temporary nature of the experiment is also important. Reversibility makes it possible to test radical ideas without requiring a commitment to permanent change. And by publishing an open-source manual, Rebar enabled others to adapt the experiment rather than simply replicate it.\n\nPerhaps one of the barriers to innovation is that we ask people to make decisions about alternative futures before giving them an opportunity to experience those futures. Small, temporary interventions could help us discover what is worth changing permanently.",
+    "sources": [
+      {
+        "label": "PARK(ing) Day’s Roadside Attraction — Smithsonian Magazine",
+        "url": "https://www.smithsonianmag.com/arts-culture/parking-days-roadside-attraction-78730864/"
+      },
+      {
+        "label": "John Bela — PARK(ing) Day",
+        "url": "https://www.johnbela.com/work/parking-day"
+      },
+      {
+        "label": "PARK(ing) Day and the Legacy of Iterative Placemaking — SPUR",
+        "url": "https://www.spur.org/news/2012-10-10/parking-day-and-legacy-iterative-placemaking"
+      },
+      {
+        "label": "The evolution of PARK(ing) Day — academic study",
+        "url": "https://www.mdpi.com/2073-445X/9/7/217"
+      }
+    ],
+    "reflections": []
+  },
+  {
     "id": "cultural-probes",
     "date": "2026-12-16",
     "title": "The research method that leaves room for imagination",
