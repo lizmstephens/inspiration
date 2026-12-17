@@ -2089,6 +2089,18 @@ body{
  #book .dh-inspirations .dh-daily:has([data-dh-queue] button:nth-of-type(7)){zoom:.86}
 }
 </style>
+<style>
+#book .contributor-details h3 a{font:inherit!important;color:inherit!important;text-underline-offset:3px;text-decoration-thickness:1px}
+#book .author-link,#book .author-back{font:650 19px/1.15 Caveat,cursive!important;color:#29516d!important;text-underline-offset:3px}
+#book .author-back{display:inline-block;margin-bottom:9px}
+#book .author-leaf h2{font:700 28px/1.1 Caveat,cursive!important;margin:6px 0 12px!important}
+#book .author-leaf h2 a{text-decoration:none}
+#book .author-leaf h2 a:hover{text-decoration:underline}
+#book .author-leaf .author-credit{font:600 21px/1.1 Caveat,cursive;color:#805333}
+#book .bird-cutout{position:absolute;top:12px;right:14px;z-index:3;pointer-events:none;filter:drop-shadow(2px 0 #fff9ec) drop-shadow(-2px 0 #fff9ec) drop-shadow(0 2px #fff9ec) drop-shadow(0 -2px #fff9ec) drop-shadow(1px 2px 2px #53371755)}
+#book .bird-cutout .page-logo.dh-original-perched{display:block;position:static!important;width:64.5px!important;height:88.5px!important;mix-blend-mode:normal;opacity:1!important}
+@media(max-width:700px){#book .bird-cutout .page-logo.dh-original-perched{width:52.5px!important;height:72px!important}}
+</style>
 </head>
 <body>
 
@@ -2128,7 +2140,7 @@ function chunks(value,first=105,subsequent=155){
  return out.length?out:[''];
 }
 // Measure rendered line wrapping in an invisible paper leaf.
-function paginateVoice(textContent, makeMarkup,moveLinks){
+function paginateVoice(textContent, makeMarkup,moveLinks,offset=0){
  const remainingText=String(textContent||'').trim();
  if(!remainingText)return [''];
  const words=remainingText.split(/\s+/);
@@ -2145,7 +2157,7 @@ function paginateVoice(textContent, makeMarkup,moveLinks){
  // headings, the perspective menu, source links and the page number.
  function fits(text,last,finalPage=last){
   const index=parts.length;
-  const left=!isSinglePage()&&index%2===0;
+  const left=!isSinglePage()&&(index+offset)%2===0;
   probe.className='static-leaf '+(left?'static-left':'static-right');
   probe.innerHTML=makeMarkup(text,index,last,finalPage&&index===0?1:999);
   // Opening a disclosure must not push the button onto another page.
@@ -2212,6 +2224,31 @@ function reflectionVoices(x){
  });
  return voices;
 }
+let author=null;
+function authorPages(person){
+ const key=name=>String(name).trim().toLowerCase();
+ const first=name=>key(name).split(/\s+/)[0];
+ const unique=collaboratorData.filter(c=>first(c.name)===first(person.name)).length===1;
+ const pages=[];
+ for(const item of all){
+  const texts=new Set();
+  if(key(person.name)==='liz stephens'&&item.thoughts?.trim())texts.add(item.thoughts.trim());
+  for(const r of (item.reflections||[]).filter(isPublishedReflection)){
+   if(key(r.name)===key(person.name)||(unique&&key(r.name)===first(person.name))){
+    if(r.text?.trim())texts.add(r.text.trim());
+   }
+  }
+  for(const text of texts){
+   const markup=(part,i)=>page(
+    '<a class="author-back" href="?collaborators='+encodeURIComponent(person.name)+'">← Collaborators</a>'+
+    '<div class="author-credit">'+esc(person.name)+' · '+esc(date(item.date))+'</div>'+
+    '<h2><a href="?id='+encodeURIComponent(item.id)+'"><span class="ink-highlight">'+esc(item.title)+(i?' · continued':'')+'</span></a></h2>'+
+    '<div class="copy voice-copy"><p>'+esc(part)+'</p></div>','story voice-story author-leaf');
+   paginateVoice(text,markup,()=>{},pages.length+1).forEach((part,i)=>pages.push(markup(part,i)));
+  }
+ }
+ return pages;
+}
 function build(x){
  let pieces=[];sectionPages={};
  pieces.push(page('<img src="assets/02_closed_book.png" class="journal-cover-art" alt="Leather notebook cover embossed with a hummingbird" draggable="false" onerror="this.src=\'assets/journal.png\'">','coverpage',true));
@@ -2234,7 +2271,7 @@ function build(x){
  sectionPages.index=pieces.length;
  const previous=all;
  const indexEntry=item=>'<button type="button" class="archive-entry" data-entry-id="'+esc(item.id)+'"><span>'+esc(date(item.date))+'</span><strong>'+esc(item.title)+'</strong></button>';
- const intro='<div class="dh-index-nav"><button type="button" class="dh-home">← Daily Hummingbird</button><a href="archive.html">Browse by topic</a></div>';
+ const intro='<div class="dh-index-nav"><button type="button" class="dh-home">← Daily Hummingbird</button></div>';
  // Measure each title and date on its actual side of the open notebook.
  const indexStage=document.getElementById('journal-stage');
  const alreadyOpen=indexStage.classList.contains('open-book');
@@ -2300,7 +2337,7 @@ function build(x){
  sectionPages.storyEnd=pieces.length;
  if(!isSinglePage()&&total%2)pieces.push(page('','blankpage'));
  sectionPages.about=pieces.length;
- const aboutHtml='<h2>About Daily Hummingbird</h2><div class="copy about-copy"><p><a href="privacy.html" target="_blank" rel="noopener">Privacy and contributor choices</a></p><p>At Daily Hummingbird, we begin by thinking independently. Contributors write their reflections before seeing anyone else’s. When the story is published, you can read those different perspectives side by side.</p>'+"\n        <p>\n          I'm Liz Stephens,\n          <a href=\"https://research.reading.ac.uk/meteorology/people/liz-stephens/\" target=\"_blank\" rel=\"noopener noreferrer\">\n            Professor of Climate Risks and Resilience at the University of Reading\n          </a>\n          , in a joint role with the Red Cross Red Crescent Climate Centre.\n        </p>\n        <p>\n          I spend much of my professional life thinking about climate risk, forecasting and how scientific information can be put to use. Though I'm a scientist by background, I find myself most energised and inspired by engaging with people and ideas from many different backgrounds.\n        </p>\n        <p>\n          I'm also experimenting with using generative AI in different areas of my work, trying to understand how it can make me better at what I do (rather than replace me!).\n        </p>\n        <p>\n          Daily Hummingbird has grown out of that experimentation. I use ChatGPT to find me interesting articles from, well, just about anywhere; science to humanities, art to technology. It's designed to be a quick, cup-of-tea-sized encounter with something to inspire me at the start of the day. Through our conversations, ChatGPT learns what interests me and why, helping me curate the content. I'm now adding my own reflections, so you can see what's AI-generated and what's human.\n        </p>\n        <p>\n          Sometimes the connection to my work is obvious, sometimes it's unexpected, and sometimes it's just a bit of fun.\n        </p>\n        <p>\n          Over time, I'd like to invite other people to share their perspectives too. Looking at the same idea from different backgrounds can help cross-pollinate ideas (hence the hummingbird).\n        </p>\n        <p>\n          <em>\n            This is a personal curation project, not an official publication of my affiliated institutions.\n          </em>\n        </p>\n        <p>\n          <a href=\"archive.html\" class=\"pill\">\n            Explore the archive →\n          </a>\n        </p>\n      "+'</div>';
+ const aboutHtml='<h2>About Daily Hummingbird</h2><div class="copy about-copy"><p><a href="privacy.html" target="_blank" rel="noopener">Privacy and contributor choices</a></p><p>At Daily Hummingbird, we begin by thinking independently. Contributors write their reflections before seeing anyone else’s. When the story is published, you can read those different perspectives side by side.</p>'+"\n        <p>\n          I'm Liz Stephens,\n          <a href=\"https://research.reading.ac.uk/meteorology/people/liz-stephens/\" target=\"_blank\" rel=\"noopener noreferrer\">\n            Professor of Climate Risks and Resilience at the University of Reading\n          </a>\n          , in a joint role with the Red Cross Red Crescent Climate Centre.\n        </p>\n        <p>\n          I spend much of my professional life thinking about climate risk, forecasting and how scientific information can be put to use. Though I'm a scientist by background, I find myself most energised and inspired by engaging with people and ideas from many different backgrounds.\n        </p>\n        <p>\n          I'm also experimenting with using generative AI in different areas of my work, trying to understand how it can make me better at what I do (rather than replace me!).\n        </p>\n        <p>\n          Daily Hummingbird has grown out of that experimentation. I use ChatGPT to find me interesting articles from, well, just about anywhere; science to humanities, art to technology. It's designed to be a quick, cup-of-tea-sized encounter with something to inspire me at the start of the day. Through our conversations, ChatGPT learns what interests me and why, helping me curate the content. I'm now adding my own reflections, so you can see what's AI-generated and what's human.\n        </p>\n        <p>\n          Sometimes the connection to my work is obvious, sometimes it's unexpected, and sometimes it's just a bit of fun.\n        </p>\n        <p>\n          Over time, I'd like to invite other people to share their perspectives too. Looking at the same idea from different backgrounds can help cross-pollinate ideas (hence the hummingbird).\n        </p>\n        <p>\n          <em>\n            This is a personal curation project, not an official publication of my affiliated institutions.\n          </em>\n        </p>\n        \n      "+'</div>';
  const aboutParagraphs=[...aboutHtml.matchAll(/<p(?:\s[^>]*)?>[\s\S]*?<\/p>/g)].map(m=>m[0]);
  // Pack About paragraphs according to the rendered notebook page, not a
  // fixed word count. Keep whole paragraphs and links intact wherever possible.
@@ -2342,8 +2379,8 @@ function build(x){
  sectionPages.collaborators=pieces.length;
  const collaborators=collaboratorData.map(c=>({name:c.name,url:c.linkedin||'',img:c.image||'',note:(c.curator?'Curator & Collaborator':'Collaborator')+' · '+(c.country||''),desc:c.background||''}));
  for(let i=0;i<collaborators.length;i+=3){
-  const cards=collaborators.slice(i,i+3).map(c=>'<div class="contributor-card"><div class="contributor-photo"><img src="'+link(c.img)+'" alt="Portrait of '+esc(c.name)+'" loading="lazy"></div><div class="contributor-details"><h3>'+esc(c.name)+'</h3><p class="contributor-note">'+esc(c.note.replace(/&amp;/g,'&'))+'</p><p>'+esc(c.desc)+'</p><a href="'+link(c.url)+'" target="_blank" rel="noopener noreferrer">Profile ↗</a></div></div>').join('');
-  pieces.push(page('<div class="eyebrow">People and perspectives · '+String(Math.floor(i/3)+1).padStart(2,'0')+'</div><h2>Collaborators</h2><div class="contributor-pair">'+cards+'</div>','personpage contributor-pair-page'));
+  const cards=collaborators.slice(i,i+3).map(c=>'<div class="contributor-card"><div class="contributor-photo"><img src="'+link(c.img)+'" alt="Portrait of '+esc(c.name)+'" loading="lazy"></div><div class="contributor-details"><h3>'+(c.url?'<a href="'+link(c.url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(c.name)+' on LinkedIn">'+esc(c.name)+'</a>':esc(c.name))+'</h3><p class="contributor-note">'+esc(c.note.replace(/&amp;/g,'&'))+'</p><p>'+esc(c.desc)+'</p><a class="author-link" href="?author='+encodeURIComponent(c.name)+'" aria-label="Read reflections by '+esc(c.name)+'">Read reflections →</a></div></div>').join('');
+  pieces.push(page('<h2>Collaborators</h2><div class="contributor-pair">'+cards+'</div>','personpage contributor-pair-page'));
  }
  // On a desktop spread, the final message must occupy a right-hand leaf.
  // Insert an unprinted left leaf only when needed; the underlying photograph
@@ -2351,6 +2388,10 @@ function build(x){
  if((pieces.length-sectionPages.collaborators)%2===1)pieces.push(page('','spacerpage'));
  sectionPages.closing=pieces.length;
  pieces.push(page('<div class="journal-ending"><p><em>Daily inspiration through the cross-pollination of ideas and perspectives. An experiment in human collaboration, facilitated by AI.</em></p></div>','closingpage'));
+ if(author){
+  sectionPages.author=pieces.length;
+  pieces.push(...authorPages(author));
+ }
  return pieces;
 }
 function update(){
@@ -2364,6 +2405,7 @@ function update(){
 // Page indices are physical leaves. The right leaf is the selected page;
 // when the final continuation is a left leaf, a blank right leaf completes the spread.
 function sectionBounds(name=currentSection){
+ if(name==='author')return {name,first:sectionPages.author,last:sheets.length-1};
  if(name==='collaborators')return {name,first:sectionPages.collaborators,last:sectionPages.closing};
  if(name==='about')return {name,first:sectionPages.about,last:sectionPages.collaborators-1};
  // The Index and today's Inspiration occupy one continuous set of leaves.
@@ -2467,7 +2509,7 @@ function showSheet(){
  opener.hidden=opened;opener.disabled=opened;label.hidden=!opened;
  if(!opened)label.textContent='Cover';
  else{
-  const sectionName={archive:'Journal',today:'Journal',about:'About',collaborators:'Collaborators'}[currentSection];
+  const sectionName={archive:'Journal',today:'Journal',about:'About',author:'Reflections',collaborators:'Collaborators'}[currentSection];
   const leftNo=sheetIndex-bounds.first;
   const rightNo=leftNo+1;
   const shown=single?'Page '+rightNo:
@@ -2491,7 +2533,29 @@ function showSheet(){
   const key=[currentSection,activeInspiration?.id,n].join(':');
   if(!perchedPages.has(key))perchedPages.set(key,Math.random()<1/3);
   if(leaf.querySelector('.dh-front,.blankpage')||!perchedPages.get(key))sticker.remove();
-  else sticker.classList.add('dh-original-perched');
+  else {
+   sticker.classList.add('dh-original-perched');
+   const cutout=document.createElement('span');
+   cutout.className='bird-cutout';
+   sticker.replaceWith(cutout);
+   cutout.append(sticker);
+   // Use only empty corners, including on densely typeset mobile pages.
+   const occupied=[];
+   const walker=document.createTreeWalker(leaf,NodeFilter.SHOW_TEXT);
+   const range=document.createRange();
+   while(walker.nextNode()){
+    if(!walker.currentNode.textContent.trim())continue;
+    range.selectNodeContents(walker.currentNode);
+    occupied.push(...range.getClientRects());
+   }
+   leaf.querySelectorAll('img,button,figure').forEach(el=>occupied.push(el.getBoundingClientRect()));
+   for(const position of ['','top:auto;bottom:14px','top:auto;bottom:14px;left:16px;right:auto']){
+    cutout.style.cssText=position;
+    const box=cutout.getBoundingClientRect();
+    if(!occupied.some(r=>r.width&&r.height&&r.left<box.right+4&&r.right>box.left-4&&r.top<box.bottom+4&&r.bottom>box.top-4))return;
+   }
+   cutout.remove();
+  }
  });
  root.querySelectorAll('.dh-reflect-button').forEach(el=>el.addEventListener('click',e=>{e.stopPropagation();if(activeInspiration?.privatePreview)document.dispatchEvent(new CustomEvent('dh:add-reflection',{detail:{id:activeInspiration.id,title:activeInspiration.title,mode:'reflection',expiresAt:activeInspiration.expiresAt||0}}))}));
  root.querySelectorAll('.reflection-toggle').forEach(el=>el.addEventListener('click',e=>{
@@ -2533,7 +2597,15 @@ function rememberPage(entryId){
 function restoreLocation(){
  const params=new URLSearchParams(location.search);
  const item=all.find(x=>x.id===params.get('id'));
+ author=collaboratorData.find(c=>c.name===params.get('author'))||null;
  render(item||all[0]);
+ if(author){openSection('author');return}
+ if(params.has('collaborators')){
+  const person=collaboratorData.findIndex(c=>c.name===params.get('collaborators'));
+  currentSection='collaborators';
+  turnTo(spreadFor(sectionPages.collaborators+Math.floor(Math.max(0,person)/3)),'next');
+  return;
+ }
  if(item){openSection('today');return}
  if(params.get('alert')==='preview'){turnTo(sectionPages.archive+1,'next');return}
  const state=history.state;
