@@ -2082,12 +2082,10 @@ body{
 #book .dh-inspirations .dh-daily:has([data-dh-queue] button:nth-child(6)) [data-dh-queue] button.dh-row{padding:1px 0}
 #book .dh-inspirations .dh-published button.dh-row{width:100%;padding:5px 0 8px}
 #book .dh-inspirations .dh-published button.dh-row strong{font:700 26px/1.11 Caveat,cursive;margin:7px 0;text-wrap:pretty}
-#book .dh-published .read-today{display:inline-block;font:600 19px/1.2 Caveat,cursive;color:#704b30;text-decoration:underline;text-underline-offset:3px}
 #book .dh-inspirations .dh-daily:not(:has([data-dh-queue] button:nth-of-type(4))) {gap:26px;padding-top:12px}
 #book .dh-inspirations .dh-daily:has([data-dh-preview][hidden]) .dh-published{margin-top:12%}
 #book .dh-daily:has([data-dh-queue] button:nth-of-type(5)) .dh-published button.dh-row{padding:0}
 #book .dh-daily:has([data-dh-queue] button:nth-of-type(5)) .dh-published button.dh-row strong{font-size:21px;margin:2px 0}
-#book .dh-daily:has([data-dh-queue] button:nth-of-type(5)) .read-today{font-size:17px}
 #book .page.dh-inspirations:has([data-dh-queue] button:nth-of-type(7))>.page-inner{padding-block:9px!important}
 #book .dh-inspirations .dh-daily:has([data-dh-queue] button:nth-of-type(7)) .dh-row{padding-block:0}
 #book .dh-inspirations .dh-daily:has([data-dh-queue] button:nth-of-type(7)){gap:3px}
@@ -2271,7 +2269,7 @@ function build(x){
  const installButton='<button type="button" id="dh-install">Install the app</button>';
  const welcomeFooter='<footer class="dh-privacy"><a href="preferences.html">Preferences</a> · <a href="privacy.html">Privacy</a>'+(isSinglePage()?'':'<span class="dh-install-slot"> · '+installButton+'</span>')+'</footer>';
  const daily='<div class="dh-daily">'+
-  '<section class="dh-published"><h2>'+(latest.date===new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London'}).format(new Date())?'Today’s':'Latest')+' Published Inspiration</h2><button type="button" class="dh-row" data-entry-id="'+esc(latest.id)+'"><time datetime="'+esc(latest.date)+'">'+esc(date(latest.date))+'</time><small> · '+count+(count===1?' reflection':' reflections')+'</small><strong>'+esc(latest.title)+'</strong><span class="read-today">Read today’s story →</span></button></section>'+
+  '<section class="dh-published"><h2>'+(latest.date===new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London'}).format(new Date())?'Today’s':'Latest')+' Published Inspiration</h2><button type="button" class="dh-row" data-entry-id="'+esc(latest.id)+'"><time datetime="'+esc(latest.date)+'">'+esc(date(latest.date))+'</time><small> · '+count+(count===1?' reflection':' reflections')+'</small><strong>'+esc(latest.title)+'</strong></button></section>'+
   '<section data-dh-preview hidden><h2>Collective Explorations</h2><p data-dh-preview-status></p><div data-dh-queue></div></section>'+
   '</div>';
  pieces.push(page(welcome+(isSinglePage()?'<div class="dh-install-slot dh-mobile-install">'+installButton+'</div>':'')+welcomeFooter,'dh-welcomepage dh-front'));
@@ -2454,6 +2452,8 @@ function stepPage(direction){
  }
  if(target!==sheetIndex){
   if(currentSection==='archive'&&sheetIndex>=sectionPages.today&&target<sectionPages.today&&new URLSearchParams(location.search).has('id')){
+   // Return to the saved daily spread only when leaving the first story page.
+   if(history.state?.fromDaily){history.back();return}
    history.pushState({journal:true,offset:target-sectionPages.archive},'',location.pathname);
   }
   turnTo(target,direction>0?'next':'prev');
@@ -2581,7 +2581,7 @@ function showSheet(){
   const item=all.find(y=>y.id===el.dataset.entryId);
   if(item){
    rememberPage(item.id);
-   history.pushState({journal:true},'','?id='+encodeURIComponent(item.id));
+   history.pushState({journal:true,fromDaily:!!el.closest('.dh-published')},'','?id='+encodeURIComponent(item.id));
    render(item);openSection('today');
   }
  }));
