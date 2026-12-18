@@ -2692,6 +2692,10 @@ Promise.all([fetch('inspiration.json',{cache:'no-store'}).then(r=>{if(!r.ok)thro
  collaboratorData=publishedCollaborators(collaborators,data);
  document.querySelector('[data-section="collaborators"]').hidden=!collaboratorData.length;
  all=data.slice().sort((a,b)=>b.date.localeCompare(a.date));
+ // Reload starts a fresh visit. Keep direct links and popstate navigation intact.
+ if(performance.getEntriesByType('navigation')[0]?.type==='reload' && history.state?.journal){
+   history.replaceState(null,'',location.pathname);
+ }
  restoreLocation();
 }).catch(err=>{console.error(err);label.textContent='Unable to load discoveries';root.innerHTML='<p class="fallback-message">The discovery data could not be loaded. Please refresh the page.</p>'});
 })();
