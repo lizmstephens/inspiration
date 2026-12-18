@@ -83,6 +83,11 @@ const fitDaily=new ResizeObserver(entries=>{
     if(!list||!page.clientHeight)continue;
     list.style.zoom='';
     if(!list.querySelector('[data-dh-queue] button'))continue;
+    // Spend spare height on separation before reducing the type size.
+    for(let gap=16;gap>=4;gap-=2){
+      list.style.setProperty('--entry-gap',gap+'px');
+      if(page.scrollHeight<=page.clientHeight+1)break;
+    }
     const initial=parseFloat(getComputedStyle(list).zoom)||1;
     for(let scale=initial;page.scrollHeight>page.clientHeight+1&&scale>.71;){
       scale=Math.max(.7,scale-.04);
@@ -138,7 +143,7 @@ function paintLanding(){
       queue.append(button);
       const saved=()=>{
         if(!button.isConnected)return;
-        total.textContent=!known||n===0?'Your reflection saved':n===1?'1 reflection – just yours':n+' reflections – including yours';
+        total.textContent=item.awaitingReview||!known||n===0?'Your reflection saved':n===1?'1 reflection – just yours':n+' reflections – including yours';
       };
       if(item===preview){if(previewContributed)saved()}
       else{
@@ -345,7 +350,11 @@ form.addEventListener('submit',async e=>{
     form.elements.consent.checked=false;
     form.querySelector('button[type=submit]').textContent='Save revised reflection';
     const savedItem=previews.find(item=>item.id===story.id);
-    if(savedItem)savedChecks.set(savedItem,Promise.resolve(true));
+    if(savedItem){
+      savedChecks.set(savedItem,Promise.resolve(true));
+      // A submission awaiting review is not yet part of the approved total.
+      savedItem.awaitingReview=true;
+    }
     if(preview?.id===story.id)previewContributed=true;
     paintLanding();
     setStatus('Thank you! Your Independent Reflection is saved for review. You can revise it until publication.');
