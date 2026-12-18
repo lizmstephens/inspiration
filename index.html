@@ -2089,15 +2089,17 @@ body{
 #book .page.dh-inspirations:has([data-dh-queue] button:nth-of-type(7))>.page-inner{padding-block:9px!important}
 #book .dh-inspirations .dh-daily:has([data-dh-queue] button:nth-of-type(7)) .dh-row{padding-block:0}
 #book .dh-inspirations .dh-daily h2{
- width:fit-content;max-width:100%;padding-inline:2px;
- background:linear-gradient(178deg,transparent 57%,rgba(239,172,143,.55) 60% 89%,transparent 93%);
+ width:fit-content!important;max-width:100%;padding:0 3px!important;
+ margin:0!important;
+ background:linear-gradient(179deg,transparent 48%,#f8c9ae 51%,#f8c9ae 92%,transparent 95%)!important;
 }
 #book .dh-inspirations .dh-daily:has([data-dh-queue] button:nth-of-type(7)){gap:calc(var(--entry-gap,8px) + 3px)}
 #book .dh-inspirations .dh-daily [data-dh-queue]{
- display:grid;row-gap:var(--entry-gap,8px);margin-block:6px;
+ display:grid;row-gap:var(--entry-gap,8px);margin-block:0 6px;
 }
 #book .dh-inspirations .dh-daily [data-dh-queue] button.dh-row strong{line-height:1.13}
-#book .dh-inspirations .dh-daily .dh-published h2{margin-bottom:5px}
+#book .dh-inspirations .dh-daily section button.dh-row:first-of-type{padding-top:9px!important;margin-top:0!important}
+#book .dh-inspirations .dh-daily section.dh-published button.dh-row:first-of-type{padding-top:10px!important}
 </style>
 <style>
 #book .contributor-details h3 a{font:inherit!important;color:inherit!important;text-underline-offset:3px;text-decoration-thickness:1px}
