@@ -1,5 +1,56 @@
 [
   {
+    "id": "chicago-food-inspection-forecasting",
+    "date": "2026-12-18",
+    "title": "What Chicago learned by reordering food inspections",
+    "summary": "In 2014, the City of Chicago faced a resource allocation problem. It had approximately 15,000 food establishments but only around 32 food inspectors.\n\nRather than increasing the number of inspectors, the city partnered with data scientists from the insurance company Allstate to investigate whether existing resources could be deployed more effectively.\n\nThey developed a predictive model using information such as:\n\n• Previous food safety violations.\n• The age of the establishment.\n• Nearby complaints about rubbish and sanitation.\n• Weather conditions.\n• The time since the last inspection.\n\nInstead of predicting outbreaks of food poisoning directly, the model estimated which establishments were most likely to have critical food safety violations, allowing inspectors to prioritise their visits.\n\nA retrospective simulation using two months of actual inspections found that a data-driven inspection schedule could identify critical violations 7.5 days earlier, on average, than conventional scheduling.\n\nChicago made the model and its underlying data openly available, allowing other cities to learn from the approach.\n\nBut this openness had another benefit. Subsequent independent research identified geographical inequalities in who benefited from the improved scheduling, partly because individual inspectors differed in their tendency to record violations.\n\nThe open-source approach therefore enabled not only the replication of the innovation, but also its independent scrutiny and improvement.",
+    "thoughts": "I think it is important to showcase these examples of how open-source approaches and collaboration can strengthen and optimise public services - and enable scrutiny. We need more of this kind of transparency.",
+    "tags": [
+      "prediction",
+      "resource allocation",
+      "public health",
+      "open science",
+      "equity",
+      "decision-making"
+    ],
+    "source": "https://datasmart.hks.harvard.edu/news/article/delivering-faster-results-with-food-inspection-forecasting-631",
+    "image": "https://chicago.github.io/food-inspections-evaluation/img/eval-diagram.png",
+    "image_credit": "City of Chicago (2014–2017) · Optimizing inspections for faster delivery — original evaluation diagram · CC BY-SA 4.0",
+    "image_credit_url": "https://chicago.github.io/food-inspections-evaluation/",
+    "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "image_status": "licensed",
+    "discovery": "There are interesting parallels between Chicago's food inspection model and anticipatory action ahead of extreme weather events. We often focus on improving the accuracy of predictions, but this example demonstrates how better information can create value simply by changing the sequence in which existing resources are deployed.\n\nThe differences between inspectors are particularly relevant to impact-based forecasting. A model trained on historical disaster impact records may inadvertently learn where impacts are most likely to be reported, rather than where they are most likely to occur. This could perpetuate existing inequalities, directing resources towards communities whose experiences are already better documented.\n\nBut perhaps the most interesting aspect of the Chicago experiment is that making the data and code openly available enabled others to evaluate its success against a different objective.\n\nImagine if every innovation were independently evaluated by people concerned with efficiency, equity, dignity and individual agency. Each might reach a very different conclusion about the success of the same intervention, and identify opportunities for improvement that its original designers had never considered.",
+    "sources": [
+      {
+        "label": "Delivering Faster Results with Food Inspection Forecasting — Harvard University",
+        "url": "https://datasmart.hks.harvard.edu/news/article/delivering-faster-results-with-food-inspection-forecasting-631"
+      },
+      {
+        "label": "Food Inspection Forecasting — City of Chicago",
+        "url": "https://chicago.github.io/food-inspections-evaluation/"
+      },
+      {
+        "label": "Chicago's open-source forecasting model",
+        "url": "https://github.com/Chicago/food-inspections-evaluation"
+      },
+      {
+        "label": "Fair Decision-Making for Food Inspections",
+        "url": "https://arxiv.org/abs/2108.05523"
+      },
+      {
+        "label": "From Algorithm to Action — Harvard University",
+        "url": "https://datasmart.hks.harvard.edu/news/article/from-algorithm-to-action-759"
+      }
+    ],
+    "reflections": [
+      {
+        "name": "Erin",
+        "text": "Wow - what a great example of how to use data/forecasts to optimize scarce\nresources. I find this optimization problem is more easily solved in areas\nwith consistent work/demand, and it's much harder to do in disaster\nmanagement where you have long stretches of no activity punctuated by\nextremes.",
+        "approved": true
+      }
+    ]
+  },
+  {
     "id": "parking-day",
     "date": "2026-12-17",
     "title": "The two-hour park that started a global movement",
