@@ -105,7 +105,7 @@ function paintLanding(){
     if(invite)invite.hidden=!authReady||!!user;
     get('[data-dh-access]').textContent=!authReady?'Checking sign-in…':!user?(invite?'':'Sign in for your contributor preview.'):approval===null?'Checking contributor access…':approval===true?'':approval===false?'Contributor access needs approval.':'Unable to verify contributor access.';
     const join=get('[data-dh-join]');
-    if(join)join.hidden=approval===true;
+    if(join)join.hidden=!authReady||!!user&&approval===null||approval===true;
     get('[data-dh-login]').hidden=!authReady||!!user;
     get('[data-dh-logout]').hidden=!user;
     get('[data-dh-login]').disabled=landingBusy;
@@ -113,6 +113,7 @@ function paintLanding(){
     get('[data-dh-account-status]').textContent=landingStatus;
   });
   document.querySelectorAll('[data-dh-preview]').forEach(section=>{
+    section.closest('.dh-daily')?.toggleAttribute('data-checking-access',!authReady||!!user&&approval===null);
     section.hidden=approval!==true;
     const page=section.closest('.page-inner');
     if(page)fitDaily.observe(page);
@@ -161,9 +162,16 @@ document.addEventListener('dh:landing-rendered',event=>{
   updateSuggestAccess();
   if(!document.querySelector('.dh-welcome-account,[data-dh-preview]'))return;
   paintLanding();
-  if(approval===true&&!preview&&document.querySelector('[data-dh-preview]'))loadPreview();
+  if(approval===true&&!preview&&document.querySelector('[data-dh-preview]'))warmPreview();
   connect().catch(()=>{landingStatus='Sign-in is temporarily unavailable. Please reload to try again.';paintLanding()});
 });
+let warming;
+function warmPreview(){
+  if(warming?.uid===user?.uid && warming.generation===previewGeneration)return;
+  const pending=loadPreview();
+  const current=warming={uid:user?.uid,generation:previewGeneration};
+  pending.finally(()=>{if(warming===current)warming=null});
+}
 async function loadPreview(selectedId){
   if(approval!==true||!user)return null;
   const generation=++previewGeneration;
@@ -252,7 +260,7 @@ async function connect(){
         if(approval&&typeof record.byline==='string')byline=record.byline.trim();
       }catch(e){if(generation!==checkGeneration)return;approval='error'}
       showAccount();
-      if(approval===true&&document.querySelector('[data-dh-preview]'))loadPreview();
+      if(approval===true)warmPreview();
       if(dialog.open&&story)prepareContribution();
     },()=>{clearPreview();approval='error';showAccount();setStatus('Unable to check sign-in status.');});
     return {auth,db,authentication,firestore};
@@ -446,3 +454,6 @@ proposal.onsubmit=async e=>{
     field.readOnly=false;
   }
 };
+
+// Restore the session on the cover. Never block public navigation on Firebase.
+connect().catch(()=>{landingStatus='Sign-in is temporarily unavailable. Please reload to try again.';paintLanding()});
