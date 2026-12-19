@@ -1,0 +1,131 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Engagement · Daily Hummingbird</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf5e9;color:#19394e;font:16px/1.5 system-ui,sans-serif}main{max-width:1140px;margin:auto;padding:28px 5% 68px}a{color:inherit;text-underline-offset:4px}header,.bar,.keys{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #d9cdb8;padding-bottom:16px}h1,h2,.num{font-family:Georgia,serif;font-weight:normal;line-height:1.15}h1{font-size:clamp(32px,5vw,54px);margin:30px 0 14px;width:fit-content;background:linear-gradient(transparent 73%,#facfb1 73% 94%,transparent 94%)}h2{margin:0 0 12px;font-size:24px}small,.hint,figcaption{color:#53646a;font-size:14px}.grid,.tiles{display:grid;gap:16px;margin:20px 0;grid-template-columns:1.7fr 1fr}.tiles{grid-template-columns:repeat(4,1fr)}section,article{min-width:0;background:#fffcf5;border:1px solid #e2d7c3;border-radius:15px;padding:22px}.num{font-size:36px;color:#286753;display:block;margin-bottom:5px}select,button,input{font:inherit;color:inherit;background:#fffdf7;border:1px solid #998f7a;border-radius:8px;padding:8px 12px;max-width:100%}button,select{cursor:pointer}button{color:white;background:#215e51}label{display:inline-grid;gap:4px;font-size:14px}.bar{justify-content:flex-start;margin:20px 0;align-items:end}.keys{justify-content:flex-start;font-size:14px}.keys i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px}.ring{width:160px;aspect-ratio:1;border-radius:50%;margin:18px auto;display:grid;place-items:center;background:#e8e3d9}.ring b{display:grid;place-items:center;width:116px;aspect-ratio:1;border-radius:50%;background:#fffcf5;font-size:26px}.row{display:grid;grid-template-columns:minmax(0,1.7fr) 1fr 36px;align-items:center;gap:12px;margin-top:13px;font-size:15px}.track{display:flex;height:12px;border-radius:4px;background:#eee8db;overflow:hidden}.row b{text-align:right}svg{width:100%;display:block}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px;text-align:right;border-bottom:1px solid #e3ddcf}th:first-child,td:first-child{text-align:left}summary{cursor:pointer}details{margin:22px 0;overflow:auto}[hidden]{display:none!important}@media(max-width:720px){.grid{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr;gap:8px}article,section{padding:15px}.row{grid-template-columns:1.5fr 1fr 24px;font-size:14px;gap:7px}}
+</style>
+<main><header><a href="https://thehummingbirds.net/">← Daily Hummingbird</a><small>EDITOR’S NOTEBOOK · PUBLISHED STORIES</small></header>
+<h1>Engagement</h1><div class="bar"><b>Reader activity · Private</b><button id="reloadCounts">Refresh activity</button></div>
+<p id="message" role="status">Sign in through the notebook to see private activity.</p><div id="activity"></div>
+<p class="hint">Each action counts once per published story per page load. Reloading starts a new visit. Counts can include automated traffic and miss blocked requests. Signed-in editor accounts are excluded.</p><hr><h2>Published contributions · Public archive</h2><p id="status" role="status"></p>
+<div class="bar"><label>Published in<select id="period"><option value="0">Full archive</option><option value="7">Latest 7 days</option><option value="30">Latest 30 days</option></select></label><label>Topic<select id="topic"></select></label><button id="refresh">Refresh from public archive</button></div>
+<div class="tiles" id="tiles"></div><div class="grid">
+<section><h2>Reflections by publication week</h2><div class="keys" id="legend"></div><div id="trend"></div><small>Weeks start on Monday. Each reflection is grouped with its story’s publication date.</small><details><summary>Weekly figures</summary><div id="week"></div></details></section>
+<section><h2>Participation</h2><div id="mix"></div><small>Share of stories with at least one contribution beyond the editorial reflection.</small></section></div>
+<section><h2>Most reflected-on stories</h2><div id="archive"></div><details><summary>See all stories and figures</summary><div id="full"></div></details></section>
+<div class="grid"><section><h2>Topics with the most contributions</h2><p class="hint">Contributors only. Stories can appear under several topics.</p><div id="topics"></div></section>
+<section><h2>Depth of response</h2><p class="hint">Stories by number of contributor reflections</p><div id="depth"></div></section></div>
+<p class="hint">Source · Daily Hummingbird public archive. Totals include approved written and image reflections, with Liz’s editorial reflection counted separately. AI is excluded. These figures measure contributions, not unique people or visits. Refresh downloads the latest public archive without saving a reading history.</p></main><script>const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const green='#286b59',gold='#bc753e';
+const sum=(a,fn)=>a.reduce((n,x)=>n+fn(x),0);
+const tile=(v,l)=>'<article><span class="num">'+v+'</span>'+l+'</article>';
+const date=d=>new Date(d+'T12:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
+function bars(rows){
+ const max=Math.max(1,...rows.map(x=>x.a+x.b));
+ return rows.map(x=>'<div class="row"><span>'+esc(x.label)+'</span><div class="track" title="Signed in '+x.a+' · Signed out '+x.b+'"><i style="background:'+green+';width:'+100*x.a/max+'%"></i><i style="background:'+gold+';width:'+100*x.b/max+'%"></i></div><b>'+(x.a+x.b)+'</b></div>').join('');
+}
+function summarise(data){
+ return data.map(x=>({id:x.id,title:x.title,date:x.date,tags:x.tags||[],a:(x.reflections||[]).filter(c=>c.approved===true&&String(c.name||'').trim()&&(String(c.text||'').trim()||String(c.image||'').trim())).length,b:+!!String(x.thoughts||'').trim()})).sort((a,b)=>b.date.localeCompare(a.date));
+}
+function archiveView(data){
+ const rows=[...data].sort((x,y)=>y.a-x.a||y.date.localeCompare(x.date));
+ $('archive').innerHTML=bars(rows.slice(0,8).map(x=>({...x,label:x.title})));
+ $('full').innerHTML='<table><thead><tr><th>Story</th><th>Published</th><th>Contributors</th><th>Editorial</th><th>Total</th></tr></thead><tbody>'+rows.map(x=>'<tr><td><a href="https://thehummingbirds.net/?id='+encodeURIComponent(x.id)+'">'+esc(x.title)+'</a></td><td>'+esc(x.date)+'</td><td>'+x.a+'</td><td>'+x.b+'</td><td>'+(x.a+x.b)+'</td></tr>').join('')+'</tbody></table>';
+}
+function plot(x){
+ const max=Math.max(1,...x.map(v=>v.a+v.b)),step=440/x.length;
+ let svg='<svg viewBox="0 0 490 224" role="img" aria-label="Stacked counts over time. Exact figures below.">';
+ for(const tick of [...new Set([0,Math.round(max/2),max])]){
+  const y=187-tick*165/max;
+  svg+='<path d="M32 '+y+'h440" stroke="#dfd9ca"/><text x="24" y="'+(y+5)+'" text-anchor="end" fill="#53646a" font-size="13">'+tick+'</text>';
+ }
+ x.forEach(({a,b,label},i)=>{
+  const cx=32+step*(i+.5),w=Math.min(38,step*.75),top=187-165*a/max;
+  svg+='<g><title>'+esc(label)+' · '+a+' + '+b+'</title><rect x="'+(cx-w/2)+'" width="'+w+'" y="'+top+'" height="'+165*a/max+'" fill="'+green+'"/><rect x="'+(cx-w/2)+'" width="'+w+'" y="'+(top-165*b/max)+'" height="'+165*b/max+'" fill="'+gold+'"/></g>';
+  if(i%Math.ceil(x.length/6)===0)svg+='<text x="'+cx+'" y="209" text-anchor="middle" font-size="13" fill="#19394e">'+esc(label)+'</text>';
+ });
+ return svg+'</svg>';
+}
+function ring(n,total){
+ const percent=total?Math.round(n*100/total):0;
+ return '<div class="ring" style="background:conic-gradient('+green+' '+percent+'%,#e9e3d7 0)"><b>'+percent+'%</b></div>';
+}
+const key=(a,b)=>'<span><i style="background:'+green+'"></i>'+a+'</span><span><i style="background:'+gold+'"></i>'+b+'</span>';
+let data=[];
+
+function update(){
+ const old=$('topic').value;
+ $('topic').replaceChildren(new Option('All topics',''),...[...new Set(data.flatMap(x=>x.tags))].sort().map(t=>new Option(t,t)));
+ if([...$('topic').options].some(x=>x.value===old))$('topic').value=old;
+ draw();
+}
+function draw(){
+ if(!data.length)return;
+ const end=data[0].date,days=+$('period').value,topic=$('topic').value;
+ const rows=data.filter(x=>(!days||Date.parse(end)-Date.parse(x.date)<days*86400000)&&(!topic||x.tags.includes(topic)));
+ const n=rows.length,a=sum(rows,x=>x.a),b=sum(rows,x=>x.b),withReplies=rows.filter(x=>x.a>0).length;
+ $('status').textContent='Archive through '+date(end)+' '+end.slice(0,4)+' · '+(n?'Human reflections only':'No stories match these filters.');
+ $('tiles').innerHTML=tile(n,'Stories')+tile(a,'Contributor reflections')+tile(b,'Editorial reflections')+tile(a+b,'Total reflections');
+ $('mix').innerHTML=(n?ring(withReplies,n):'')+'<div style="text-align:center">'+withReplies+' of '+n+' stories</div>';
+ $('legend').innerHTML=key('Contributors','Editorial');
+ const groups=new Map(),topics=new Map();
+ function monday(d){const t=new Date(d+'T00:00Z');return +t-(t.getUTCDay()+6)%7*86400000}
+ for(let t=monday(data.at(-1).date);t<=Date.parse(end);t+=604800000){
+  if(days&&t+604800000<=Date.parse(end)-(days-1)*86400000)continue;
+  groups.set(t,{a:0,b:0,label:date(new Date(t).toISOString().slice(0,10))});
+ }
+ for(const x of rows){
+  const g=groups.get(monday(x.date));g.a+=x.a;g.b+=x.b;
+  for(const tag of new Set(x.tags))topics.set(tag,(topics.get(tag)||0)+x.a);
+ }
+ const weeks=[...groups.values()];
+ $('trend').innerHTML=plot(weeks);
+ $('week').innerHTML='<table><tr><th>Week</th><th>Contributors</th><th>Editorial</th></tr>'+weeks.map(x=>'<tr><td>'+x.label+'</td><td>'+x.a+'</td><td>'+x.b+'</td></tr>').join('')+'</table>';
+ archiveView(rows);
+ $('topics').innerHTML=bars([...topics].sort((x,y)=>y[1]-x[1]).slice(0,8).map(([label,a])=>({label,a,b:0})));
+ $('depth').innerHTML=bars(['None','One','Two','Three or more'].map((label,i)=>({label,a:rows.filter(x=>Math.min(x.a,3)===i).length,b:0})));
+}
+$('period').onchange=$('topic').onchange=draw;
+$('refresh').onclick=async()=>{
+ $('refresh').disabled=true;
+ try{
+  const res=await fetch('https://thehummingbirds.net/inspiration.json',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});
+  if(!res.ok)throw Error();
+  const next=summarise(await res.json());
+  if(!next.length||next.some(x=>!/^\d{4}-\d{2}-\d{2}$/.test(x.date)||!Array.isArray(x.tags)))throw Error();
+  data=next;update();$('status').textContent+=' · Updated';
+ }catch{$('status').textContent='Archive refresh unavailable.'}
+ finally{$('refresh').disabled=false}
+};
+$('refresh').click();
+</script><script type='module'>import {report} from './app/engagement.js';
+import {firebaseConfig} from './app/firebase-config.js';
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js';
+import {getAuth,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js';
+let serial=0;
+const auth=getAuth(initializeApp(firebaseConfig));
+async function load(user){
+ const run=++serial;
+ $('activity').replaceChildren();
+ $('message').textContent='Checking access…';
+ try{
+ const {day,results,enabled}=await report(user);
+ if(run!==serial)return;
+ $('message').textContent=enabled?'Last 30 days ending '+date(day)+' · London time':'Collection paused';
+ if(!results.length){$('message').textContent+=' · No activity recorded yet.';return}
+ const kinds={book:'Notebook opens',story:'Stories opened',reflection:'Reflections opened',source:'Explore Further clicks'};
+ const total=(rows,a)=>sum(rows.filter(x=>!a||x.audience===a),x=>x.n);
+ const group=(label,rows)=>({label,a:total(rows,'in'),b:total(rows,'out')});
+ const entries=Object.entries(kinds).map(([k,label])=>group(label,results.filter(x=>x.kind===k)));
+ const daily=Array.from({length:30},(_,i)=>{
+ const d=new Date(Date.parse(day)-(29-i)*86400000).toISOString().slice(0,10);
+ return group(date(d),results.filter(x=>x.day===d&&x.kind==='book'));
+ });
+ const stories=[...new Set(results.map(x=>x.story).filter(Boolean))].map(id=>group(data.find(x=>x.id===id)?.title||id,results.filter(x=>x.story===id&&x.kind==='story'))).filter(x=>x.a+x.b).sort((x,y)=>y.a+y.b-x.a-x.b).slice(0,10);
+ $('activity').innerHTML='<div class="tiles">'+entries.map(r=>tile(r.a+r.b,r.label)).join('')+'</div><div class="keys">'+key('Signed in','Signed out')+'</div><div class="grid"><section><h2>Daily notebook opens</h2>'+bars(daily)+'</section><div><section><h2>Activity by action</h2>'+bars(entries)+'</section><section><h2>Most opened stories</h2>'+(bars(stories)||'No published stories opened yet.')+'</section></div></div>';
+ }catch(e){if(run===serial)$('message').textContent=e.message}
+}
+onAuthStateChanged(auth,load);
+$('reloadCounts').onclick=()=>load(auth.currentUser);
+window.addEventListener('pagehide',()=>{serial++;$('activity').replaceChildren()});
+window.addEventListener('pageshow',e=>{if(e.persisted)load(auth.currentUser)});
+</script></html>

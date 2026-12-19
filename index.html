@@ -2053,7 +2053,7 @@ body{
 <meta name="apple-mobile-web-app-title" content="Hummingbird">
 <link rel="stylesheet" href="app/reflection-form.css?v=reflected1">
 <link rel="stylesheet" href="app/sign-in.css?v=1">
-<script type="module" src="app/reflection-form.js?v=human3"></script>
+<script type="module" src="app/reflection-form.js?v=counts1"></script>
 
 <style>
 #book .static-leaf .page.dh-index .archive-list{flex:1 1 0!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important}
@@ -2482,6 +2482,12 @@ function revealActions(){
  if(box)box.scrollTop+=Math.max(0,actions.getBoundingClientRect().bottom-box.getBoundingClientRect().bottom+8);
 }
 const perchedPages=new Map();
+function tally(kind,id){
+ import('./app/engagement.js').then(m=>m.count(kind,id)).catch(()=>{});
+}
+root.addEventListener('click',e=>{
+ if(e.target.closest('.dh-further a')&&activeInspiration&&!activeInspiration.privatePreview)tally('source',activeInspiration.id);
+},true);
 function showSheet(){
  const stage=document.getElementById('journal-stage');
  const opened=sheetIndex>0;
@@ -2518,6 +2524,11 @@ function showSheet(){
   });
  }
  const onStory=currentSection==='archive'&&sheetIndex>=sectionPages.today;
+ if(opened)tally('book');
+ if(onStory&&opened&&!activeInspiration.privatePreview){
+   tally('story',activeInspiration.id);
+   if(activeVoice>0)tally('reflection',activeInspiration.id);
+ }
  document.title=onStory&&!activeInspiration.privatePreview?activeInspiration.title+' · Daily Hummingbird':'Daily Hummingbird';
  const length=bounds.last-bounds.first+1;
  opener.hidden=opened;opener.disabled=opened;label.hidden=!opened;
