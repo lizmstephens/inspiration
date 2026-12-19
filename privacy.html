@@ -4,27 +4,6 @@
 <main><nav><a href="./">← Daily Hummingbird</a><a href="preferences.html">Preferences</a></nav>
 <h1>Privacy and choices</h1>
 <small>19 December 2026</small>
-<section id="counts" style="background:#fff6df;padding:1em;border-radius:10px">
-<h2>Count my visits</h2>
-<p>To improve the notebook, I count visits, published stories and reflections opened, and clicks on Explore Further. You can switch counting off here without signing in. Your choice applies to this browser and won’t affect access.</p>
-<p id="count-status" role="status">Checking your browser choice…</p>
-<button type="button" id="toggle-count" hidden style="padding:.6em 1em;font:inherit;color:white;background:#20435a;border:0;border-radius:6px;cursor:pointer"></button>
-<p>A visit starts when you open the notebook. After 30 minutes without a counted action, the next action starts another visit. To avoid counting refreshes and extra tabs as visits, this browser stores the time of the last action. It expires for counting after 30 minutes and is cleared while the page remains open or replaced on your next visit. No visitor ID or list of stories is saved on your device for statistics. Your choice stays until you change it or clear site data.</p>
-<p>Do Not Track switches counting off by default. You can choose to allow counts just for Hummingbird. Global Privacy Control always switches counting off.</p>
-<p>I rely on legitimate interests to improve the site. Cloudflare processes requests and may see IP addresses during delivery. The totals contain the day, action, public story reference where relevant and whether the reader was signed in. They contain no emails, IP addresses, account IDs or individual reading histories.</p>
-</section>
-<script type="module">
-import {exclusion,setCounting} from './app/engagement.js?v=3';
-const button=document.getElementById('toggle-count'),status=document.getElementById('count-status');
-function paint(){
- const reason=exclusion();
- status.textContent=reason?'Off · '+reason:'Counting is allowed in this browser. Signed-in editor accounts are excluded.';
- button.hidden=!!reason&&!['Counting switched off','Do Not Track enabled'].includes(reason);
- button.textContent=reason?'Allow counts on Hummingbird':'Turn off counting';
-}
-button.onclick=()=>{try{setCounting(!!exclusion());paint()}catch{status.textContent='Your browser could not save this choice.'}};
-window.addEventListener('storage',paint);window.addEventListener('pageshow',paint);paint();
-</script>
 <p>I’m Liz Stephens. I run Daily Hummingbird independently in the UK and am the data controller. Contact me privately at <a href="mailto:dailyhummingbirds@gmail.com">dailyhummingbirds@gmail.com</a>.</p>
 <h2 id="choices">What you can change</h2>
 <p>In <a href="preferences.html">Preferences</a> you can pause or restart daily emails and choose whether to allow a public profile. Pausing emails keeps your contributor access. Hiding your card leaves your published reflections and byline in place.</p>
@@ -45,7 +24,7 @@ window.addEventListener('storage',paint);window.addEventListener('pageshow',pain
 <p>Providers may process data outside the UK, including in the US. I am reviewing the transfer arrangements for each service. Contact me for current details or copies of applicable safeguards. See <a href="https://firebase.google.com/support/privacy">Firebase privacy</a>, <a href="https://policies.google.com/privacy">Google privacy</a> and <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy</a>.</p>
 <h2>How long I keep information</h2>
 <p>I keep account details while needed for membership. My review schedule covers inactive accounts annually and unpublished material after 90 days. These are review points, not automatic deletion dates. I keep published work until withdrawn or no longer needed. I may keep limited records to honour an opt-out or handle a dispute. Earlier versions, copies held by readers, search results and backups may remain after a page changes.</p>
-<p>Only the two editor accounts can view the report. Firebase verifies editor access and the Cloudflare service checks the editor’s signed token separately from the counts. The report covers 30 days. Older totals are cleared by a daily cleanup task. <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy information</a>.</p>
+<p id="counts">The previous Cloudflare counter keeps daily totals for 30 days. Older totals are cleared daily.</p>
 <h2>Your rights</h2>
 <p>You can ask for access, correction, deletion, restriction or a portable copy where applicable. You can object to processing based on legitimate interests and stop direct marketing at any time. I normally respond to rights requests within one month. You may <a href="https://ico.org.uk/make-a-complaint/">complain to the UK Information Commissioner’s Office</a>.</p>
 <footer><a href="./">Back to the notebook</a><a href="preferences.html">Preferences</a></footer></main></html>

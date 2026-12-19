@@ -3,9 +3,7 @@
 *{box-sizing:border-box}body{margin:0;background:#faf5e9;color:#19394e;font:16px/1.5 system-ui,sans-serif}main{max-width:1140px;margin:auto;padding:28px 5% 68px}a{color:inherit;text-underline-offset:4px}header,.bar,.keys{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #d9cdb8;padding-bottom:16px}h1,h2,.num{font-family:Georgia,serif;font-weight:normal;line-height:1.15}h1{font-size:clamp(32px,5vw,54px);margin:30px 0 14px;width:fit-content;background:linear-gradient(transparent 73%,#facfb1 73% 94%,transparent 94%)}h2{margin:0 0 12px;font-size:24px}small,.hint,figcaption{color:#53646a;font-size:14px}.grid,.tiles{display:grid;gap:16px;margin:20px 0;grid-template-columns:1.7fr 1fr}.tiles{grid-template-columns:repeat(4,1fr)}section,article{min-width:0;background:#fffcf5;border:1px solid #e2d7c3;border-radius:15px;padding:22px}.num{font-size:36px;color:#286753;display:block;margin-bottom:5px}select,button,input{font:inherit;color:inherit;background:#fffdf7;border:1px solid #998f7a;border-radius:8px;padding:8px 12px;max-width:100%}button,select{cursor:pointer}button{color:white;background:#215e51}label{display:inline-grid;gap:4px;font-size:14px}.bar{justify-content:flex-start;margin:20px 0;align-items:end}.keys{justify-content:flex-start;font-size:14px}.keys i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px}.ring{width:160px;aspect-ratio:1;border-radius:50%;margin:18px auto;display:grid;place-items:center;background:#e8e3d9}.ring b{display:grid;place-items:center;width:116px;aspect-ratio:1;border-radius:50%;background:#fffcf5;font-size:26px}.row{display:grid;grid-template-columns:minmax(0,1.7fr) 1fr 36px;align-items:center;gap:12px;margin-top:13px;font-size:15px}.track{display:flex;height:12px;border-radius:4px;background:#eee8db;overflow:hidden}.row b{text-align:right}svg{width:100%;display:block}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px;text-align:right;border-bottom:1px solid #e3ddcf}th:first-child,td:first-child{text-align:left}summary{cursor:pointer}details{margin:22px 0;overflow:auto}[hidden]{display:none!important}@media(max-width:720px){.grid{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr;gap:8px}article,section{padding:15px}.row{grid-template-columns:1.5fr 1fr 24px;font-size:14px;gap:7px}}
 </style>
 <main><header><a href="https://thehummingbirds.net/">← Daily Hummingbird</a><small>EDITOR’S NOTEBOOK · PUBLISHED STORIES</small></header>
-<h1>Engagement</h1><div class="bar"><b>Reader activity · Private</b><button id="reloadCounts">Refresh activity</button></div>
-<p id="message" role="status">Sign in through the notebook to see private activity.</p><div id="activity"></div>
-<p class="hint">Visits are estimated per browser after 30 minutes of inactivity. Refreshing or opening another tab within a visit adds no visit. One reader can visit several times or use several devices. Story actions count once per story per page load within a visit. Until the change on 19 December 2026, each notebook load counted separately. Counts can include automated traffic and miss blocked requests. Signed-in editor accounts are excluded.</p><hr><h2>Published contributions · Public archive</h2><p id="status" role="status"></p>
+<h1>Reflections and participation</h1><p id="status" role="status"></p>
 <div class="bar"><label>Published in<select id="period"><option value="0">Full archive</option><option value="7">Latest 7 days</option><option value="30">Latest 30 days</option></select></label><label>Topic<select id="topic"></select></label><button id="refresh">Refresh from public archive</button></div>
 <div class="tiles" id="tiles"></div><div class="grid">
 <section><h2>Reflections by publication week</h2><div class="keys" id="legend"></div><div id="trend"></div><small>Weeks start on Monday. Each reflection is grouped with its story’s publication date.</small><details><summary>Weekly figures</summary><div id="week"></div></details></section>
@@ -97,35 +95,4 @@ $('refresh').onclick=async()=>{
  finally{$('refresh').disabled=false}
 };
 $('refresh').click();
-</script><script type='module'>import {report} from './app/engagement.js';
-import {firebaseConfig} from './app/firebase-config.js';
-import {initializeApp} from 'https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js';
-import {getAuth,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js';
-let serial=0;
-const auth=getAuth(initializeApp(firebaseConfig));
-async function load(user){
- const run=++serial;
- $('activity').replaceChildren();
- $('message').textContent='Checking access…';
- try{
- const {day,results,enabled}=await report(user);
- if(run!==serial)return;
- $('message').textContent=enabled?'Last 30 days ending '+date(day)+' · London time':'Collection paused';
- if(!results.length){$('message').textContent+=' · No activity recorded yet.';return}
- const kinds={book:'Visits',story:'Stories opened',reflection:'Reflections opened',source:'Explore Further clicks'};
- const total=(rows,a)=>sum(rows.filter(x=>!a||x.audience===a),x=>x.n);
- const group=(label,rows)=>({label,a:total(rows,'in'),b:total(rows,'out')});
- const entries=Object.entries(kinds).map(([k,label])=>group(label,results.filter(x=>x.kind===k)));
- const daily=Array.from({length:30},(_,i)=>{
- const d=new Date(Date.parse(day)-(29-i)*86400000).toISOString().slice(0,10);
- return group(date(d),results.filter(x=>x.day===d&&x.kind==='book'));
- });
- const stories=[...new Set(results.map(x=>x.story).filter(Boolean))].map(id=>group(data.find(x=>x.id===id)?.title||id,results.filter(x=>x.story===id&&x.kind==='story'))).filter(x=>x.a+x.b).sort((x,y)=>y.a+y.b-x.a-x.b).slice(0,10);
- $('activity').innerHTML='<div class="tiles">'+entries.map(r=>tile(r.a+r.b,r.label)).join('')+'</div><div class="keys">'+key('Signed in','Signed out')+'</div><div class="grid"><section><h2>Daily visits</h2>'+bars(daily)+'</section><div><section><h2>Activity by action</h2>'+bars(entries)+'</section><section><h2>Most opened stories</h2>'+(bars(stories)||'No published stories opened yet.')+'</section></div></div>';
- }catch(e){if(run===serial)$('message').textContent=e.message}
-}
-onAuthStateChanged(auth,load);
-$('reloadCounts').onclick=()=>load(auth.currentUser);
-window.addEventListener('pagehide',()=>{serial++;$('activity').replaceChildren()});
-window.addEventListener('pageshow',e=>{if(e.persisted)load(auth.currentUser)});
 </script></html>
