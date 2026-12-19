@@ -2053,7 +2053,7 @@ body{
 <meta name="apple-mobile-web-app-title" content="Hummingbird">
 <link rel="stylesheet" href="app/reflection-form.css?v=reflected1">
 <link rel="stylesheet" href="app/sign-in.css?v=1">
-<script type="module" src="app/reflection-form.js?v=counts1"></script>
+<script type="module" src="app/reflection-form.js?v=counts2"></script>
 
 <style>
 #book .static-leaf .page.dh-index .archive-list{flex:1 1 0!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important}
@@ -2482,8 +2482,20 @@ function revealActions(){
  if(box)box.scrollTop+=Math.max(0,actions.getBoundingClientRect().bottom-box.getBoundingClientRect().bottom+8);
 }
 const perchedPages=new Map();
+if(new URLSearchParams(location.search).get('checkCounts')==='1'){
+ const panel=document.createElement('aside');
+ panel.style.cssText='position:fixed;z-index:2147483647;bottom:12px;left:12px;max-width:85vw;background:#fff4e0;color:#19394e;padding:14px;border:1px solid #986;border-radius:10px;font:16px/1.5 system-ui;white-space:pre-line';
+ panel.setAttribute('role','status');
+ const lines=new Map();
+ window.dhCountCheck=(key,value)=>{
+   lines.set(key,value);
+   panel.textContent='Activity check\n'+[...lines].map(([k,v])=>k+' · '+v).join('\n');
+ };
+ document.body.append(panel);
+ window.dhCountCheck('Notebook','Waiting for a page to open');
+}
 function tally(kind,id){
- import('./app/engagement.js').then(m=>m.count(kind,id)).catch(()=>{});
+ import('./app/engagement.js?v=2').then(m=>m.count(kind,id)).catch(()=>window.dhCountCheck?.('Notebook','Counter failed to load'));
 }
 root.addEventListener('click',e=>{
  if(e.target.closest('.dh-further a')&&activeInspiration&&!activeInspiration.privatePreview)tally('source',activeInspiration.id);

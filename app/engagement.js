@@ -16,10 +16,20 @@ export async function report(user){
 }
 const seen=new Set(),pending=new Map();
 let audience=null,generation=0;
+function note(kind,value){
+ const label={book:'Notebook',story:'Story',reflection:'Reflection',source:'Explore Further'}[kind];
+ window.dhCountCheck?.(label,value);
+}
 function flush(){
  if(audience===null||document.visibilityState!=='visible')return;
  for(const [key,[kind,id]] of pending){
-  if(audience)fetch(endpoint+'/count',{method:'POST',mode:'cors',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',keepalive:true,body:[kind,audience,id].join('|')}).catch(()=>{});
+  if(!audience)note(kind,'Editor account excluded');
+  else {
+  note(kind,audience==='out'?'Sending signed-out count':'Sending signed-in count');
+  fetch(endpoint+'/count',{method:'POST',mode:'cors',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',keepalive:true,body:[kind,audience,id].join('|')})
+    .then(r=>note(kind,r.status===204?'Accepted by Cloudflare':'Server response '+r.status))
+    .catch(()=>note(kind,'Network request failed or blocked'));
+  }
   seen.add(key);
  }
  pending.clear();
@@ -27,10 +37,15 @@ function flush(){
 export async function identify(user){
  const epoch=++generation;audience=null;
  const next=user?(await editor(user)?'':'in'):'out';
- if(epoch===generation){audience=next;flush()}
+ if(epoch===generation){audience=next;window.dhCountCheck?.('Account',next==='out'?'Signed out':next?'Signed in':'Editor excluded');flush()}
 }
 export function count(kind,id=''){
- if(!endpoint||location.origin!=='https://thehummingbirds.net'||navigator.globalPrivacyControl||navigator.doNotTrack==='1'||navigator.webdriver)return;
+ if(!endpoint||location.origin!=='https://thehummingbirds.net')return;
+ if(navigator.globalPrivacyControl)return note(kind,'Global Privacy Control enabled');
+ if(navigator.doNotTrack==='1')return note(kind,'Do Not Track enabled');
+ if(navigator.webdriver)return note(kind,'Automated browser excluded');
+ if(audience===null)note(kind,'Waiting for sign-in check');
+ else if(document.visibilityState!=='visible')note(kind,'Waiting for visible tab');
  const key=kind+'|'+id;
  if(!seen.has(key))pending.set(key,[kind,id]);
  flush();
