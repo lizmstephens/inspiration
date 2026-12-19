@@ -14,23 +14,68 @@ export async function report(user){
  if(!res.ok)throw Error('Private totals unavailable.');
  return res.json();
 }
-const seen=new Set(),pending=new Map();
-let audience=null,generation=0;
+const choiceKey='dh-count-choice',lastKey='dh-last-activity',gap=30*60*1000;
+let audience=null,generation=0,lastLocal=0,timer,queue=Promise.resolve();
+const pending=new Map(),seen=new Set();
 function note(kind,value){
  const label={book:'Notebook',story:'Story',reflection:'Reflection',source:'Explore Further'}[kind];
  window.dhCountCheck?.(label,value);
 }
+export function exclusion(){
+ if(navigator.globalPrivacyControl)return 'Global Privacy Control enabled';
+ if(navigator.webdriver)return 'Automated browser excluded';
+ try{
+  const choice=localStorage.getItem(choiceKey);
+  if(choice==='off')return 'Counting switched off';
+  if(navigator.doNotTrack==='1'&&choice!=='allow-dnt')return 'Do Not Track enabled';
+ }catch{return 'Browser storage unavailable'}
+ return '';
+}
+export function setCounting(on){
+ if(on&&navigator.globalPrivacyControl)return;
+ localStorage.setItem(choiceKey,on?(navigator.doNotTrack==='1'?'allow-dnt':'allow'):'off');
+ if(!on)localStorage.removeItem(lastKey);
+}
+function forget(){
+ generation++;pending.clear();seen.clear();lastLocal=0;clearTimeout(timer);
+}
+window.addEventListener('storage',e=>{if(!e.key||e.key===choiceKey)forget()});
+function send(kind,id,group){
+ note(kind,group==='out'?'Sending signed-out count':'Sending signed-in count');
+ return fetch(endpoint+'/count',{method:'POST',mode:'cors',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',keepalive:true,body:[kind,group,id].join('|')})
+ .then(r=>{note(kind,r.status===204?'Accepted by Cloudflare':'Server response '+r.status);return r.status===204})
+ .catch(()=>{note(kind,'Network request failed or blocked');return false});
+}
+function record(kind,id,epoch){
+ if(epoch!==generation||!audience||exclusion())return;
+ const now=Date.now(),last=Number(localStorage.getItem(lastKey));
+ const fresh=!last||now<last||now-last>=gap;
+ if(fresh||now-lastLocal>=gap)seen.clear();
+ lastLocal=now;
+ localStorage.setItem(lastKey,String(now));
+ clearTimeout(timer);
+ timer=setTimeout(()=>{
+  if(!exclusion()&&Number(localStorage.getItem(lastKey))===now)localStorage.removeItem(lastKey);
+ },gap);
+ if(fresh){
+  send('book','',audience).then(ok=>{
+   if(!ok&&!exclusion()&&Number(localStorage.getItem(lastKey))===now)localStorage.removeItem(lastKey);
+  });
+ }else if(!seen.has('book'))note('book','Already counted in this visit');
+ seen.add('book');
+ const key=kind+'|'+id;
+ if(kind!=='book'&&!seen.has(key)){
+  seen.add(key);
+  send(kind,id,audience).then(ok=>{if(!ok)seen.delete(key)});
+ }
+}
 function flush(){
  if(audience===null||document.visibilityState!=='visible')return;
- for(const [key,[kind,id]] of pending){
-  if(!audience)note(kind,'Editor account excluded');
-  else {
-  note(kind,audience==='out'?'Sending signed-out count':'Sending signed-in count');
-  fetch(endpoint+'/count',{method:'POST',mode:'cors',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',keepalive:true,body:[kind,audience,id].join('|')})
-    .then(r=>note(kind,r.status===204?'Accepted by Cloudflare':'Server response '+r.status))
-    .catch(()=>note(kind,'Network request failed or blocked'));
-  }
-  seen.add(key);
+ const epoch=generation;
+ for(const [kind,id] of pending.values()){
+  if(!audience){note(kind,'Editor account excluded');continue}
+  const run=()=>record(kind,id,epoch);
+  queue=queue.then(()=>navigator.locks?navigator.locks.request('dh-visit',run):run()).catch(()=>note(kind,'Counting unavailable'));
  }
  pending.clear();
 }
@@ -41,13 +86,10 @@ export async function identify(user){
 }
 export function count(kind,id=''){
  if(!endpoint||location.origin!=='https://thehummingbirds.net')return;
- if(navigator.globalPrivacyControl)return note(kind,'Global Privacy Control enabled');
- if(navigator.doNotTrack==='1')return note(kind,'Do Not Track enabled');
- if(navigator.webdriver)return note(kind,'Automated browser excluded');
+ const reason=exclusion();
+ if(reason)return note(kind,reason);
  if(audience===null)note(kind,'Waiting for sign-in check');
  else if(document.visibilityState!=='visible')note(kind,'Waiting for visible tab');
- const key=kind+'|'+id;
- if(!seen.has(key))pending.set(key,[kind,id]);
- flush();
+ pending.set(kind+'|'+id,[kind,id]);flush();
 }
 document.addEventListener('visibilitychange',flush);

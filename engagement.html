@@ -5,7 +5,7 @@
 <main><header><a href="https://thehummingbirds.net/">← Daily Hummingbird</a><small>EDITOR’S NOTEBOOK · PUBLISHED STORIES</small></header>
 <h1>Engagement</h1><div class="bar"><b>Reader activity · Private</b><button id="reloadCounts">Refresh activity</button></div>
 <p id="message" role="status">Sign in through the notebook to see private activity.</p><div id="activity"></div>
-<p class="hint">Each action counts once per published story per page load. Reloading starts a new visit. Counts can include automated traffic and miss blocked requests. Signed-in editor accounts are excluded.</p><hr><h2>Published contributions · Public archive</h2><p id="status" role="status"></p>
+<p class="hint">Visits are estimated per browser after 30 minutes of inactivity. Refreshing or opening another tab within a visit adds no visit. One reader can visit several times or use several devices. Story actions count once per story per page load within a visit. Until the change on 19 December 2026, each notebook load counted separately. Counts can include automated traffic and miss blocked requests. Signed-in editor accounts are excluded.</p><hr><h2>Published contributions · Public archive</h2><p id="status" role="status"></p>
 <div class="bar"><label>Published in<select id="period"><option value="0">Full archive</option><option value="7">Latest 7 days</option><option value="30">Latest 30 days</option></select></label><label>Topic<select id="topic"></select></label><button id="refresh">Refresh from public archive</button></div>
 <div class="tiles" id="tiles"></div><div class="grid">
 <section><h2>Reflections by publication week</h2><div class="keys" id="legend"></div><div id="trend"></div><small>Weeks start on Monday. Each reflection is grouped with its story’s publication date.</small><details><summary>Weekly figures</summary><div id="week"></div></details></section>
@@ -112,7 +112,7 @@ async function load(user){
  if(run!==serial)return;
  $('message').textContent=enabled?'Last 30 days ending '+date(day)+' · London time':'Collection paused';
  if(!results.length){$('message').textContent+=' · No activity recorded yet.';return}
- const kinds={book:'Notebook opens',story:'Stories opened',reflection:'Reflections opened',source:'Explore Further clicks'};
+ const kinds={book:'Visits',story:'Stories opened',reflection:'Reflections opened',source:'Explore Further clicks'};
  const total=(rows,a)=>sum(rows.filter(x=>!a||x.audience===a),x=>x.n);
  const group=(label,rows)=>({label,a:total(rows,'in'),b:total(rows,'out')});
  const entries=Object.entries(kinds).map(([k,label])=>group(label,results.filter(x=>x.kind===k)));
@@ -121,7 +121,7 @@ async function load(user){
  return group(date(d),results.filter(x=>x.day===d&&x.kind==='book'));
  });
  const stories=[...new Set(results.map(x=>x.story).filter(Boolean))].map(id=>group(data.find(x=>x.id===id)?.title||id,results.filter(x=>x.story===id&&x.kind==='story'))).filter(x=>x.a+x.b).sort((x,y)=>y.a+y.b-x.a-x.b).slice(0,10);
- $('activity').innerHTML='<div class="tiles">'+entries.map(r=>tile(r.a+r.b,r.label)).join('')+'</div><div class="keys">'+key('Signed in','Signed out')+'</div><div class="grid"><section><h2>Daily notebook opens</h2>'+bars(daily)+'</section><div><section><h2>Activity by action</h2>'+bars(entries)+'</section><section><h2>Most opened stories</h2>'+(bars(stories)||'No published stories opened yet.')+'</section></div></div>';
+ $('activity').innerHTML='<div class="tiles">'+entries.map(r=>tile(r.a+r.b,r.label)).join('')+'</div><div class="keys">'+key('Signed in','Signed out')+'</div><div class="grid"><section><h2>Daily visits</h2>'+bars(daily)+'</section><div><section><h2>Activity by action</h2>'+bars(entries)+'</section><section><h2>Most opened stories</h2>'+(bars(stories)||'No published stories opened yet.')+'</section></div></div>';
  }catch(e){if(run===serial)$('message').textContent=e.message}
 }
 onAuthStateChanged(auth,load);

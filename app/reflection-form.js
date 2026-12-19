@@ -248,7 +248,7 @@ async function connect(){
     const a=app.initializeApp(firebaseConfig), authentication=auth.getAuth(a), firestore=db.getFirestore(a);
     setupSignIn(auth,authentication);
     auth.onAuthStateChanged(authentication,async u=>{
-      import('./engagement.js?v=2').then(m=>m.identify(u)).catch(()=>window.dhCountCheck?.('Account','Status unavailable'));
+      import('./engagement.js?v=3').then(m=>m.identify(u)).catch(()=>window.dhCountCheck?.('Account','Status unavailable'));
       const generation=++checkGeneration;
       if(user&&user.uid!==u?.uid)form.reset();
       user=u;byline='';approval=null;authReady=true;checkedContribution=null;++contributionGeneration;clearPreview();showAccount();
