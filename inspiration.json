@@ -1,5 +1,45 @@
 [
   {
+    "id": "sperm-whale-phonetic-alphabet",
+    "date": "2026-12-19",
+    "title": "The hidden alphabet of sperm whales",
+    "summary": "In May 2024, researchers from MIT and Project CETI (the Cetacean Translation Initiative) published a study revealing that sperm whale communication is considerably more sophisticated than previously understood.\n\nSperm whales communicate using codas — short sequences of clicking sounds. By analysing 8,719 codas recorded from whales in the Eastern Caribbean, researchers identified four distinct features of their communication, borrowing terminology from music:\n\n• Rhythm: the pattern of intervals between clicks.\n• Tempo: the overall speed of the sequence.\n• Rubato: subtle variations in timing during a conversation.\n• Ornamentation: additional clicks introduced into a sequence.\n\nThese features can be combined to produce a much larger repertoire of distinguishable sounds than scientists had previously recognised.\n\nPart of the breakthrough came from examining the clicks in their conversational context, rather than treating each sequence as an isolated observation. Variations that might previously have been dismissed as noise appeared to be deliberately produced and sometimes imitated by other whales.\n\nThe researchers describe this system as a sperm whale phonetic alphabet. Although we still do not know what most of these sequences mean, the discovery provides a new foundation for attempting to understand communication between another intelligent species.",
+    "thoughts": "I'm torn between thinking this is a fascinating example of something that machine learning approaches (and interdisciplinary research) can help us as humanity achieve, and wondering what the implications might be (good or bad) for the whales of humans being able to communicate with them.",
+    "tags": [
+      "communication",
+      "nature",
+      "artificial intelligence",
+      "scientific discovery",
+      "interdisciplinary research"
+    ],
+    "source": "https://news.mit.edu/2024/csail-ceti-explores-sperm-whale-alphabet-0507",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Sperm_whale_mother_with_calf.jpg?width=1400",
+    "image_credit": "Gabriel Barathieu / Réunion Underwater Photography · Sperm whale mother with calf, off Mauritius · Wikimedia Commons · CC BY-SA 2.0 (illustrative photograph, not from the Caribbean study)",
+    "image_credit_url": "https://commons.wikimedia.org/wiki/File:Sperm_whale_mother_with_calf.jpg",
+    "image_license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "image_status": "licensed",
+    "discovery": "One of the most interesting aspects of this discovery is that the researchers uncovered greater complexity in whale communication by paying attention to the context in which sounds were produced. What might have appeared to be random variation when examined in isolation became meaningful when considered as part of a conversation.\n\nIt raises a broader question about how we recognise intelligence in forms unfamiliar to us. Our understanding of other species is inevitably shaped by the characteristics we have learnt to associate with human intelligence.\n\nThere is also an intriguing reversal in the role of artificial intelligence. Much of its development has focused on teaching machines to communicate with us. Here, it is being used to help us understand communication that has evolved entirely independently of humans.\n\nPerhaps one of the most profound applications of AI will be not in extending our own voice, but in helping us become better listeners.",
+    "sources": [
+      {
+        "label": "Exploring the mysterious alphabet of sperm whales — MIT News",
+        "url": "https://news.mit.edu/2024/csail-ceti-explores-sperm-whale-alphabet-0507"
+      },
+      {
+        "label": "Listen to the Whales — Project CETI",
+        "url": "https://listen.projectceti.org/"
+      },
+      {
+        "label": "Harvard Researchers on Speaking to Whales — Harvard Magazine",
+        "url": "https://www.harvardmagazine.com/harvard-researchers-language-of-whales"
+      },
+      {
+        "label": "Contextual and combinatorial structure in sperm whale vocalisations — Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-024-47221-8"
+      }
+    ],
+    "reflections": []
+  },
+  {
     "id": "chicago-food-inspection-forecasting",
     "date": "2026-12-18",
     "title": "What Chicago learned by reordering food inspections",
