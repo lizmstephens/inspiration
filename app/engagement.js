@@ -1,5 +1,5 @@
 // No persistent identifiers. This set lasts only until the document unloads.
-const endpoint='';
+const endpoint='https://hummingbird-counts.elisabethmstephens.workers.dev';
 const owners=['7a9e188b3092d6620e2f14e2731eeb10d8b304b85d6468a5015cc5db1c00e057','82300c1c724c2a70d4194488e0eb781d3d6bb56f93827c1aba678a3be51ee82b'];
 export async function editor(user){
  if(!user?.email)return false;
