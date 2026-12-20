@@ -277,7 +277,7 @@ async function readOwnReflection(b,uid,email,id){
   const m=mirror.exists()?mirror.data():null;
   const r=request.exists()?request.data():null;
   if(r&&(!m||r.submittedAt?.toMillis?.()>(m.appRevisionAt?.toMillis?.()||0))){
-    return {reflection:r.reflection,name:r.name,status:'Needs Review',pending:true};
+    return {reflection:r.reflection,name:r.name,status:'Pending',pending:true};
   }
   return m;
 }
@@ -360,12 +360,12 @@ form.addEventListener('submit',async e=>{
     const savedItem=previews.find(item=>item.id===story.id);
     if(savedItem){
       savedChecks.set(savedItem,Promise.resolve(true));
-      // A submission awaiting review is not yet part of the approved total.
+      // A submission awaiting synchronisation is not yet part of the approved total.
       savedItem.awaitingReview=true;
     }
     if(preview?.id===story.id)previewContributed=true;
     paintLanding();
-    setStatus('Thank you! Your Independent Reflection is saved for review. You can revise it until publication.');
+    setStatus('Thank you! Your Independent Reflection has been saved. We’ll check it automatically and flag any concerns for review. You can revise it until publication.');
   }catch(e){setStatus('Your contribution could not be submitted. Your text is still here; please try again.')}
   finally{busy=false;form.querySelector('button[type=submit]').disabled=false}
 });

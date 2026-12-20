@@ -76,9 +76,10 @@ function syncHummingbirdContributions() {
         existing.values[7]=new Date(submitted);
         return;
       }
+      const validation = dhcValidateReflection(v.reflection);
       const values = [
         new Date(submitted),dhcSafe(person.name),dhcSafe(id),dhcSafe(v.reflection),
-        'Needs Review','Submitted or revised via Hummingbird app',
+        validation.status,validation.notes || 'Submitted or revised via Hummingbird app',
         existing ? existing.values[6] : '',new Date(submitted)
       ];
       if (existing) {
@@ -229,4 +230,50 @@ function dhcReconcile(group, desired) {
     const path=k.slice(prefix.length);
     if (!desired.has(path)) {dhcApi(path,'delete');props.deleteProperty(k);}
   });
+}
+
+// Keep aligned with dhValidateReflection in the email project.
+function dhcValidateReflection(reflection) {
+
+  const text = String(reflection || '').trim();
+  const warnings = [];
+
+  if (!text) {
+    warnings.push('Empty reflection');
+  }
+
+  // Email addresses.
+  if (/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i.test(text)) {
+    warnings.push('Contains an email address');
+  }
+
+  // Telephone numbers, including UK and international formats.
+  if (/(?:\+?\d[\d\s().-]{8,}\d)/.test(text)) {
+    warnings.push('Possible telephone number');
+  }
+
+  // Common automatic email signatures.
+  if (/sent from my (iphone|ipad|android|mobile)/i.test(text)) {
+    warnings.push('Possible automatic email signature');
+  }
+
+  // Common sign-offs at the end of an email.
+  if (/(?:^|\n)\s*(kind regards|best regards|warm regards|regards|cheers|sincerely|many thanks)[,!]?\s*$/im.test(text)) {
+    warnings.push('Possible email sign-off');
+  }
+
+  // Email headers or quoted-message markers.
+  if (/(?:^|\n)\s*(from:|to:|subject:|sent:|on .+wrote:|>)/im.test(text)) {
+    warnings.push('Possible quoted email content');
+  }
+
+  // Unusually long responses.
+  if (text.length > 1500) {
+    warnings.push('Unusually long reflection');
+  }
+
+  return {
+    status: warnings.length ? 'Needs Review' : 'Approved',
+    notes: warnings.join('; ')
+  };
 }
