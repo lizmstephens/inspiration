@@ -18,13 +18,33 @@
 <p>Daily emails are optional and based on consent. I record delivery information and preferences. Account and request confirmations are separate. I rely on consent to publish your voluntary reflections and profile. You can withdraw it at any time without affecting earlier lawful use.</p>
 <p>A reflection submitted through the app or in reply to a discovery may appear publicly with your contributor byline. An approved profile can include your name, picture, background, nationality and LinkedIn link after publication of a reflection. Sign-in addresses are kept out of public bylines. Leave out personal contact details, sensitive information and other people’s private details.</p>
 <p>Suggested links are associated with your account for editorial review. AI may help assess the public link. Please submit only public URLs without private tokens or personal information.</p>
+<h2 id="counts">Website statistics</h2>
+<p>I use <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a> to see overall visits and page performance so I can improve the notebook. It uses no tracking cookies or fingerprinting. Cloudflare processes your IP address to handle the request. I receive aggregate figures.</p>
+<p><label><input type="checkbox" id="skipStats"> Exclude this browser from statistics</label> <small id="statsStatus" role="status"></small></p>
+<script>
+(()=>{
+ const box=document.getElementById('skipStats'),status=document.getElementById('statsStatus');
+ function paint(){
+  try{
+   box.disabled=!!navigator.globalPrivacyControl||navigator.doNotTrack==='1';
+   box.checked=box.disabled||localStorage.getItem('dh-count-choice')==='off';
+   status.textContent=box.disabled?'Your browser privacy settings already exclude you.':'Changes apply next time you load the notebook.';
+  }catch{box.disabled=box.checked=true;status.textContent='Statistics are off because storage is unavailable.'}
+ }
+ box.onchange=()=>{
+  try{localStorage.setItem('dh-count-choice',box.checked?'off':'allow');paint()}
+  catch{paint();status.textContent='Could not save this choice.'}
+ };
+ window.addEventListener('pageshow',paint);window.addEventListener('storage',paint);paint();
+})();
+</script>
 <h2>Where information goes</h2>
 <p>Firebase handles sign-in through Google or a one-time email link, as well as private submissions and choices. If you request a link, Firebase uses your email address to deliver it. Signing in does not subscribe you to daily emails. Gmail, Sheets and Apps Script handle email and editorial records, including message identifiers, timestamps, review notes and processing logs. GitHub hosts the public notebook and its version history. The site uses browser storage for sign-in. Hosting and image providers such as Wikimedia may receive your IP address and browser information when you read a page.</p>
 <p>If you turn on notifications, Firebase stores a device messaging token, account ID, email, choices and update time. Google Firebase Cloud Messaging and your browser’s push service deliver alerts. Published titles may appear on your lock screen. Preview alerts contain no unpublished story text. Signing out leaves alerts enabled. Switch both alerts off in Preferences on each device to remove its registration, or contact Liz if you lose access.</p>
 <p>Providers may process data outside the UK, including in the US. I am reviewing the transfer arrangements for each service. Contact me for current details or copies of applicable safeguards. See <a href="https://firebase.google.com/support/privacy">Firebase privacy</a>, <a href="https://policies.google.com/privacy">Google privacy</a> and <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy</a>.</p>
 <h2>How long I keep information</h2>
 <p>I keep account details while needed for membership. My review schedule covers inactive accounts annually and unpublished material after 90 days. These are review points, not automatic deletion dates. I keep published work until withdrawn or no longer needed. I may keep limited records to honour an opt-out or handle a dispute. Earlier versions, copies held by readers, search results and backups may remain after a page changes.</p>
-<p id="counts">The previous Cloudflare counter keeps daily totals for 30 days. Older totals are cleared daily.</p>
+<p>The previous Cloudflare counter keeps daily totals for 30 days. Older totals are cleared daily.</p>
 <h2>Your rights</h2>
 <p>You can ask for access, correction, deletion, restriction or a portable copy where applicable. You can object to processing based on legitimate interests and stop direct marketing at any time. I normally respond to rights requests within one month. You may <a href="https://ico.org.uk/make-a-complaint/">complain to the UK Information Commissioner’s Office</a>.</p>
 <footer><a href="./">Back to the notebook</a><a href="preferences.html">Preferences</a></footer></main></html>

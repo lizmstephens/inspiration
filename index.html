@@ -2768,4 +2768,19 @@ html.dh-can-install #book .dh-mobile-install{display:block;text-align:center;fon
  }
 })();
 </script>
+<!-- Cloudflare Web Analytics: exclude account links and respect browser choices. -->
+<script>
+(()=>{
+ if(location.hostname!=='thehummingbirds.net'||location.hash||
+    (location.search&&!/^\?id=[a-z0-9_-]+$/i.test(location.search)))return;
+ try{
+  if(navigator.globalPrivacyControl||navigator.doNotTrack==='1'||localStorage.getItem('dh-count-choice')==='off')return;
+ }catch{return}
+ const beacon=document.createElement('script');
+ beacon.type='module';
+ beacon.src='https://static.cloudflareinsights.com/beacon.min.js';
+ beacon.dataset.cfBeacon='{"token":"75419ceb9fef421ab657f2d53f3586e3"}';
+ document.body.append(beacon);
+})();
+</script>
 </body></html>
