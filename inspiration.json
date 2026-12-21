@@ -1,5 +1,47 @@
 [
   {
+    "id": "project-premortem",
+    "date": "2026-12-21",
+    "title": "Imagining failure before it happens",
+    "summary": "In 1989, psychologists Deborah Mitchell, Jay Russo and Nancy Pennington investigated how people explain possible future events. They explored prospective hindsight: asking people to imagine that an outcome has already happened and then explain it.\n\nDecision researcher Gary Klein subsequently turned this approach into a practical exercise for project teams. In his 2007 Harvard Business Review article, he describes a premortem, a meeting held before a project begins rather than after it ends.\n\nParticipants imagine that their project has gone disastrously wrong. Each privately writes down plausible reasons for the failure, before the group shares and discusses them.\n\nThe imagined outcome gives participants permission to explore problems that might otherwise be uncomfortable to raise. The team can then change its plans while there is still an opportunity to do so.",
+    "thoughts": "",
+    "tags": [
+      "decision-making",
+      "psychology",
+      "risk",
+      "planning",
+      "collaboration"
+    ],
+    "source": "https://hbr.org/2007/09/performing-a-project-premortem",
+    "image": "",
+    "image_credit": "",
+    "image_credit_url": "",
+    "image_license_url": "",
+    "image_status": "placeholder",
+    "discovery": "An interesting feature of the premortem is that it changes the social cost of expressing doubt. Saying that a colleague's plan might fail can sound like opposition; explaining an imagined failure becomes a contribution to a shared exercise.\n\nIn emergency planning, an analogous exercise might begin not with a forecast of a flood but with an imagined account from a household that received the warning and was nevertheless unable to reach safety. Working backwards from that account could uncover obstacles that are absent from the usual list of operational risks.\n\nThe approach also has a limitation: plausible explanations are not necessarily likely explanations. A team might produce a compelling story about failure and devote disproportionate resources to it. There is value in separating the creative exercise of generating explanations from the subsequent task of evaluating evidence for them.\n\nI wonder whether the same technique could help teams discover neglected possibilities for success, by imagining an unusually good outcome and asking what made it possible.",
+    "sources": [
+      {
+        "label": "Performing a Project Premortem — Gary Klein, Harvard Business Review",
+        "url": "https://hbr.org/2007/09/performing-a-project-premortem"
+      },
+      {
+        "label": "Back to the future: Temporal perspective in the explanation of events — Mitchell, Russo and Pennington (1989)",
+        "url": "https://onlinelibrary.wiley.com/doi/10.1002/bdm.3960020103"
+      },
+      {
+        "label": "The pre-mortem: failure before it happens — Stiven Catalyst",
+        "url": "https://stivencatalyst.com/magazine/management-review-nr-44.html"
+      }
+    ],
+    "reflections": [
+      {
+        "name": "Liz",
+        "text": "We've been thinking a lot about scenario exercises in our work, but this offers a different approach, starting with an outcome (in this case a bad one) and working out how this happened. I ran this approach at a recent strategic meeting and people offered really diverse perspectives on what could lead to failure, which gave us lots of imaginative talking points.",
+        "approved": true
+      }
+    ]
+  },
+  {
     "id": "wipp-long-term-warning",
     "date": "2026-12-20",
     "title": "The warning that needs to last 10,000 years",
