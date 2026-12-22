@@ -1,5 +1,60 @@
 [
   {
+    "id": "floodnet-nyc",
+    "date": "2026-12-22",
+    "title": "Measuring floods one street at a time",
+    "summary": "Flooding can vary substantially from one street to the next, even within the same neighbourhood. Conventional river gauges and rainfall observations cannot tell residents exactly how deep water is outside their homes.\n\nFloodNet, a collaboration between researchers at New York University and the City University of New York, municipal agencies and communities, grew partly out of residents' efforts to document local flooding through photographs.\n\nThe project developed inexpensive solar-powered sensors that use ultrasound to measure the distance to the ground or water surface. Mounted above streets, they automatically report changes in water depth without taking photographs or collecting identifying information.\n\nResidents can suggest locations for sensors alongside the use of flood hazard maps and practical installation criteria. A 2024 research paper described 87 installed sensors and measurements of flooding from intense rain, tides and storm surge.\n\nThe observations are available through an online dashboard and public data downloads; hardware designs and processing software are also shared.",
+    "thoughts": "",
+    "tags": [
+      "citizen science",
+      "flooding",
+      "open data",
+      "sensors",
+      "community participation"
+    ],
+    "source": "https://www.floodnet.nyc/about",
+    "image": "",
+    "image_credit": "",
+    "image_credit_url": "",
+    "image_license_url": "",
+    "image_status": "placeholder",
+    "discovery": "There is a difference between measuring an environmental process where it is convenient to observe and measuring it where its consequences are experienced. A river gauge might provide excellent information about a river while telling a shopkeeper relatively little about the depth of water at the entrance to their business.\n\nFloodNet combines model-based information about likely flooding with residents' suggestions about where to measure it. I wonder whether those suggestions could themselves become a valuable dataset: locations nominated repeatedly but absent from a flood hazard map might reveal a weakness in the map or a difference between scientific and community definitions of risk.\n\nAs with citizen science initiatives, coverage matters. A network that expands through requests might disproportionately serve neighbourhoods with the resources and confidence to advocate for themselves.\n\nA productive design might therefore reserve some sensors for places where the absence of information is greatest, rather than simply where demand for information is most visible.",
+    "sources": [
+      {
+        "label": "FloodNet NYC — the story of the project",
+        "url": "https://www.floodnet.nyc/about"
+      },
+      {
+        "label": "Sensors and Data — how FloodNet works",
+        "url": "https://www.floodnet.nyc/methodology"
+      },
+      {
+        "label": "FloodNet live street-flooding dashboard",
+        "url": "https://dataviz.floodnet.nyc"
+      },
+      {
+        "label": "Low-cost ultrasonic sensors for real-time street-level floods — research paper (2024)",
+        "url": "https://doi.org/10.1029/2023WR036806"
+      },
+      {
+        "label": "FloodNet street flooding events — public dataset",
+        "url": "https://catalog.data.gov/dataset/floodnet-street-flooding-events-measured-by-floodnet-sensors"
+      }
+    ],
+    "reflections": [
+      {
+        "name": "Janot",
+        "text": "Great example of a sort of hybrid crowd-sourcing, using suggestions ‘from \nthe street’ for placement of flood sensors…But it would be So Simple to run \nthe water level data through a machine learning algorithm to produce \nlocalized flood risk forecasts when levels are rising — can’t help but \nwonder why has this step not been taken?\n:) Janot\nSent from Janot’s iPhone",
+        "approved": true
+      },
+      {
+        "name": "Liz",
+        "text": "It's fantastic to be able to access and explore the data, looking at how rainfall translates into water level, which is far more impact-linked than the rainfall itself. It really shows how localised surface water flooding can be, even in response to the same rainfall driver. I can see the potential of using the datasets for student research projects. \n\nHowever, my immediate thought was around whether these approaches would work in other urban contexts, or at least, how we enable local communities to take and feel ownership over them so that they are seen as part of community resilience rather than as a[nother] way they are being monitored.",
+        "approved": true
+      }
+    ]
+  },
+  {
     "id": "project-premortem",
     "date": "2026-12-21",
     "title": "Imagining failure before it happens",
