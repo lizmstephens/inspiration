@@ -1,5 +1,61 @@
 [
   {
+    "id": "tornado-cry-wolf",
+    "date": "2026-12-23",
+    "title": "Do false warnings really make people stop listening?",
+    "summary": "Weather warning systems often operate on an uncomfortable assumption: if too many warnings turn out to be false alarms, people will stop responding.\n\nIn 2019, researchers examined this supposed cry-wolf effect by comparing survey responses from people in the southeastern United States with historical records of tornado warnings in their counties.\n\nThey distinguished the proportion of warnings that were not verified by tornado observations from people's own estimates of how often warnings were wrong.\n\nThe results challenged a simple story about warning fatigue. Respondents who perceived more false alarms were more likely, not less likely, to say they took protective action. The findings did not establish that false alarms cause better behaviour; the study relied on reported responses and observational associations.\n\nOther research, including a 2009 analysis of tornado casualties, has raised concerns about false alarms. The evidence therefore depends in part on what is measured: actual outcomes, reported actions, or perceptions of warning accuracy.",
+    "thoughts": "",
+    "tags": [
+      "warning systems",
+      "risk communication",
+      "uncertainty",
+      "behaviour",
+      "meteorology"
+    ],
+    "source": "https://journals.ametsoc.org/view/journals/wcas/11/3/wcas-d-18-0080_1.xml",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/TORUS_tornado.jpg?width=1200",
+    "image_credit": "NOAA National Severe Storms Laboratory · tornado near Farnam, Nebraska, 17 May 2019 (illustrative, not the study location) · Wikimedia Commons · US public domain",
+    "image_credit_url": "https://commons.wikimedia.org/wiki/File:TORUS_tornado.jpg",
+    "image_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "image_status": "licensed",
+    "discovery": "A forecaster and a member of the public may experience the same warning as two different events. To the forecaster, an unverified tornado warning is an entry in a contingency table. To a family that sheltered, it might be a successful rehearsal, an inconvenience, or an experience of having been looked after.\n\nThose experiences have different implications for future decisions. A warning that costs someone an hour at home is not equivalent to one that causes a worker to lose a day's pay. Treating all false alarms as interchangeable obscures these differences.\n\nI am reminded of medicine, where a negative result after a screening test does not necessarily undermine trust in the clinician who recommended it. The patient may understand that the test was justified given the information available at the time.\n\nPerhaps evaluations of warnings need to distinguish between the scientific quality of predictions, people's understanding of uncertainty and the actual cost of acting. Each could be improved through different interventions.",
+    "sources": [
+      {
+        "label": "Cry Wolf Effect? Public responses to tornado alerts — Weather, Climate, and Society (2019)",
+        "url": "https://journals.ametsoc.org/view/journals/wcas/11/3/wcas-d-18-0080_1.xml"
+      },
+      {
+        "label": "Open copy of the 2019 study — NOAA Institutional Repository",
+        "url": "https://repository.library.noaa.gov/view/noaa/52390"
+      },
+      {
+        "label": "Tornadoes, Social Science, and the False Alarm Effect (2015)",
+        "url": "https://journals.ametsoc.org/abstract/journals/wcas/7/4/wcas-d-14-00052_1.xml"
+      },
+      {
+        "label": "False Alarms, Tornado Warnings, and Tornado Casualties (2009)",
+        "url": "https://journals.ametsoc.org/view/journals/wcas/1/1/2009wcas1005_1.xml"
+      }
+    ],
+    "reflections": [
+      {
+        "name": "Erin",
+        "text": "I wonder how useful it is to ask people what they will do in a hypothetical\nsituation. Seems unlikely to be a good indication of their behavior in a\nreal situation.",
+        "approved": true
+      },
+      {
+        "name": "Liz",
+        "text": "This counter-intuitive result is fascinating, but I suspect very dependent on the context and how the questions are asked. For example, a person's definition of a false alarm might be very different from the technical definition. Here, they count it as a false alarm if a tornado occurs in a different county. I remember cyclone Chido which was forecasted at one point to hit the very north of Madagascar. The Red Cross took action, only for the storm to miss them and go on to devastate Mayotte instead. I don't think the Red Cross viewed that as a 'false' alarm, because it was still an impactful storm.",
+        "approved": true
+      },
+      {
+        "name": "Sayanti",
+        "text": "Makes me think of my notorious weather app which often gives inaccurate\nforecasts for Berlin, but I nevertheless religiously look at it and prepare\naccordingly.",
+        "approved": true
+      }
+    ]
+  },
+  {
     "id": "floodnet-nyc",
     "date": "2026-12-22",
     "title": "Measuring floods one street at a time",
