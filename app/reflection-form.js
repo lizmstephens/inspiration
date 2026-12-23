@@ -26,10 +26,23 @@ function countdown(day,now=new Date()){
   if(!Number.isInteger(remaining))return 'Date to be confirmed';
   return remaining<=0?'Ready for publication':remaining===1?'1 day to go':remaining+' days to go';
 }
+function rankedQueue(items,now=Date.now()){
+  if(!items.every(x=>Number.isFinite(x.openedAt)))return items.map(item=>({item}));
+  return items.map(item=>{
+    const days=Math.max(0,Math.ceil((item.openedAt+5*86400000-now)/86400000));
+    const score=item.rankCount;
+    const ready=!days&&score>0;
+    const label=days?days+(days===1?' day to go':' days to go'):
+      ready?'Ready for publication':score===0?'Awaiting reflections':'Checking reflections';
+    return {item,score,days,ready,label};
+  }).sort((a,b)=>Number(b.ready)-Number(a.ready)||
+    (a.ready?b.score-a.score:a.days-b.days)||a.item.openedAt-b.item.openedAt);
+}
 function refreshCountdowns(){
-  document.querySelectorAll('[data-dh-queue] time').forEach(time=>{
-    time.textContent=countdown(time.dateTime);
-  });
+  if(document.hidden||!previews.length)return;
+  const rows=rankedQueue(previews);
+  const visible=[...document.querySelectorAll('[data-dh-queue] time')];
+  if(visible.some((el,i)=>el.textContent!==(rows[i%rows.length].label||countdown(el.dateTime))))paintLanding();
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshCountdowns()});
 setInterval(refreshCountdowns,60000);
@@ -66,9 +79,10 @@ async function loadCounts(b,generation){
   try{
     const snapshot=await b.db.getDocFromServer(b.db.doc(b.firestore,'previewStats','current'));
     if(generation!==previewGeneration||!snapshot.exists())return;
-    const counts=snapshot.data().counts;
+    const {counts,ranking}=snapshot.data();
     for(const item of previews){
-      const n=counts?.[item.id];
+      const n=counts?.[item.id], score=ranking?.[item.id];
+      if(Number.isSafeInteger(score)&&score>=0)item.rankCount=score;
       if(Number.isSafeInteger(n)&&n>=0)item.reflectionCount=n;
     }
     paintLanding();
@@ -127,15 +141,16 @@ function paintLanding(){
     heading.hidden=false;
     if(!valid)return;
     heading.textContent="Collective Explorations";
-    for(const item of previews){
+    let position=0;
+    for(const {item,label,ready} of rankedQueue(previews)){
       const button=document.createElement('button');
       button.type='button';
       button.className='dh-row';
       button.dataset.previewId=item.id;
       const date=document.createElement('time'),title=document.createElement('strong');
-      date.dateTime=item.date;
-      date.textContent=countdown(item.date);
-      title.textContent=item.title;
+      date.dateTime=label?new Date(item.openedAt+5*86400000).toISOString():item.date;
+      date.textContent=label||countdown(item.date);
+      title.textContent=(ready?++position+'. ':'')+item.title;
       const total=document.createElement('small');
       const n=item.reflectionCount;
       const known=Number.isSafeInteger(n)&&n>=0;
@@ -166,6 +181,13 @@ document.addEventListener('dh:landing-rendered',event=>{
   connect().catch(()=>{landingStatus='Sign-in is temporarily unavailable. Please reload to try again.';paintLanding()});
 });
 let warming;
+// Refresh a notebook left open across the daily selection.
+let lastQueueRead=0;
+function refreshQueue(){
+  if(!document.hidden && approval===true && !dialog.open && Date.now()-lastQueueRead>=900000)loadPreview();
+}
+document.addEventListener('visibilitychange',refreshQueue);
+setInterval(refreshQueue,900000);
 function warmPreview(){
   if(warming?.uid===user?.uid && warming.generation===previewGeneration)return;
   const pending=loadPreview();
@@ -174,6 +196,7 @@ function warmPreview(){
 }
 async function loadPreview(selectedId){
   if(approval!==true||!user)return null;
+  lastQueueRead=Date.now();
   const generation=++previewGeneration;
   const uid=user.uid;
   try{
