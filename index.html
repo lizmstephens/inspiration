@@ -2113,6 +2113,18 @@ body{
 #book .bird-cutout .page-logo.dh-original-perched{display:block;position:static!important;width:96.75px!important;height:132.75px!important;mix-blend-mode:normal;opacity:1!important}
 @media(max-width:700px){#book .bird-cutout .page-logo.dh-original-perched{width:78.75px!important;height:108px!important}}
 </style>
+<style>
+/* Trace the leather inside the two 1536 × 1024 images, independently of the pages. */
+.stage .open-leather, .stage .closed-leather {
+ background-image:none!important;
+ filter:drop-shadow(4px 9px 14px rgba(40,24,14,.20))!important;
+}
+.stage .open-leather::before, .stage .closed-leather::before {
+ content:""; position:absolute; inset:0; background:center / 100% 100% no-repeat;
+}
+.stage .open-leather::before { background-image:url('assets/03_open_book.png'); clip-path: inset(18.652344% 15.104167% 18.652344% 25.78125% round 2.34375% / 3.515625%); }
+.stage .closed-leather::before { background-image:url('assets/02_closed_book.png'); clip-path: inset(18.652344% 15.104167% 18.652344% 55.403646% round 2.34375% 2.734375% 2.734375% 2.34375% / 3.515625% 4.101563% 4.101563% 3.515625%); }
+</style>
 </head>
 <body>
 
