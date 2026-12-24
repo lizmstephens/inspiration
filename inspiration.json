@@ -1,5 +1,48 @@
 [
   {
+    "id": "how-complex-systems-fail",
+    "date": "2026-12-24",
+    "title": "How complex systems keep working despite their flaws",
+    "summary": "In 1998, physician and safety researcher Richard Cook wrote a short essay about the nature of failure in complex systems. Its eighteen observations were developed from work on patient safety but have relevance to many other fields.\n\nCook describes systems as continually containing imperfections and hazards. A disaster rarely emerges from a single defect; instead, several weaknesses can combine in an unusual way.\n\nThe people operating a system are also continually adjusting to these imperfections. They are responsible both for doing their ordinary work and for maintaining safety, often under incomplete information and competing demands.\n\nCook questions the usefulness of assigning a single root cause after an accident. Knowing how an incident ended can make earlier decisions look obviously mistaken even though the people making them could not know the outcome.\n\nHis short essay has become widely read in fields including engineering, healthcare and software operations.",
+    "thoughts": "",
+    "tags": [
+      "systems thinking",
+      "safety",
+      "resilience",
+      "uncertainty",
+      "human judgement"
+    ],
+    "source": "https://how.complexsystems.fail/",
+    "image": "",
+    "image_credit": "",
+    "image_credit_url": "",
+    "image_license_url": "",
+    "image_status": "placeholder",
+    "discovery": "If we investigate only the occasions when a complex system fails, we risk mistaking routine imperfections for extraordinary explanations. The same staffing shortage or improvised workaround might have been present on hundreds of days when nothing went wrong.\n\nWhat might we learn from studying the occasions when several things went wrong but the outcome was nevertheless good? In a hospital, that could involve examining a nurse's informal coordination with another ward; in an emergency operation, it might reveal an unofficial route through which an urgent message reached the right person.\n\nSome of these adjustments are invisible to conventional performance measures. A service that consistently meets its targets could be relying on extraordinary efforts by individuals, leaving it vulnerable when those people are unavailable.\n\nThis suggests that an investigation of resilience should be interested in everyday work, including the human effort that compensates for shortcomings in formal systems, rather than reserving its attention exclusively for exceptional failures.",
+    "sources": [
+      {
+        "label": "How Complex Systems Fail — Richard I. Cook's eighteen observations",
+        "url": "https://how.complexsystems.fail/"
+      },
+      {
+        "label": "How Complex Systems Fail — Field Guide to Psychological Safety",
+        "url": "https://explore.psychsafety.com/n/cook-1998/"
+      }
+    ],
+    "reflections": [
+      {
+        "name": "Erin",
+        "text": "Super useful! I wonder what it means to give people contact with the edge\nof the envelope - with failure? Simulations?",
+        "approved": true
+      },
+      {
+        "name": "Liz",
+        "text": "I think the interesting thing is not this initial 'how complex systems fail' piece but the author's thoughts on the 'so what' to do about it. The point around not creating black box models and recognising the critical role that humans have in the process should really be emphasised, especially when there is a push from some to have increasingly more complex impact-based forecasts - for the biggest disasters they are unlikely to work.",
+        "approved": true
+      }
+    ]
+  },
+  {
     "id": "tornado-cry-wolf",
     "date": "2026-12-23",
     "title": "Do false warnings really make people stop listening?",
