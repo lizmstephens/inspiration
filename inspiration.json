@@ -1,5 +1,57 @@
 [
   {
+    "id": "oblique-strategies",
+    "date": "2026-12-25",
+    "title": "The cards that help artists get unstuck",
+    "summary": "In 1975, musician Brian Eno and painter Peter Schmidt published a deck of cards called Oblique Strategies.\n\nBoth had developed ways of escaping familiar habits when their creative work stalled. They brought these ideas together in a deck of short, deliberately open-ended instructions.\n\nA musician who had spent hours attempting to improve a recording could draw a card at random, interrupt the current approach and consider the instruction in the context of the piece. A painter might use the same card to reconsider a composition.\n\nRather than prescribing a solution, the cards introduce an unrelated constraint or change in perspective. Some prompts suggest reconsidering repetition, attending to neglected elements or deliberately changing the approach to a problem.\n\nEno has described using cards in the studio, and various online versions now allow anyone to explore the deck.",
+    "thoughts": "",
+    "tags": [
+      "creativity",
+      "music",
+      "design",
+      "constraints",
+      "problem-solving"
+    ],
+    "source": "https://www.theguardian.com/music/2009/sep/07/oblique-strategies",
+    "image": "",
+    "image_credit": "",
+    "image_credit_url": "",
+    "image_license_url": "",
+    "image_status": "placeholder",
+    "discovery": "Randomness is usually something we try to remove from an analytical process, but Oblique Strategies uses it to select which questions are asked. The artist still decides whether an instruction is useful.\n\nThis distinction could be valuable in research. A team studying the risks associated with a flood might be asked to remove the most prominent feature of its usual map, or to explain the event from the perspective of a transport network rather than a river catchment. Neither is necessarily a better way of representing the problem, but both could reveal assumptions that are difficult to notice while using familiar tools.\n\nThe instruction need not be particularly intelligent for the exercise to work. Much of the creative contribution comes from the person making sense of it.\n\nThat raises a question for AI-assisted brainstorming: could a system sometimes be more useful by selecting a surprising constraint for a human to work with than by supplying a fully formed solution?",
+    "sources": [
+      {
+        "label": "Hey, what's that sound: Oblique Strategies — The Guardian",
+        "url": "https://www.theguardian.com/music/2009/sep/07/oblique-strategies"
+      },
+      {
+        "label": "Brian Eno explains his use of the cards — Keyboard Wizards interview (1985)",
+        "url": "https://www.enoweb.co.uk/interviews/keyb81.html"
+      },
+      {
+        "label": "Explore the cards — online Oblique Strategies collection",
+        "url": "https://oblique.ookb.co/list.html"
+      }
+    ],
+    "reflections": [
+      {
+        "name": "Janot",
+        "text": "The Oblique Strategies cards are intriguing because while not strictly a \ngame, the randomness of the draw, and using cards themselves invokes \ngameplay. It is no *coincidence* that as a species we are wired to love \ngames. What makes a game fun is the challenge: to solve a problem within a \nset of boundary conditions. What makes it even more fun is something game \ndesigners call emergent complexity - the way in which players & game \nelements act & interact, which in so doing reveals something about the \ninner workings of the game as a system - which stimulates the desire to \nlearn more about the system by testing it (Playing with it) to get more of \nthat “Aha!” Feeling: that instant of emotional/cognitive learning. The \ntrick in designing a good game is to strip it down to just the key elements \nrequired for the system dynamic to function. Pattern recognition tells us \nwhen a game plausibly represents reality. The questions players find \nthemselves asking and the consequences of their play choices become inputs \nthat at once disrupt & enhance the game system. As disruption of our status \nquo thinking prompts discovery/learning which shifts our next input to the \ngame (more emerging complexity), we are rewarded with AHa upon AHA. The \nmore we risk, the more we disrupt the status quo, and the more we disrupt, \nthe more that new system dynamics emerge, and as we pressure-test growing \nunderstanding in the game, we push the frontiers of learning.",
+        "approved": true
+      },
+      {
+        "name": "Erin",
+        "text": "Want to give this a try as a facilitated exercise to improve research\ngrants?",
+        "approved": true
+      },
+      {
+        "name": "Liz",
+        "text": "It's interesting that different sectors come up with their own tools for supporting creative / imaginative thinking. I wonder about trying some of these out in a workshop; some won't work, but it would be interesting to know which one sparks a change in direction,",
+        "approved": true
+      }
+    ]
+  },
+  {
     "id": "how-complex-systems-fail",
     "date": "2026-12-24",
     "title": "How complex systems keep working despite their flaws",
