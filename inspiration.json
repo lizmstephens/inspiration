@@ -1,5 +1,52 @@
 [
   {
+    "id": "detroit-desire-lines",
+    "date": "2026-12-26",
+    "title": "The paths that people make for themselves",
+    "summary": "In 2019, researchers Alec Foster and Joshua Newell published a study of the unofficial footpaths of Detroit, Michigan.\n\nKnown as desire lines, these paths emerge when people repeatedly walk across land where no official route exists. They can connect homes, bus stops, shops and other destinations, often through vacant land.\n\nUsing aerial imagery, field observations and conversations with residents, the researchers mapped 5,680 informal paths in the city, totalling approximately 250 kilometres.\n\nIn Detroit's Lower Eastside, they found that the informal network had been shrinking rapidly between 2010 and 2016. Changes in land ownership, development, maintenance and access could alter the routes available to residents.\n\nThe researchers suggested that these paths provide valuable information for planners deciding how vacant land should be redeveloped. The paths are not necessarily suitable for formalisation, but they reveal how residents have been using the existing urban landscape.",
+    "thoughts": "",
+    "tags": [
+      "urban design",
+      "participation",
+      "mobility",
+      "human behaviour",
+      "agency"
+    ],
+    "source": "https://detroit.umich.edu/news-stories/visible-from-outer-space-detroits-unofficial-pathways-could-play-important-role-in-land-redevelopment/",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Desire_Triangle.jpg?width=1200",
+    "image_credit": "Alan Stanton · Desire triangle near Tottenham Hale Station, London (illustrative example, not Detroit) · CC BY-SA 2.0 · Wikimedia Commons",
+    "image_credit_url": "https://commons.wikimedia.org/wiki/File:Desire_Triangle.jpg",
+    "image_license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "image_status": "licensed",
+    "discovery": "Desire lines are an unusually legible form of user feedback. They do not require people to attend a consultation, explain a preference or understand how an urban planning system works. The repeated actions of residents leave a visible trace.\n\nHowever, a desire line represents both a preference and the constraints under which that preference is expressed. A path across vacant land might exist because a formal route is badly designed, or because someone has no other practical option. People who cannot walk across uneven ground are unlikely to leave their preferences in the same way.\n\nThis reminds me of the use of mobile-phone mobility data in disaster risk analysis. Such data can illuminate routes and destinations that a transport model fails to capture, but the people whose movement is least visible may also be those whose needs are least well served.\n\nPerhaps informal patterns are most useful when treated as the beginning of a conversation about design, rather than as instructions for what the design should become.",
+    "sources": [
+      {
+        "label": "Visible from outer space: Detroit's unofficial pathways — University of Michigan",
+        "url": "https://detroit.umich.edu/news-stories/visible-from-outer-space-detroits-unofficial-pathways-could-play-important-role-in-land-redevelopment/"
+      },
+      {
+        "label": "Detroit's lines of desire: Footpaths and vacant land in the Motor City — original study",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0169204619304906"
+      },
+      {
+        "label": "Research summary — University of Michigan Center for Sustainable Systems",
+        "url": "https://css.umich.edu/publications/research-publications/detroits-lines-desire-footpaths-and-vacant-land-motor-city"
+      }
+    ],
+    "reflections": [
+      {
+        "name": "Sayanti",
+        "text": "interesting. I wonder how many animal kingdom paths like these exist that\nwe have no clue about and have destroyed.",
+        "approved": true
+      },
+      {
+        "name": "Liz",
+        "text": "I love spotting desire lines. They're talked about as an act of civil disobedience but I see them as an example of where the urban landscape hasn't properly taken people's needs into account. I can relate it to early warning systems development - people want to create new tools and platforms, but very often the early warning that gets used is the one shared through existing channels.",
+        "approved": true
+      }
+    ]
+  },
+  {
     "id": "oblique-strategies",
     "date": "2026-12-25",
     "title": "The cards that help artists get unstuck",
