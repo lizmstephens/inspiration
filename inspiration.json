@@ -1,5 +1,57 @@
 [
   {
+    "id": "interactional-expertise",
+    "date": "2026-12-27",
+    "title": "Can you speak a discipline without practising it?",
+    "summary": "Sociologist Harry Collins spent decades studying the community of physicists investigating gravitational waves. He became interested in a form of expertise that did not fit neatly into conventional distinctions between experts and non-experts.\n\nCollins and colleagues distinguish the expertise needed to contribute directly to a field's practical work from the expertise needed to discuss that work fluently. They call the latter interactional expertise.\n\nTo investigate the distinction, the researchers adapted the idea of an imitation game. Participants answer questions in writing, and a judge who knows the field attempts to distinguish insiders from outsiders. Collins reports that after years of immersion in the gravitational-wave research community, he could pass as a physicist in such an exercise.\n\nRelated experiments investigated whether people could acquire conversational expertise about experiences such as colour blindness and perfect pitch.\n\nThe results suggest that intensive participation in a community's conversations can develop forms of expertise that do not require someone to carry out all of the community's practical activities.",
+    "thoughts": "",
+    "tags": [
+      "expertise",
+      "interdisciplinarity",
+      "communication",
+      "learning",
+      "sociology"
+    ],
+    "source": "https://sites.cardiff.ac.uk/harrycollins/key-concepts/",
+    "image": "",
+    "image_credit": "",
+    "image_credit_url": "",
+    "image_license_url": "",
+    "image_status": "placeholder",
+    "discovery": "An interdisciplinary team often expects its members to explain their own expertise to everyone else. Interactional expertise suggests a different possibility: some people might specialise in understanding the language and judgement of multiple communities without trying to become practitioners in all of them.\n\nFor example, someone working between emergency managers and meteorologists might learn why a forecaster distrusts a particular model output and why an emergency manager cannot simply wait for the next forecast. Understanding both forms of judgement is different from either producing a forecast or managing an emergency.\n\nThere is an interesting challenge here for generative AI. The ability to produce convincing technical language may resemble interactional expertise, but a successful conversation does not establish that a system understands the practical limits of the activity it describes.\n\nPerhaps interdisciplinary organisations should recognise conversational fluency as a valuable skill while also making explicit where the authority to make practical judgements resides.",
+    "sources": [
+      {
+        "label": "Key concepts: Interactional expertise and the imitation game — Harry Collins, Cardiff University",
+        "url": "https://sites.cardiff.ac.uk/harrycollins/key-concepts/"
+      },
+      {
+        "label": "Experiments with interactional expertise — Collins and colleagues",
+        "url": "https://www.sciencedirect.com/science/article/pii/S003936810600080X"
+      },
+      {
+        "label": "Studies of Expertise and Experience — Oxford Handbook of Expertise",
+        "url": "https://academic.oup.com/edited-volume/34285/chapter-abstract/290652620"
+      }
+    ],
+    "reflections": [
+      {
+        "name": "Janot",
+        "text": "Multidisciplinary fluency is one of the most valuable - and \nunder-appreciated - benefits of a liberal arts education. It’s helped \ndemocratize a culture of enquiry in the dawning American Information Age. \nAs evidenced by the emergence of “popular” publications like Scientific \nAmerican. Or a humble real estate lawyer dreaming in the languages of \nphysics & astronomy to pen a sci-fi novel about seeding the atmosphere of \nVenus with microbes that convert its noxious gasses into a humanly \nhabitable atmosphere, then a polemical religious critique, from creationism \nto papal encyclicals, entitled the Case against God. As higher education \nembraced distribution requirements, exposing post-WWII American students to \nthe conceptual languages of different parts of the spectrum of academic \nstudy, Systems Thinking burst the confines of strictly engineering & \nacademia broke the Age-of-Empire-imposed mold. A butcher, a parquet layer, \na tanner - self-taught Literati of 18th & 19th century France, struggling \nto shatter their socioeconomically confined lens, in so doing describe a \nfuller story of the human being. A young Marxist is convening researchers \ninterrogating this slim - still being discovered - body of working class \nwriting. Researchers convening at the French National Archives in October \npresented an evidentiary foundation for classifying one such artisan, a \nFrench emigré to the United States, whose journals describe his fruitless \nstruggle to be heard, accepted & published in post-revolution republican \nFrance - as fitting the criteria of an “encyclopedist”, a formal \ndesignation generally conferred by the aristocratic elite to document & \nglorify its own exploits. Language at long last transcending time, class, \nexpertise - and the gulf between the Old World & the New!",
+        "approved": true
+      },
+      {
+        "name": "Erin",
+        "text": "I want to have interactional expertise in so many disciplines! I wonder if\nthis concept could help in the building of interdisciplinary collaboration.",
+        "approved": true
+      },
+      {
+        "name": "Liz",
+        "text": "Interesting ideas in terms of working in an interdisciplinary environment - do we need contributory expertise in a different discipline, or 'just' need interactional expertise?",
+        "approved": true
+      }
+    ]
+  },
+  {
     "id": "detroit-desire-lines",
     "date": "2026-12-26",
     "title": "The paths that people make for themselves",
