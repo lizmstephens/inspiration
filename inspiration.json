@@ -1,5 +1,43 @@
 [
   {
+    "id": "beat-kitchen-weather-sonification",
+    "date": "2026-12-28",
+    "title": "What does 84 years of weather sound like?",
+    "summary": "In January 2026, sound engineer Nathan Rosenberg of Beat Kitchen published an unusual audio experiment using decades of weather observations.\n\nRather than displaying the records as a graph, he compressed their time scale, transforming 84 years of weather into an 84-second listening experience. His explanation describes a granular synthesis approach, in which individual days contribute brief sonic elements and temperature is mapped to pitch. The accompanying open-code project also explores turning long-term barometric pressure records into audible sound.\n\nListeners can hear recurring patterns, changing textures and bursts of activity; the project invites them to notice storms and longer-term changes.\n\nThe accompanying article includes the audio, a short explanation of the synthesis and a downloadable recording comparing New York and Boston.\n\nThis is an artistic representation of observations rather than a literal recording of historical sounds or a substitute for statistical climate analysis.",
+    "thoughts": "",
+    "tags": [
+      "sound",
+      "weather",
+      "data representation",
+      "art",
+      "science communication"
+    ],
+    "source": "https://beatkitchen.io/articles/weather-sonification/",
+    "image": "",
+    "image_credit": "",
+    "image_credit_url": "",
+    "image_license_url": "",
+    "image_status": "placeholder",
+    "discovery": "When scientists plot a time series, we make choices about which patterns should be easy to see. Sonification involves similar choices, but the perceptual abilities of a listener are different from those of someone looking at a graph.\n\nA repeating rhythm could be surprisingly easy to recognise in a noisy record. Conversely, changes in an audio mapping might produce a dramatic impression even when the corresponding physical change is small.\n\nThere is an interesting opportunity to treat representations of data as experimental tools. Imagine asking people unfamiliar with meteorology to listen to several storm histories without first telling them which events were extreme, and comparing the features they notice with those a forecaster identifies in a conventional plot.\n\nThe value would not necessarily be that the audio provides a better warning or a more accurate analysis. It might help us discover which characteristics of a complex dataset are being overlooked by the visual conventions we have become accustomed to using.",
+    "sources": [
+      {
+        "label": "Weather Sonification — Nathan Rosenberg, Beat Kitchen (listen to the recording)",
+        "url": "https://beatkitchen.io/articles/weather-sonification/"
+      },
+      {
+        "label": "Beat Kitchen Weather Sonification — open code and method",
+        "url": "https://github.com/BeatKitchen/Beat-Kitchen-Weather-Sonification"
+      }
+    ],
+    "reflections": [
+      {
+        "name": "Liz",
+        "text": "I just went down a little rabbit hole around weather data sonification, including doing some kind of quiz to guess the weather based on the music, in which I got 2/8 correct. What I don't get is the point necessarily, though I can see the potential for using this approach to teach about trends and variability - and I liked the explanation of sound waves at the start.",
+        "approved": true
+      }
+    ]
+  },
+  {
     "id": "interactional-expertise",
     "date": "2026-12-27",
     "title": "Can you speak a discipline without practising it?",
