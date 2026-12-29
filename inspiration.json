@@ -1,5 +1,48 @@
 [
   {
+    "id": "malawi-network-diffusion",
+    "date": "2026-12-29",
+    "title": "When two neighbours are more persuasive than one",
+    "summary": "Agricultural extension programmes often rely on farmers passing new knowledge to one another because professional extension workers cannot reach every household.\n\nIn a randomised study involving approximately 5,600 households in 200 villages in Malawi, researchers worked with the Ministry of Agriculture and Food Security to investigate how to choose farmers to receive training in new agricultural techniques, including pit planting.\n\nThey mapped social relationships in the villages and compared approaches to selecting two farmers for training. Some selection methods prioritised influential individuals; another used a network model that favoured pairs whose social contacts overlapped.\n\nThe latter approach reflected the possibility that farmers might need to encounter information from more than one trusted person before adopting a technique.\n\nThe research, published in 2021, found that selecting farmers using social-network information could improve adoption. The findings supported the importance of reinforcement from multiple contacts, rather than relying exclusively on the reach of a single influential individual.",
+    "thoughts": "",
+    "tags": [
+      "social networks",
+      "agriculture",
+      "behaviour change",
+      "Malawi",
+      "learning",
+      "communication"
+    ],
+    "source": "https://www.povertyactionlab.org/evaluation/targeting-central-lead-farmers-boost-agricultural-technology-adoption-malawi",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/My_fields%2C_my_land.jpg?width=1200",
+    "image_credit": "Sarah Tan · My fields, my land, southern Malawi, 2017 (illustrative, not a participant identified in the study) · Wikimedia Commons · CC BY-SA 4.0",
+    "image_credit_url": "https://commons.wikimedia.org/wiki/File:My_fields%2C_my_land.jpg",
+    "image_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "image_status": "licensed",
+    "discovery": "Many communication campaigns are designed to maximise the number of people who receive a message. The Malawi experiment suggests that the number of independent routes by which a person encounters information can also matter.\n\nThis is relevant to disaster preparedness. A household might hear about a new flood evacuation procedure through a radio broadcast, a neighbour and a community volunteer. The second or third encounter might change its willingness to act even if no new factual information is introduced.\n\nAn organisation optimising for reach might regard overlapping audiences as wasted effort. An organisation optimising for confidence or behaviour change might deliberately create some overlap.\n\nThere is also a question about whose networks are represented. People with few connections could be particularly vulnerable if resources are directed only towards influential individuals. Network-based targeting therefore needs to be evaluated both for the speed of diffusion and for the people it leaves outside the conversation.",
+    "sources": [
+      {
+        "label": "Targeting Central Lead Farmers to Boost Agricultural Technology Adoption in Malawi — J-PAL",
+        "url": "https://www.povertyactionlab.org/evaluation/targeting-central-lead-farmers-boost-agricultural-technology-adoption-malawi"
+      },
+      {
+        "label": "Can Network Theory-Based Targeting Increase Technology Adoption? — American Economic Review (2021)",
+        "url": "https://doi.org/10.1257/aer.20200295"
+      },
+      {
+        "label": "Making Networks Work for Policy — Innovations for Poverty Action",
+        "url": "https://poverty-action.org/study/making-networks-work-policy-evidence-agricultural-technology-adoption-malawi"
+      }
+    ],
+    "reflections": [
+      {
+        "name": "Erin",
+        "text": "If you can only train two people, is it better to have overlapping networks\nand reach a small group with a stronger message than a large group with a\nless convincing message?",
+        "approved": true
+      }
+    ]
+  },
+  {
     "id": "beat-kitchen-weather-sonification",
     "date": "2026-12-28",
     "title": "What does 84 years of weather sound like?",
