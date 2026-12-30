@@ -1,5 +1,53 @@
 [
   {
+    "id": "pilot-training-for-surprise",
+    "date": "2026-12-30",
+    "title": "Training pilots for the unexpected",
+    "summary": "Flight simulators allow pilots to practise responding to equipment failures and difficult conditions without putting passengers or crew at risk. But a training exercise can become predictable if pilots know which problems are coming and in which order.\n\nIn a 2018 study, Annemarie Landman and colleagues investigated whether introducing greater unpredictability and variation into simulator exercises improved pilots' responses to unfamiliar situations.\n\nTwo groups received different forms of simulator practice. One encountered more predictable scenarios; the other faced scenarios that varied in ways that made it harder to anticipate the problem.\n\nDuring training, the latter group took longer to identify failures. However, when the groups encountered an unexpected scenario in a subsequent test, pilots trained with greater variation demonstrated better understanding and performance, including more effective control of the aircraft and more successful landings.\n\nThe study suggests that making training more challenging can help people transfer their skills to situations they have not rehearsed explicitly.",
+    "thoughts": "",
+    "tags": [
+      "simulation",
+      "learning",
+      "aviation",
+      "uncertainty",
+      "surprise",
+      "preparedness"
+    ],
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6109944/",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/FAA_flight_simulator_-_display.jpg?width=1200",
+    "image_credit": "US Federal Aviation Administration · Flight Operations Simulation Laboratory display, Oklahoma City (illustrative, not the Delft experiment) · US public domain · Wikimedia Commons",
+    "image_credit_url": "https://commons.wikimedia.org/wiki/File:FAA_flight_simulator_-_display.jpg",
+    "image_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "image_status": "licensed",
+    "discovery": "The pilots who found their training more difficult subsequently performed better when confronted with something unfamiliar. That presents an awkward problem for organisations that evaluate training through participants' performance during the training itself.\n\nA humanitarian simulation might be judged successful because teams followed a rehearsed procedure efficiently. But perhaps an exercise in which teams struggle to recognise the situation, revise their assumptions and find alternative actions is a more useful preparation for a real emergency.\n\nWe could distinguish between exercises that develop reliable execution of known procedures and exercises designed to expose the boundaries of those procedures.\n\nBoth are important. Deliberately introducing surprises into every exercise might leave people without sufficient practice of basic skills. Yet a training programme that never challenges the assumptions behind its procedures risks producing people who are excellent at responding to the scenario they expected.\n\nThe interesting measure of success is what participants can do in a situation they have not previously encountered.",
+    "sources": [
+      {
+        "label": "Training Pilots for Unexpected Events — Landman and colleagues (2018), open-access study",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6109944/"
+      },
+      {
+        "label": "Training Pilots for Unexpected Events — TU Delft research summary",
+        "url": "https://research.tudelft.nl/en/publications/training-pilots-for-unexpected-events-a-simulator-study-on-the-ad/"
+      },
+      {
+        "label": "Managing startle and surprise in the cockpit — Annemarie Landman, doctoral research",
+        "url": "https://repository.tudelft.nl/record/uuid%3Ab0382c6a-52af-42a5-b5bf-91368fd9c284"
+      }
+    ],
+    "reflections": [
+      {
+        "name": "Erin",
+        "text": "We run a lot of disaster scenarios in the humanitarian sector, but I don't\nthink we have ever run an experiment like this. It would be interesting to\ntest design aspects of scenario exercises by evaluating how people who went\nthrough the exercise were able to respond to novel situations afterwards.\nThis could be an exciting methodological breakthrough.",
+        "approved": true
+      },
+      {
+        "name": "Liz",
+        "text": "I wonder what the result would have been for a third group who received no prior simulator training - i.e. to find out whether the act of rehearsing the known makes you less prepared for unexpected events than no training at all. I think this an important result for preparedness exercises - and I wonder how it might apply to this year's El Nino events, what extremes might happen this year that were unexpected?",
+        "approved": true
+      }
+    ]
+  },
+  {
     "id": "malawi-network-diffusion",
     "date": "2026-12-29",
     "title": "When two neighbours are more persuasive than one",
