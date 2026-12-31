@@ -1,5 +1,48 @@
 [
   {
+    "id": "forum-theatre-bolivia",
+    "date": "2026-12-31",
+    "title": "The theatre where communities rehearse different futures",
+    "summary": "In Bolivia's Chiquitanía region, severe wildfires have affected livelihoods and heightened tensions between communities. Researchers and local collaborators wanted to explore those experiences in ways that conventional interviews alone could not.\n\nIn 2022, the Playing with Wildfire project used participatory theatre methods developed from Augusto Boal's Theatre of the Oppressed. Participants created scenes and physical images based on experiences of wildfire and conflict.\n\nIn Forum Theatre, an audience is not restricted to watching a performance. Participants can intervene, take the place of characters and try alternative responses, exploring what might happen when a situation unfolds differently.\n\nThe project also developed an approach called Forum Theatre for Reconciliation, intended to help people engage with experiences and perspectives on different sides of a conflict. Participants could explore how tensions arose, including the wider structural factors that shape their options.\n\nResearchers documented the work through academic publications, participatory photography and collaborative filmmaking. The method was a pilot for dialogue and conflict transformation, not proof that theatre alone can resolve the underlying disputes.",
+    "thoughts": "",
+    "tags": [
+      "participation",
+      "theatre",
+      "wildfire",
+      "conflict",
+      "lived experience",
+      "rehearsal"
+    ],
+    "source": "https://playingwithwildfire.org/project/",
+    "image": "",
+    "image_credit": "",
+    "image_credit_url": "",
+    "image_license_url": "",
+    "image_status": "placeholder",
+    "discovery": "Conventional scenario planning often describes the decisions that people might make. Forum Theatre introduces an opportunity to inhabit those decisions and experience their consequences in an interaction with other people.\n\nThat is particularly interesting when the principal uncertainty in a crisis is not the physical hazard but how people will respond to one another. A wildfire scenario might represent the spread of fire very accurately while assuming cooperation between organisations or communities that have quite different histories and priorities.\n\nA rehearsal could make those assumptions visible before an emergency. The people participating might discover that an apparently sensible intervention is experienced by someone else as threatening or unfair.\n\nHowever, there is a risk of treating an opportunity to rehearse different choices as though everyone has equal power to enact those choices in reality. Theatre can reveal barriers to cooperation, but addressing them might require changes in institutions, resources or rights beyond the reach of the performance.",
+    "sources": [
+      {
+        "label": "Playing with Wildfire — the collaborative research and arts project",
+        "url": "https://playingwithwildfire.org/project/"
+      },
+      {
+        "label": "On burning ground: Theatre of the Oppressed and ecological crisis in Bolivia — 2023 illustrated essay",
+        "url": "https://journals.sagepub.com/doi/full/10.1177/14744740231154259"
+      },
+      {
+        "label": "Forum Theatre for Reconciliation — open-access research article",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11837245/"
+      }
+    ],
+    "reflections": [
+      {
+        "name": "Erin",
+        "text": "Theatre is such a powerful tool - I have collaborated with a professional\nin this space at the University of the Philippines. However, I find it\ndifficult to propose, because it requires such skilled design and\nfacilitation. Without an incredibly talented professional, I'm not sure how\nyou make this happen with meaningful results.",
+        "approved": true
+      }
+    ]
+  },
+  {
     "id": "pilot-training-for-surprise",
     "date": "2026-12-30",
     "title": "Training pilots for the unexpected",
