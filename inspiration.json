@@ -1,5 +1,52 @@
 [
   {
+    "id": "christmas-bird-count",
+    "date": "2027-01-01",
+    "title": "The Christmas tradition that became a century-long scientific experiment",
+    "summary": "On Christmas Day 1900, American ornithologist Frank Chapman proposed an alternative to a festive tradition known as the Christmas Side Hunt, in which competing teams attempted to kill as many birds and small mammals as possible.\n\nChapman's suggestion was remarkably simple: retain the outdoor activity and the counting, but leave the wildlife alive.\n\nWriting in the magazine Bird-Lore, he asked participants to record their location, observation times, temperature, weather conditions and the number of birds of each species encountered. He promised to publish their findings in the February edition.\n\nTwenty-seven people participated across 25 locations in the United States and Canada, recording approximately 18,500 birds.\n\nMore than 125 years later, the Christmas Bird Count attracts over 85,000 participants annually. Its geographical coverage extends across the Americas and into the Pacific.\n\nEach local survey takes place within a circle measuring approximately 24 kilometres in diameter. Participants record their observation effort alongside their sightings, helping researchers account for differences in surveying activity between years.\n\nBy November 2024, the accumulated observations had contributed to more than 300 peer-reviewed scientific publications. The data have also informed conservation decisions, including restrictions on hunting American black ducks following evidence of declining populations.\n\nThe original Christmas competition has become one of the world's longest-running community science programmes.",
+    "thoughts": "",
+    "tags": [
+      "citizen science",
+      "tradition",
+      "conservation",
+      "human behaviour",
+      "collective action",
+      "long-term observations"
+    ],
+    "source": "https://www.audubon.org/magazine/christmas-bird-count-turns-125-beloved-birding-tradition-looks-future",
+    "image": "",
+    "image_credit": "",
+    "image_credit_url": "",
+    "image_license_url": "",
+    "image_status": "placeholder",
+    "discovery": "The Christmas Bird Count began with a change in what qualified as success, rather than an attempt to abolish the occasion itself. The pleasures of going outdoors, identifying species and comparing results could survive even as the activity changed. This suggests a distinction between the social infrastructure of a practice and its material consequences: the same gathering can serve a different purpose.\n\nWhat is particularly unusual is that the resulting observations acquired value over a much longer timescale than any individual participant could have anticipated. Recording effort alongside sightings is crucial here. An increase in observations might otherwise be mistaken for an increase in birds. A century of enthusiasm is not automatically a century of comparable evidence.\n\nCould an existing annual community event provide a similarly durable record of local environmental change? For example, participants in a village walking festival might document the condition of streams and footpaths using a repeatable protocol, including the distance actually covered and places they could not reach. The challenge would be to preserve the pleasure and accessibility of the event while collecting enough contextual information to make comparisons meaningful decades later. The bird count offers a concrete example of how a practice can remain socially rewarding while accumulating scientific value.",
+    "sources": [
+      {
+        "label": "As the Christmas Bird Count turns 125",
+        "url": "https://www.audubon.org/magazine/christmas-bird-count-turns-125-beloved-birding-tradition-looks-future"
+      },
+      {
+        "label": "Fowl Obsession",
+        "url": "https://www.audubon.org/news/fowl-obsession"
+      },
+      {
+        "label": "Participating in the Christmas Bird Count is good for science",
+        "url": "https://www.audubon.org/news/participating-christmas-bird-count-good-science?no_translation=1"
+      },
+      {
+        "label": "How the Christmas Bird Count works",
+        "url": "https://www.audubon.org/answers-your-top-questions-about-christmas-bird-count"
+      }
+    ],
+    "reflections": [
+      {
+        "name": "Erin",
+        "text": "That's awesome. I wonder about these citizen science things, however, how\nthey create and retain enough momentum to make this happen for so many\nyears. It's hard to go viral like that.",
+        "approved": true
+      }
+    ]
+  },
+  {
     "id": "forum-theatre-bolivia",
     "date": "2026-12-31",
     "title": "The theatre where communities rehearse different futures",
