@@ -1,5 +1,57 @@
 [
   {
+    "id": "implementation-intentions-flu",
+    "date": "2027-01-02",
+    "title": "The vaccination reminder that asked people to make a plan",
+    "summary": "In 2011, Katherine Milkman and colleagues published a field experiment examining how a small change to a vaccination reminder could affect behaviour.\n\nEmployees eligible for influenza vaccination at a large company received letters describing when and where workplace vaccination clinics would be held.\n\nSome received the standard reminder. Others were also asked to write down the date they intended to attend. A third group was asked to specify both a date and a time.\n\nThe date-only prompt increased vaccination by 1.5 percentage points relative to the standard reminder, a difference that was not statistically significant. The more specific date-and-time prompt increased uptake by 4.2 percentage points, a statistically significant difference.\n\nThe researchers were testing a psychological concept known as implementation intentions: linking an intended behaviour to a specific future circumstance.\n\nThe intervention did not change vaccine availability or provide a financial incentive. It changed what people were invited to do with the information they received.",
+    "thoughts": "",
+    "tags": [
+      "behavioural science",
+      "planning",
+      "public health",
+      "communication",
+      "decision-making"
+    ],
+    "source": "https://www.hks.harvard.edu/publications/using-implementation-intentions-prompts-enhance-influenza-vaccination-rates",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Influenza_Vaccination_1976.jpg?width=1200",
+    "image_credit": "US Centers for Disease Control and Prevention · Influenza vaccination, 1976 (illustrative, not the study) · US public domain · Wikimedia Commons",
+    "image_credit_url": "https://commons.wikimedia.org/wiki/File:Influenza_Vaccination_1976.jpg",
+    "image_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "image_status": "licensed",
+    "discovery": "A reminder typically attempts to make an intention more salient. The date-and-time prompt does something slightly different: it invites a person to translate an intention into an executable plan.\n\nConsider an extreme-weather warning that advises people to prepare for a possible evacuation. A household might intend to leave when necessary without having decided who will collect the children, how they will travel or what should trigger departure. Asking people to make those choices in advance could help expose practical obstacles that a general statement of preparedness would miss.\n\nThe same insight could be useful in evaluating services. Rather than assuming that someone who understands a message can act on it, we might ask whether they are able to describe a realistic plan for doing so.\n\nThere are clear limits to such prompts. A person without transport or flexibility at work cannot solve those problems merely by naming a time. Planning questions might be valuable not only for prompting action but also for identifying where additional support is needed.",
+    "sources": [
+      {
+        "label": "Using Implementation Intentions Prompts to Enhance Influenza Vaccination Rates — Harvard Kennedy School",
+        "url": "https://www.hks.harvard.edu/publications/using-implementation-intentions-prompts-enhance-influenza-vaccination-rates"
+      },
+      {
+        "label": "Using implementation intentions prompts to enhance influenza vaccination rates — original PNAS paper",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3127912/"
+      },
+      {
+        "label": "Implementation intentions and vaccination — NBER working paper",
+        "url": "https://www.nber.org/papers/w17183"
+      }
+    ],
+    "reflections": [
+      {
+        "name": "Erin",
+        "text": "When reminding people to vote, we were always taught to ask for their\nspecific plan about when they would vote, based on this research. If\nsomething isn't in my calendar, it won't happen. I wonder why calendar\ninvites haven't become a more popular tool for spammers.",
+        "approved": true
+      },
+      {
+        "name": "Sayanti",
+        "text": "Interesting. So more precise ask for action was related to more uptake.\nCould also be applied to our early action messaging context. More precise\nwe are on actions to take, more the action taken potentially?",
+        "approved": true
+      },
+      {
+        "name": "Liz",
+        "text": "This is such a valuable and practical result, and I wonder whether it would work for early warning messages or climate adaptation interventions too.",
+        "approved": true
+      }
+    ]
+  },
+  {
     "id": "christmas-bird-count",
     "date": "2027-01-01",
     "title": "The Christmas tradition that became a century-long scientific experiment",
